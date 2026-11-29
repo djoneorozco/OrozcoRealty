@@ -122,8 +122,9 @@ input.w-button {
   text-align: inherit;
   text-decoration: inherit;
 }
-.w-popover {
-  position-anchor: none;
+:where(.w-popover) {
+  position-anchor: auto;
+  position-area: top;
 }
 :where(
   .w-popover[data-w-popover-backdrop-animated],
@@ -1512,6 +1513,7 @@ textarea.w-select {
 .w-lightbox-inactive,
 .w-lightbox-inactive:hover {
   opacity: 0;
+  pointer-events: none;
 }
 .w-richtext:before,
 .w-richtext:after {
