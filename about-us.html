@@ -1,4 +1,4 @@
-<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Wed Dec 02 2026 04:00:30 GMT+0000 (Coordinated Universal Time)  -->
+<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Thu Dec 03 2026 03:57:01 GMT+0000 (Coordinated Universal Time)  -->
 <html data-wf-page="691facbf35fbba00c096f3f4" data-wf-site="691facbe35fbba00c096f2b7" lang="en">
 <head>
   <meta charset="utf-8">
@@ -51,6 +51,40 @@
   }
 }
 </script>
+  <style id="tor-about-mobile-fixed-backgrounds-v1">
+/* Use viewport-fixed layers instead of iOS background-attachment:fixed.
+   Clip each layer to its own scrolling region. Do not transform these wrappers. */
+@media screen and (max-width:991px) {
+  html[data-wf-page="691facbf35fbba00c096f3f4"] .introbackdrop .orozcohistory.torhistory,
+  html[data-wf-page="691facbf35fbba00c096f3f4"] .about-half-wrapper {
+    position:relative;
+    isolation:isolate;
+    -webkit-clip-path:inset(0);
+    clip-path:inset(0);
+    background-image:none;
+    background-attachment:scroll;
+  }
+  html[data-wf-page="691facbf35fbba00c096f3f4"] .introbackdrop .orozcohistory.torhistory::before,
+  html[data-wf-page="691facbf35fbba00c096f3f4"] .about-half-wrapper::before {
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    height:100vh;
+    height:100lvh;
+    z-index:-1;
+    pointer-events:none;
+    background-image:url("https://cdn.prod.website-files.com/691facbe35fbba00c096f2b7/691fadf299fcf3b7e42ae78f_cadde6b11c41871bcfcaa77aebe5fbb7_a-modern-living-room-with-a-large-window-p-800.png");
+    background-position:50% 50%;
+    background-repeat:no-repeat;
+    background-size:cover;
+  }
+  html[data-wf-page="691facbf35fbba00c096f3f4"] .introbackdrop .orozcohistory.torhistory::before {
+    background-image:linear-gradient(#1b1b1b99,#1b1b1b99),url("https://cdn.prod.website-files.com/691facbe35fbba00c096f2b7/691fadf299fcf3b7e42ae78f_cadde6b11c41871bcfcaa77aebe5fbb7_a-modern-living-room-with-a-large-window-p-800.png");
+  }
+}
+</style>
 </head>
 <body class="body-9">
   <header class="modern-navbar-2 home-copy-blur-layer">
@@ -180,8 +214,8 @@
     <div class="features-image-wrapper">
       <div class="w-layout-hflex flex-features-image reverse-images-on-tab">
         <div class="gradient-overlay"></div>
-        <div class="features-image-wrapper-03"><img src="images/man-wearing-white-V-neck-shirt-Square.png" loading="lazy" sizes="100vw" srcset="images/ed2554407128ab461c941879c466c564_man-wearing-white-V-neck-shirt-Square-p-500.png 500w, images/ed2554407128ab461c941879c466c564_man-wearing-white-V-neck-shirt-Square-p-800.png 800w, images/ed2554407128ab461c941879c466c564_man-wearing-white-V-neck-shirt-Square-p-1080.png 1080w, images/man-wearing-white-V-neck-shirt-Square.png 1086w" alt=" close up photo smiling man with white top" class="features-image"></div>
-        <div class="features-image-wrapper-04"><img src="images/us_1.jpg" loading="lazy" sizes="100vw" srcset="images/us_1-p-500.jpg 500w, images/us_1-p-800.jpg 800w, images/us_1-p-1080.jpg 1080w, images/us_1-p-1600.jpg 1600w, images/us_1-p-2000.jpg 2000w, images/us_1.jpg 2475w" alt="" class="features-image"></div>
+        <div class="features-image-wrapper-03"><img src="images/man-wearing-white-V-neck-shirt-Square.png" loading="lazy" sizes="(max-width: 1086px) 100vw, 1086px" srcset="images/ed2554407128ab461c941879c466c564_man-wearing-white-V-neck-shirt-Square-p-500.png 500w, images/ed2554407128ab461c941879c466c564_man-wearing-white-V-neck-shirt-Square-p-800.png 800w, images/ed2554407128ab461c941879c466c564_man-wearing-white-V-neck-shirt-Square-p-1080.png 1080w, images/man-wearing-white-V-neck-shirt-Square.png 1086w" alt=" close up photo smiling man with white top" class="features-image"></div>
+        <div class="features-image-wrapper-04"><img src="images/us_1.jpg" loading="lazy" sizes="(max-width: 2475px) 100vw, 2475px" srcset="images/us_1-p-500.jpg 500w, images/us_1-p-800.jpg 800w, images/us_1-p-1080.jpg 1080w, images/us_1-p-1600.jpg 1600w, images/us_1-p-2000.jpg 2000w, images/us_1.jpg 2475w" alt="" class="features-image"></div>
       </div>
     </div>
     <div data-w-id="764214cf-8bcf-3143-6576-f21b10cd9612" style="opacity:0" class="text-wrapper align-right-copy-copy">
@@ -207,7 +241,7 @@
               <div class="hpme-faded-line-02"></div>
               <p class="max-width-450px">I’m Josue Orozco, founder of The Orozco Realty. After 20 years in the U.S. Air Force and work in business operations at Sandia National Laboratories, I learned how important it is to understand the facts, assumptions and trade-offs behind every decision. I want families to have that same clarity when choosing a home, without pressure to make a transaction.</p>
             </div>
-            <div class="about-us-image"><img sizes="100vw" srcset="images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-500.png 500w, images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-800.png 800w, images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-1080.png 1080w, images/Credit-Property-Image.png 1535w" alt="Credit Property Image" src="images/Credit-Property-Image.png" loading="lazy" class="about-features-image"></div>
+            <div class="about-us-image"><img sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px" srcset="images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-500.png 500w, images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-800.png 800w, images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-1080.png 1080w, images/Credit-Property-Image.png 1535w" alt="Credit Property Image" src="images/Credit-Property-Image.png" loading="lazy" class="about-features-image"></div>
           </div>
         </div>
       </div>
@@ -228,13 +262,13 @@
               </div>
               <div class="slide w-slide">
                 <div class="testimonial-text-wrapper-2">
-                  <h6 class="heading-64">Our Present</h6><img sizes="100vw" srcset="images/cadde6b11c41871bcfcaa77aebe5fbb7_a-modern-living-room-with-a-large-window-p-500.png 500w, images/cadde6b11c41871bcfcaa77aebe5fbb7_a-modern-living-room-with-a-large-window-p-800.png 800w, images/a-modern-living-room-with-a-large-window.png 864w" alt="a modern living room with a large window" src="images/a-modern-living-room-with-a-large-window.png" loading="lazy" class="image-small-circle-4">
+                  <h6 class="heading-64">Our Present</h6><img sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 864px" srcset="images/cadde6b11c41871bcfcaa77aebe5fbb7_a-modern-living-room-with-a-large-window-p-500.png 500w, images/cadde6b11c41871bcfcaa77aebe5fbb7_a-modern-living-room-with-a-large-window-p-800.png 800w, images/a-modern-living-room-with-a-large-window.png 864w" alt="a modern living room with a large window" src="images/a-modern-living-room-with-a-large-window.png" loading="lazy" class="image-small-circle-4">
                   <p class="max-width-36rem-5">The Orozco Realty is a veteran-owned, family-based real estate business. Our approach combines housing education, behavioral insight and financial analytics. PCSUnited extends that mission to military families, while TheWing.ai powers the intelligence behind our tools.</p>
                 </div>
               </div>
               <div class="w-slide">
                 <div class="testimonial-text-wrapper-2">
-                  <h6 class="heading-105">Our Future</h6><img sizes="100vw" srcset="images/cadde6b11c41871bcfcaa77aebe5fbb7_a-modern-living-room-with-a-large-window-p-500.png 500w, images/cadde6b11c41871bcfcaa77aebe5fbb7_a-modern-living-room-with-a-large-window-p-800.png 800w, images/a-modern-living-room-with-a-large-window.png 864w" alt="a modern living room with a large window" src="images/a-modern-living-room-with-a-large-window.png" loading="lazy" class="image-small-circle-4">
+                  <h6 class="heading-105">Our Future</h6><img sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 864px" srcset="images/cadde6b11c41871bcfcaa77aebe5fbb7_a-modern-living-room-with-a-large-window-p-500.png 500w, images/cadde6b11c41871bcfcaa77aebe5fbb7_a-modern-living-room-with-a-large-window-p-800.png 800w, images/a-modern-living-room-with-a-large-window.png 864w" alt="a modern living room with a large window" src="images/a-modern-living-room-with-a-large-window.png" loading="lazy" class="image-small-circle-4">
                   <p class="max-width-36rem-5">We envision a more transparent homeownership experience: one where technology helps people compare alternatives, understand costs and recognize uncertainty. Elena is our AI concierge, designed to guide you toward useful information rather than pressure you toward a purchase.</p>
                 </div>
               </div>
@@ -301,7 +335,7 @@
     <div class="hp-inner-page-demos-content-wrap div-block-5">
       <div class="about-flex">
         <div class="about-animation-image-wrapper">
-          <div data-w-id="e66eb00b-960b-b338-5828-a3abd26e9de2" class="image-wrapper-2"><img style="-webkit-transform:translate3d(-100%, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-100%, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-100%, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-100%, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" sizes="100vw" alt="Schools Coaching Webflow template " src="images/people1.png" loading="lazy" srcset="images/4e30c77dd1b337442681af67602513ef_people1-p-500.png 500w, images/4e30c77dd1b337442681af67602513ef_people1-p-800.png 800w, images/4e30c77dd1b337442681af67602513ef_people1-p-1080.png 1080w, images/people1.png 1254w" class="about-cover-image">
+          <div data-w-id="e66eb00b-960b-b338-5828-a3abd26e9de2" class="image-wrapper-2"><img style="-webkit-transform:translate3d(-100%, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-100%, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-100%, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-100%, -100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" sizes="(max-width: 1254px) 100vw, 1254px" alt="Schools Coaching Webflow template " src="images/people1.png" loading="lazy" srcset="images/4e30c77dd1b337442681af67602513ef_people1-p-500.png 500w, images/4e30c77dd1b337442681af67602513ef_people1-p-800.png 800w, images/4e30c77dd1b337442681af67602513ef_people1-p-1080.png 1080w, images/people1.png 1254w" class="about-cover-image">
             <div class="overlay-wrapper">
               <div style="-webkit-transform:translate3d(0%, 0%, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0%, 0%, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0%, 0%, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0%, 0%, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="image-overlay-2"></div>
             </div>

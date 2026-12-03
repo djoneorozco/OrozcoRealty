@@ -2324,7 +2324,7 @@ figcaption {
 
 .cta-paragraph {
   text-align: center;
-  max-width: 540px;
+  max-width: 600px;
 }
 
 .reviews-tabs-grid {
@@ -3473,6 +3473,8 @@ figcaption {
   text-align: center;
   width: 100%;
   margin-top: 0;
+  padding-top: 0;
+  padding-bottom: 20px;
 }
 
 .blog-wrapper-full {
@@ -11678,6 +11680,9 @@ figcaption {
 
 .slide-in-from-left-animation-2 {
   text-align: center;
+  width: 100%;
+  font-family: Palatino Linotype, Book Antiqua, Palatino, serif;
+  font-size: 22px;
 }
 
 .gradient-overlay-top-2 {
@@ -15127,7 +15132,7 @@ figcaption {
   background-color: #111;
   margin-top: 0;
   margin-bottom: 40px;
-  padding: 60px 72px;
+  padding: 60px 72px 140px;
 }
 
 .centered-h6-25 {
@@ -17775,7 +17780,7 @@ figcaption {
 }
 
 .slide-copy.buyting {
-  background-image: url('../images/New-home-nice-view.jpg');
+  background-image: url('../images/OrozcoRealty.jpg');
   background-position: 0%;
   background-repeat: no-repeat;
 }
@@ -17899,7 +17904,7 @@ figcaption {
   align-items: center;
   width: 100%;
   height: 100%;
-  margin-top: 100px;
+  margin-top: 0;
   padding-top: 40px;
   padding-bottom: 0;
   display: flex;
@@ -19804,7 +19809,7 @@ figcaption {
 }
 
 .tor-hero-slider-section.tor-hero {
-  margin-top: -69px;
+  margin-top: 0;
   padding-top: 0;
 }
 
@@ -19869,13 +19874,14 @@ figcaption {
   max-width: none;
   color: var(--black);
   background-color: #191a16;
+  background-image: linear-gradient(171deg, #242520, #171814 38%);
   border-radius: 14px;
   grid-template-rows: auto;
   grid-template-columns: 1fr 1fr;
   margin: 40px 40px 0;
   padding-top: 20px;
   padding-bottom: 20px;
-  padding-right: 10px;
+  padding-right: 20px;
   display: grid;
   box-shadow: 0 0 10px 4px #0505054d;
 }
@@ -20022,7 +20028,7 @@ figcaption {
   grid-column-gap: 0px;
   grid-row-gap: 0px;
   opacity: 1;
-  filter: sepia(32%);
+  filter: sepia(25%);
   outline-offset: 0px;
   mix-blend-mode: normal;
   background-color: #171814;
@@ -20076,7 +20082,7 @@ figcaption {
 }
 
 .main-headline-tor {
-  text-align: center;
+  text-align: left;
   width: 100%;
   max-width: none;
   padding-bottom: 0;
@@ -20427,8 +20433,8 @@ figcaption {
   align-items: flex-start;
   width: 100%;
   height: 100%;
-  padding-bottom: 100px;
-  padding-left: 90px;
+  padding-bottom: 105px;
+  padding-left: 40px;
   display: flex;
   position: relative;
 }
@@ -20444,6 +20450,8 @@ figcaption {
 
 .tor-intro-section {
   width: 100%;
+  padding-top: 140px;
+  padding-bottom: 20px;
 }
 
 .gradient-overlay-14 {
@@ -22484,6 +22492,7 @@ figcaption {
   box-sizing: border-box;
   grid-column-gap: 0px;
   grid-row-gap: 0px;
+  filter: sepia(24%);
   grid-template-rows: auto;
   grid-template-columns: 1.2fr 1fr;
   align-items: center;
@@ -22988,7 +22997,7 @@ figcaption {
   grid-row-gap: 0px;
   mix-blend-mode: normal;
   background-color: #1b1f27;
-  background-image: url('../images/Create-Account-TheWing.ai.png');
+  background-image: url('../images/Create-Account-TheWing.ai.jpg');
   background-position: 50% 0;
   background-size: cover;
   border: 1px solid #553014;
@@ -23012,8 +23021,10 @@ figcaption {
 }
 
 ._01-total-income {
+  -webkit-backdrop-filter: sepia(39%);
+  backdrop-filter: sepia(39%);
   color: #979b9e;
-  background-color: #111;
+  background-color: #171814;
   max-width: 1440px;
   margin: 0 auto 7px;
   padding: 60px 10px 10px 20px;
@@ -23593,7 +23604,7 @@ figcaption {
   grid-row-gap: 0px;
   mix-blend-mode: normal;
   background-color: #1b1f27;
-  background-image: url('../images/Create-Account-TheWing.ai.png');
+  background-image: url('../images/Create-Account-TheWing.ai.jpg');
   background-position: 50% 0;
   background-size: cover;
   border: 1px solid #553014;
@@ -23804,7 +23815,8 @@ figcaption {
 }
 
 .code-embed-111 {
-  padding-top: 10px;
+  margin-top: 81px;
+  padding-top: 0;
 }
 
 .pcs1-lead-5 {
@@ -25396,7 +25408,7 @@ figcaption {
   grid-row-gap: 0px;
   mix-blend-mode: normal;
   background-color: #1b1f27;
-  background-image: url('../images/Create-Account-TheWing.ai.png');
+  background-image: url('../images/Create-Account-TheWing.ai.jpg');
   background-position: 50% 0;
   background-size: cover;
   border: 1px solid #553014;
@@ -25737,7 +25749,7 @@ figcaption {
 
 .tor-overview-photo {
   aspect-ratio: 4 / 3;
-  filter: sepia(15%);
+  filter: drop-shadow(0 2px 5px #000000b3);
   object-fit: cover;
   border-radius: 12px;
   flex-shrink: 0;
@@ -25928,7 +25940,7 @@ figcaption {
 }
 
 .slide-copy-copy.buyting {
-  background-image: url('../images/New-home-nice-view.jpg');
+  background-image: url('../images/OrozcoRealty.jpg');
   background-position: 0%;
   background-repeat: no-repeat;
 }
@@ -25938,6 +25950,7 @@ figcaption {
   background-position: 0%;
   background-repeat: no-repeat;
   background-size: cover;
+  padding-top: 0;
 }
 
 .tl-actions-copy {
@@ -26221,6 +26234,42 @@ figcaption {
   font-size: 18px;
   font-weight: 500;
   line-height: 1.3;
+}
+
+.mask-5 {
+  margin-top: 0;
+}
+
+.main-headline-tor-copy {
+  text-align: center;
+  width: 100%;
+  max-width: none;
+  padding-bottom: 0;
+}
+
+.thefuture {
+  text-align: center;
+  width: 100%;
+  margin-top: 0;
+  padding-top: 0;
+  line-height: 1.2em;
+}
+
+.tor-title {
+  color: #ee5e00;
+  text-align: left;
+  width: 100%;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  font-size: 18px;
+}
+
+.pcsu-title {
+  text-align: left;
+  width: 100%;
+  max-width: none;
+  padding-bottom: 0;
 }
 
 @media screen and (min-width: 1280px) {
@@ -30569,11 +30618,13 @@ figcaption {
     grid-column-gap: 18px;
     grid-row-gap: 18px;
     text-align: center;
-    grid-template-rows: auto auto auto;
+    grid-template-rows: auto auto;
     grid-template-columns: 1fr;
     grid-auto-columns: 1fr;
     justify-content: center;
     align-items: center;
+    max-width: 700px;
+    margin-left: -128px;
     display: grid;
   }
 
@@ -33266,6 +33317,10 @@ figcaption {
     margin-left: 107px;
   }
 
+  .heading-86 {
+    margin-bottom: 10px;
+  }
+
   .orozcothank-you {
     width: 100%;
     margin-top: 0;
@@ -34306,6 +34361,7 @@ figcaption {
     max-width: none;
     margin-top: 0;
     margin-bottom: 60px;
+    padding-top: 0;
     padding-left: 0;
     padding-right: 0;
   }
@@ -34604,7 +34660,7 @@ figcaption {
   }
 
   .background-video-5 {
-    width: 99%;
+    width: 100%;
     height: 100px;
   }
 
@@ -35333,9 +35389,18 @@ figcaption {
     backdrop-filter: blur(12px);
   }
 
+  .home-one-slider-overlay {
+    width: 100%;
+    height: 100%;
+  }
+
   .slide-copy.buyting {
     background-position: 0%;
     background-size: cover;
+  }
+
+  .slide-copy.buyting-copy2 {
+    margin-top: 63px;
   }
 
   .home1_hero_info-2 {
@@ -35345,6 +35410,13 @@ figcaption {
   .hero-slider-section.overflow-none, .hero-slider-section.slider-section {
     width: 100%;
     height: 24%;
+  }
+
+  .home-one-slider-text-wrap {
+    margin-top: 40px;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
   }
 
   .navbar-stage-1-container-2 {
@@ -35551,6 +35623,7 @@ figcaption {
 
   ._02---mortgage-overview.pcs1-tinted {
     background-color: #f5f5f5;
+    padding-bottom: 140px;
     padding-left: 60px;
     padding-right: 60px;
   }
@@ -35595,6 +35668,20 @@ figcaption {
     display: block;
   }
 
+  .tl-stage-card {
+    text-align: left;
+  }
+
+  .tl-stage-top {
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .tl-stages {
+    width: 100%;
+  }
+
   .tl-values {
     background-color: #111;
   }
@@ -35604,13 +35691,17 @@ figcaption {
   }
 
   .tl-journey--tl-rule {
+    filter: none;
     background-color: #171814;
+    background-image: linear-gradient(244deg, #10110e, #464740);
+    width: 100%;
+    margin-top: 0;
     padding-bottom: 100px;
   }
 
   .tl-wrap--tl-bottom-grid {
-    margin-top: 40px;
-    margin-bottom: 60px;
+    margin-top: 0;
+    margin-bottom: 0;
   }
 
   .interactive-base-map-2 {
@@ -35638,7 +35729,8 @@ figcaption {
   }
 
   .pcsu26-hero {
-    border-radius: 20px;
+    background-image: linear-gradient(45deg, #22241e, #171814 49%);
+    border-radius: 0;
     margin-left: 100px;
     margin-right: 60px;
     padding-top: 40px;
@@ -35676,6 +35768,7 @@ figcaption {
   .heading-162 {
     margin-top: 0;
     padding-top: 0;
+    font-size: 54px;
   }
 
   .features-image-wrapper-22 {
@@ -35689,13 +35782,15 @@ figcaption {
     background-color: #0000;
     margin-top: 40px;
     margin-bottom: 40px;
+    font-family: Open Sans, sans-serif;
+    font-size: 20px;
   }
 
   .introduction-section {
     grid-column-gap: 0px;
     grid-row-gap: 0px;
     opacity: 1;
-    filter: sepia(0%);
+    filter: none;
     mix-blend-mode: normal;
     outline-color: #f2eee547;
     width: 100%;
@@ -35712,6 +35807,14 @@ figcaption {
     margin-top: 220px;
     margin-bottom: 100px;
     margin-left: 0;
+  }
+
+  .image-256 {
+    width: 600px;
+  }
+
+  .main-headline-tor {
+    text-align: left;
   }
 
   .intro-section {
@@ -35783,7 +35886,7 @@ figcaption {
   .cta-text-wrapper-6 {
     background-color: #0000;
     padding-top: 0;
-    padding-bottom: 100px;
+    padding-bottom: 140px;
     padding-left: 15vw;
   }
 
@@ -36049,6 +36152,10 @@ figcaption {
     padding-right: 10px;
   }
 
+  .tor-footer-heading {
+    text-align: center;
+  }
+
   .section-280 {
     max-width: none;
   }
@@ -36088,7 +36195,7 @@ figcaption {
   ._04---applications {
     background-color: #111;
     max-width: none;
-    padding-bottom: 60px;
+    padding-bottom: 100px;
     padding-left: 60px;
   }
 
@@ -36107,6 +36214,7 @@ figcaption {
 
   .pcsplan-span-2 {
     color: #e57826;
+    font-size: 60px;
   }
 
   .pcsu26-hero-2 {
@@ -36129,6 +36237,7 @@ figcaption {
   }
 
   .pcs1-eyebrow-2 {
+    color: #c2bdb9;
     margin-bottom: 0;
   }
 
@@ -36156,7 +36265,7 @@ figcaption {
   .pcsplan-hero {
     grid-column-gap: 0px;
     grid-row-gap: 0px;
-    place-items: center stretch;
+    place-items: start stretch;
     margin-top: 0;
     margin-bottom: 0;
     margin-right: 20px;
@@ -36171,7 +36280,7 @@ figcaption {
   }
 
   .pcsplan-h1 {
-    margin-top: 10px;
+    margin-top: 60px;
   }
 
   ._03-allotment {
@@ -36235,6 +36344,7 @@ figcaption {
   }
 
   .bah-comparison {
+    color: #dadada;
     text-align: left;
     font-size: 14px;
   }
@@ -36340,12 +36450,12 @@ figcaption {
   }
 
   ._01-total-income {
-    background-color: #111;
+    filter: sepia(0%);
+    color: #979b9e;
+    background-color: #171814;
     max-width: none;
     margin-bottom: 0;
-    padding-top: 20px;
-    padding-left: 40px;
-    padding-right: 40px;
+    padding: 60px 40px 100px;
   }
 
   .home-three-category-section {
@@ -36359,6 +36469,7 @@ figcaption {
     margin-top: 0;
     margin-bottom: 0;
     margin-left: 0;
+    padding-bottom: 10px;
     padding-left: 40px;
     padding-right: 40px;
     display: block;
@@ -36405,6 +36516,8 @@ figcaption {
     margin-top: 20px;
     margin-bottom: 0;
     padding-top: 0;
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
   .main-page-title-info-copy {
@@ -36636,6 +36749,11 @@ figcaption {
     margin-top: 0;
     margin-left: 0;
     padding-top: 220px;
+  }
+
+  .code-embed-111 {
+    filter: sepia(15%);
+    margin-top: 78px;
   }
 
   .pcs1-lead-5 {
@@ -37160,6 +37278,7 @@ figcaption {
   }
 
   .tor-overview-photo {
+    filter: sepia(21%);
     box-shadow: 0 2px 5px 2px #080908;
   }
 
@@ -37194,6 +37313,10 @@ figcaption {
     background-size: cover;
   }
 
+  .slide-copy-copy.buyting-copy {
+    margin-top: 40px;
+  }
+
   .paragraph-59 {
     width: 555px;
     min-width: auto;
@@ -37201,7 +37324,7 @@ figcaption {
   }
 
   .div-13 {
-    margin-top: -114px;
+    margin-top: 0;
   }
 
   .tl-actions-copy {
@@ -37210,6 +37333,30 @@ figcaption {
     text-align: center;
     justify-content: flex-start;
     align-items: center;
+  }
+
+  .main-headline-tor-copy {
+    text-align: center;
+    font-size: 18px;
+  }
+
+  .thefuture {
+    margin-top: 0;
+    padding-top: 0;
+    font-size: 60px;
+  }
+
+  .paragraph-60 {
+    font-size: 18px;
+  }
+
+  .tor-title {
+    margin-top: 0;
+    padding-bottom: 0;
+  }
+
+  .pcsu-title {
+    text-align: left;
   }
 }
 
@@ -39762,6 +39909,12 @@ figcaption {
     left: 0;
   }
 
+  .cta-paragraph {
+    max-width: none;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
   .reviews-tabs-grid {
     flex-direction: column-reverse;
     width: 80%;
@@ -42045,7 +42198,7 @@ figcaption {
   }
 
   .slide-in-from-left-animation-2 {
-    width: 700px;
+    width: 100%;
     max-width: none;
   }
 
@@ -43559,7 +43712,7 @@ figcaption {
   }
 
   .slide-copy.buyting {
-    background-image: url('../images/Tab-BG-Image-3.png');
+    background-image: url('../images/Home-Buying.jpg');
   }
 
   .slide-copy.loans {
@@ -43578,7 +43731,7 @@ figcaption {
   }
 
   .slide-copy.buyting-copy2 {
-    background-image: url('../images/Tab-BG-Image-3.png');
+    background-image: url('../images/Home-Buying.jpg');
   }
 
   .home-one-slider-right-arrow {
@@ -43960,8 +44113,8 @@ figcaption {
   .createaccount-summary-2 {
     width: 100%;
     max-width: none;
-    padding-left: 100px;
-    padding-right: 140px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
   .gradient-overlay-12 {
@@ -44061,9 +44214,9 @@ figcaption {
 
   .cta-text-wrapper-6 {
     justify-content: center;
-    align-items: flex-start;
-    padding-left: 64px;
-    padding-right: 64px;
+    align-items: center;
+    padding-left: 0;
+    padding-right: 0;
     bottom: 0;
     left: 0;
   }
@@ -44511,7 +44664,7 @@ figcaption {
   .card-text-details-9 {
     opacity: 1;
     mix-blend-mode: normal;
-    background-image: url('../images/Create-Account-TheWing.ai.png');
+    background-image: url('../images/Create-Account-TheWing.ai.jpg');
     background-position: 80% 0;
     background-size: auto;
   }
@@ -44627,7 +44780,7 @@ figcaption {
   .card-text-details-10 {
     opacity: 1;
     mix-blend-mode: normal;
-    background-image: url('../images/Create-Account-TheWing.ai.png');
+    background-image: url('../images/Create-Account-TheWing.ai.jpg');
     background-position: 80% 0;
     background-size: auto;
   }
@@ -45136,7 +45289,7 @@ figcaption {
   .card-text-details-11 {
     opacity: 1;
     mix-blend-mode: normal;
-    background-image: url('../images/Create-Account-TheWing.ai.png');
+    background-image: url('../images/Create-Account-TheWing.ai.jpg');
     background-position: 80% 0;
     background-size: auto;
   }
@@ -45219,7 +45372,7 @@ figcaption {
   .card-text-details-12 {
     opacity: 1;
     mix-blend-mode: normal;
-    background-image: url('../images/Create-Account-TheWing.ai.png');
+    background-image: url('../images/Create-Account-TheWing.ai.jpg');
     background-position: 80% 0;
     background-size: auto;
   }
@@ -45250,7 +45403,7 @@ figcaption {
   }
 
   .slide-copy-copy.buyting {
-    background-image: url('../images/Tab-BG-Image-3.png');
+    background-image: url('../images/Home-Buying.jpg');
   }
 
   .slide-copy-copy.loans {
@@ -45269,7 +45422,7 @@ figcaption {
   }
 
   .slide-copy-copy.buyting-copy {
-    background-image: url('../images/Tab-BG-Image-3.png');
+    background-image: url('../images/Home-Buying.jpg');
   }
 
   .listing-flex-3, .listing-flex-4 {
@@ -45288,6 +45441,22 @@ figcaption {
   .torhs-metrics {
     grid-template-rows: auto;
     grid-template-columns: 1fr 1fr;
+  }
+
+  .main-headline-tor-copy {
+    margin-top: 40px;
+  }
+
+  .thefuture {
+    text-align: center;
+  }
+
+  .tor-title {
+    margin-top: -147px;
+  }
+
+  .pcsu-title {
+    margin-top: 40px;
   }
 }
 
@@ -48277,6 +48446,8 @@ figcaption {
 
   .cta-paragraph {
     max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
   }
 
   .reviews-tabs-grid {
@@ -50147,6 +50318,8 @@ figcaption {
 
   .container-full-20.padding-72px {
     margin-bottom: 15px;
+    padding-left: 0%;
+    padding-right: 0%;
   }
 
   .footer-link-7 {
@@ -52717,6 +52890,7 @@ figcaption {
 
   .pcsu26-hero-image-2 {
     object-position: 53%center;
+    margin-bottom: 20px;
   }
 
   .pcsu26-image-note-2 {
@@ -52732,6 +52906,7 @@ figcaption {
   }
 
   .pcsu26-hero {
+    padding-bottom: 40px;
     padding-right: 0;
   }
 
@@ -52749,6 +52924,7 @@ figcaption {
   .centered-on-mobile-small-2 {
     text-align: center;
     width: 400px;
+    margin-top: 0;
     padding-left: 0;
     padding-right: 0;
   }
@@ -52791,6 +52967,7 @@ figcaption {
     grid-column-gap: 0rem;
     grid-row-gap: 0rem;
     width: 91%;
+    height: auto;
     margin-left: 20px;
   }
 
@@ -52937,8 +53114,8 @@ figcaption {
   }
 
   .cta-text-wrapper-6 {
-    padding-left: 32px;
-    padding-right: 32px;
+    padding-left: 10px;
+    padding-right: 10px;
   }
 
   .centered-on-mobile-small-3 {
@@ -54763,17 +54940,21 @@ figcaption {
   }
 
   .steps-wrapper-2 {
-    min-width: 240px;
-    max-width: 240px;
+    min-width: auto;
+    max-width: none;
   }
 
   .image-steps-wrapper-13 {
     min-height: 180px;
-    max-height: 180px;
+    max-height: none;
   }
 
   .space-large-13 {
     min-height: 90px;
+  }
+
+  .trigger-4 {
+    height: 100%;
   }
 
   .slide-copy-copy.buyting {
@@ -54806,6 +54987,30 @@ figcaption {
 
   .torhs-value {
     font-size: 16px;
+  }
+
+  .main-headline-tor-copy {
+    text-align: center;
+    margin-top: 0;
+  }
+
+  .thefuture {
+    width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+    font-size: 24px;
+  }
+
+  .tor-title {
+    text-align: center;
+    width: 400px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .pcsu-title {
+    text-align: center;
+    margin-top: 0;
   }
 }
 

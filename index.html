@@ -1,4 +1,4 @@
-<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Wed Dec 02 2026 04:00:30 GMT+0000 (Coordinated Universal Time)  -->
+<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Thu Dec 03 2026 03:57:01 GMT+0000 (Coordinated Universal Time)  -->
 <html data-wf-page="6ad60461c2e3315d81af3aa7" data-wf-site="691facbe35fbba00c096f2b7" lang="en">
 <head>
   <meta charset="utf-8">
@@ -94,6 +94,38 @@
 }
 @media(max-width:479px){
  #tor-life .section-280 .cta-text-wrapper-6{padding:40px 20px}
+}
+</style>
+  <style id="tor-section-280-fixed-crest-v1">
+/* iOS does not reliably implement background-attachment:fixed.
+   Keep a viewport-fixed layer, clipped by the scrolling section instead.
+   Do not add transform/contain:paint here: they rebase fixed descendants. */
+@media screen and (max-width:991px) {
+  #tor-life .section-280 {
+    position:relative;
+    isolation:isolate;
+    -webkit-clip-path:inset(0);
+    clip-path:inset(0);
+  }
+  #tor-life .section-280::before {
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    height:100vh;
+    height:100lvh;
+    z-index:-1;
+    pointer-events:none;
+    background-image:url("https://cdn.prod.website-files.com/691facbe35fbba00c096f2b7/6adaaa75624228a831d9544d_60de6a31208ae824a330914ad643dc49_reviews%20start.png");
+    background-position:80% 50%;
+    background-repeat:no-repeat;
+    background-size:cover;
+  }
+  #tor-life .section-280 > .container-full-20.reviews-image.no-max-width {
+    background-image:none;
+    background-attachment:scroll;
+  }
 }
 </style>
 </head>
@@ -397,10 +429,10 @@
           <div class="slider-wrapper">
             <div class="slider-subwrapper">
               <div data-delay="5000" data-animation="cross" class="home-one-hero-slider w-slider" data-autoplay="true" data-easing="ease" data-hide-arrows="false" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="3" data-duration="700" data-infinite="true">
-                <div class="w-slider-mask">
+                <div class="mask-5 w-slider-mask">
                   <div data-w-id="d778500e-6399-0d6f-f8c5-aa6525f96393" class="slide-copy-copy buyting-copy w-slide">
                     <div class="home-one-slider-text-wrap">
-                      <h6 class="main-headline-tor">HOMEOWNERSHIP, THoughtfully guided</h6><img src="images/TOR.png" loading="lazy" sizes="(max-width: 479px) 84vw, (max-width: 767px) 240px, (max-width: 2851px) 100vw, 2851px" srcset="images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-500.png 500w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-800.png 800w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1080.png 1080w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1600.png 1600w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2000.png 2000w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2600.png 2600w, images/TOR.png 2851w" alt="" class="image-256">
+                      <h6 class="main-headline-tor-copy">HOMEOWNERSHIP, THoughtfully guided</h6><img src="images/TOR.png" loading="lazy" sizes="(max-width: 479px) 84vw, (max-width: 767px) 240px, (max-width: 2851px) 100vw, 2851px" srcset="images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-500.png 500w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-800.png 800w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1080.png 1080w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1600.png 1600w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2000.png 2000w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2600.png 2600w, images/TOR.png 2851w" alt="" class="image-256">
                       <div class="glass-cabinet">
                         <div class="home1_hero_info-2">
                           <div class="text-block-29">The Orozco Realty brings financial planning tools, homebuying guidance, and property search together—helping you understand your budget, explore your options, and move toward a home that fits your life.</div>
@@ -409,16 +441,6 @@
                             <a data-tor-node="n30" href="about-us.html" class="tl-link w-inline-block"><span>Contact Orozco Realty </span><span data-tor-node="n31" aria-hidden="true">↗</span></a>
                           </div>
                         </div>
-                      </div>
-                      <div class="text-subwrapper">
-                        <a href="/listings/listings" role="button" data-w-id="d778500e-6399-0d6f-f8c5-aa6525f963a1" style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hero-button-3 margin-top-thirty home-one-hero-slider-button w-inline-block">
-                          <div class="button-mask">
-                            <div style="-webkit-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="link-text-wrp">
-                              <div>Explore properties</div>
-                              <div class="secondt-btn-text">Explore properties</div>
-                            </div>
-                          </div>
-                        </a>
                       </div>
                     </div>
                     <div class="home-one-slider-overlay"></div>
@@ -433,12 +455,12 @@
                       <div class="overflow-none">
                         <h6>HOMEOWNERSHIP, THoughtfully guided</h6>
                       </div>
-                      <h1 style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="text-white text-center margin-top-twenty-five home-one-hero-heading">Find your dream house</h1>
+                      <h1 style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="text-white text-center margin-top-twenty-five home-one-hero-heading">Military Support</h1>
                       <div class="glass-cabinet">
                         <div class="home1_hero_info-2">
-                          <div class="text-block-29">Re-Designed with Service Members in Mind. OrozcoRealty transforms into a BasePay, BAH, and PCS Specialist. Finally a Website the Military Community Deserves. .</div>
+                          <div class="text-block-29">PCSUnited helps service members, veterans and military families understand housing and financial choices that come with a PCS move.<br>Explore pay, housing estimates, compare options and plan around your family&#x27;s needs. The goal is financial readiness and quality of life, without pressure to buy a home. <br></div>
                           <div data-tor-node="n27" class="tl-actions">
-                            <a data-tor-node="n28" href="#tl-journey" class="tl-btn w-inline-block"><span>Find your starting point </span><span data-tor-node="n29" aria-hidden="true">↗</span></a>
+                            <a data-tor-node="n28" href="#tl-journey" class="tl-btn w-inline-block"><span>Visit PCSUnited.com</span><span data-tor-node="n29" aria-hidden="true">↗</span></a>
                             <a data-tor-node="n30" href="about-us.html" class="tl-link w-inline-block"><span>Meet Orozco Realty </span><span data-tor-node="n31" aria-hidden="true">↗</span></a>
                           </div>
                         </div>
@@ -559,26 +581,26 @@
         <div data-tor-node="n43" class="tl-wrap">
           <div data-tor-node="n44" class="tl-intro">
             <div data-tor-node="n45">
-              <p data-tor-node="n46" class="tl-eyebrow">TheorozcoRealty</p>
+              <h5 class="tor-title">TheOrozcoRealty.com</h5>
               <h3 data-tor-node="n47" class="heading-233">Homeownership, Thoughtfully Guided</h3>
+              <p data-tor-node="n48" class="paragraph-59">Build a buying plan, explore homes, or prepare for a military move.</p>
             </div>
-            <p data-tor-node="n48" class="paragraph-59">Build a buying plan, explore homes, or prepare for a military move.</p>
           </div>
           <div data-tor-node="n49" class="tl-stages">
-            <a data-tor-insight-target="tl-discovery" data-tor-node="n50" href="buy/home-page.html" class="tl-stage-card w-inline-block"><img src="images/Luxury-Home-Buying-.jpg" loading="lazy" sizes="(max-width: 767px) 82vw, (max-width: 1439px) 27vw, 370px" srcset="images/Luxury-Home-Buying-.jpg 500w, images/Luxury-Home-Buying-.jpg 800w, images/Luxury-Home-Buying-.jpg 1080w, images/Luxury-Home-Buying-.jpg 1600w, images/Luxury-Home-Buying-.jpg 1672w" alt="Contemporary home exterior" class="tor-overview-photo">
-              <div data-tor-node="n51" class="tl-stage-top"><span data-tor-node="n52">Buy </span><small data-tor-node="n53" class="small-3">Plan with clarity</small></div>
-              <h3 data-tor-node="n54">Buy a Home</h3>
+            <a data-tor-insight-target="tl-discovery" data-tor-node="n50" href="buy/financial-guidance.html" class="tl-stage-card w-inline-block"><img src="images/Luxury-Home-Buying-.jpg" loading="lazy" sizes="(max-width: 767px) 82vw, (max-width: 1439px) 27vw, 370px" srcset="images/be033e4b8caf674921429e484d24fe42_man-in-purple-suit-jacket-using-laptop-computer-p-500.jpg 500w, images/be033e4b8caf674921429e484d24fe42_man-in-purple-suit-jacket-using-laptop-computer-p-800.jpg 800w, images/be033e4b8caf674921429e484d24fe42_man-in-purple-suit-jacket-using-laptop-computer-p-1080.jpg 1080w, images/be033e4b8caf674921429e484d24fe42_man-in-purple-suit-jacket-using-laptop-computer-p-1600.jpg 1600w, images/Luxury-Home-Buying-.jpg 1672w" alt="Contemporary home exterior" class="tor-overview-photo">
+              <div data-tor-node="n51" class="tl-stage-top"><span data-tor-node="n52">Plan</span></div>
+              <h3 data-tor-node="n54">Financial Guidance</h3>
               <p data-tor-node="n55">Understand your income, explore ownership costs, and see how a home purchase could fit your everyday budget.</p>
             </a>
-            <a data-tor-insight-target="tl-buying" data-tor-node="n58" href="sell/home-page.html" class="tl-stage-card w-inline-block"><img src="images/brown-and-white-wooden-house-near-green-trees-during-daytime-Flip.jpeg" loading="lazy" sizes="(max-width: 767px) 82vw, (max-width: 1279px) 27vw, (max-width: 1439px) 26vw, 369px" srcset="images/brown-and-white-wooden-house-near-green-trees-during-daytime-Flip-p-500.jpeg 500w, images/brown-and-white-wooden-house-near-green-trees-during-daytime-Flip-p-800.jpeg 800w, images/brown-and-white-wooden-house-near-green-trees-during-daytime-Flip-p-1080.jpeg 1080w, images/brown-and-white-wooden-house-near-green-trees-during-daytime-Flip.jpeg 1600w" alt="Staged living room" class="tor-overview-photo">
-              <div data-tor-node="n59" class="tl-stage-top"><span data-tor-node="n60">Search</span><small data-tor-node="n61" class="small-2">explore home options</small></div>
-              <h3 data-tor-node="n62">Sell a Home</h3>
-              <p data-tor-node="n63">Explore available homes and discover properties that match what you’re looking for.</p>
+            <a data-tor-insight-target="tl-buying" data-tor-node="n58" href="sell/home-page.html" class="tl-stage-card w-inline-block"><img src="images/Laredo_1.png" loading="lazy" sizes="(max-width: 767px) 82vw, (max-width: 1279px) 27vw, (max-width: 1439px) 26vw, 369px" srcset="images/Laredo_1-p-500.png 500w, images/Laredo_1-p-800.png 800w, images/Laredo_1-p-1080.png 1080w, images/Laredo_1.png 1536w" alt="Staged living room" class="tor-overview-photo">
+              <div data-tor-node="n59" class="tl-stage-top"><span data-tor-node="n60">Research</span></div>
+              <h3 data-tor-node="n62">Tailored Home Search</h3>
+              <p data-tor-node="n63">Explore available homes and discover properties that match what you’re looking for.<br>‍</p>
             </a>
-            <a data-tor-insight-target="tl-ownership" data-tor-node="n66" href="https://pcsunited.com" target="_blank" class="tl-stage-card w-inline-block"><img src="images/tor-military-new-home.png" loading="lazy" sizes="(max-width: 767px) 82vw, (max-width: 1279px) 27vw, (max-width: 1439px) 26vw, 369px" srcset="images/tor-military-new-home-p-500.png 500w, images/tor-military-new-home-p-800.png 800w, images/tor-military-new-home-p-1080.png 1080w, images/tor-military-new-home.png 1568w" alt="Air Force family planning their next home" class="tor-overview-photo">
-              <div data-tor-node="n67" class="tl-stage-top"><span data-tor-node="n68">Military</span><small data-tor-node="n69" class="small">connect to PCSUnited</small></div>
+            <a data-tor-insight-target="tl-ownership" data-tor-node="n66" href="https://pcsunited.com" target="_blank" class="tl-stage-card w-inline-block"><img src="images/Credit-Property-Image.png" loading="lazy" sizes="(max-width: 767px) 82vw, (max-width: 1279px) 27vw, (max-width: 1439px) 26vw, 369px" srcset="images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-500.png 500w, images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-800.png 800w, images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-1080.png 1080w, images/Credit-Property-Image.png 1535w" alt="Air Force family planning their next home" class="tor-overview-photo">
+              <div data-tor-node="n67" class="tl-stage-top"><span data-tor-node="n68">Military Support</span></div>
               <h3 data-tor-node="n70" class="tor-overview-pcsunited-title">PCSUnited.com</h3>
-              <p data-tor-node="n71">Connect with PCSUnited for military relocation planning, housing resources, and financial tools</p>
+              <p data-tor-node="n71" class="paragraph-60">Connect with PCSUnited for military relocation planning, housing resources, and financial tools</p>
             </a>
           </div>
         </div>
@@ -587,18 +609,14 @@
         <div class="intro-section _2nd-section">
           <div data-w-id="344ab415-0eea-b220-6044-e22b77059add" style="opacity:0" class="text-wrapper align-right-copy">
             <div class="div-13">
-              <h6 class="centered-on-mobile-small-2">THeorozcoRealty</h6>
-              <h2 class="heading-162">The Future of <br>Real Estate</h2>
+              <h5 class="centered-on-mobile-small-2">Real Estate Intelligence Platform</h5>
+              <h1 class="thefuture">The Future of <br>Real Estate</h1>
             </div>
-            <p class="createaccount-summary-2">Meet Elena, your AI homebuying concierge for TheOrozcoRealty.  Elena can help you find the right tools, and get help choosing where to begin.<br><br>Whether you’re exploring your budget, looking for a home, or planning a military move, Elena starts with what matters to you.</p>
-            <div class="code-embed-101 w-embed w-script"><!--  ============================================================
-  TOR • Financial Analysis CTA
-  Full-Width Narrow Footer Button
-  Opens Destination Outside Embedded Frame
-===============================================================  -->
-              <div id="pcsu-analysis-cta">
-                <a id="pcsu-analysis-link" class="pcsu-analysis-link" href="https://pcsunited-com-28346d.webflow.io/financial-analysis" target="_top" rel="noopener" aria-label="Open the PCSUnited Financial Analysis">
-                  <span class="pcsu-analysis-icon" aria-hidden="true">
+            <p class="createaccount-summary-2">Meet Elena, your A.I. concierge at The Orozco Realty. Bring your questions and goals into one conversation, and discover the tools, resources, and guidance that can help you move forward in your homeownership journey.<br><br>Every home journey begins with a different question. Whether you’re exploring your budget, considering your next home, or preparing for a military move, Elena helps you find a clearer starting point—guided by what matters to you.</p>
+            <div class="code-embed-101 w-embed w-script"><!--  TOR Meet Elena: replace only the old CTA embed. Keep the existing Elena panel.  -->
+              <div id="tor-meet-elena-cta">
+                <button id="tor-meet-elena-link" class="tor-meet-elena-link" type="button" aria-haspopup="dialog" aria-controls="ae-side-panel" aria-label="Meet Elena - Your A.I Concierge">
+                  <span class="tor-meet-elena-icon" aria-hidden="true">
                     <svg viewbox="0 0 24 24">
                       <path d="M5 19V11"></path>
                       <path d="M10 19V7"></path>
@@ -606,25 +624,25 @@
                       <path d="M20 19V4"></path>
                     </svg>
                   </span>
-                  <span class="pcsu-analysis-text">
-                    Provide Financial Analysis
+                  <span class="tor-meet-elena-text">
+                    Meet Elena - Your A.I Concierge
                   </span>
-                  <span class="pcsu-analysis-arrow" aria-hidden="true">
+                  <span class="tor-meet-elena-arrow" aria-hidden="true">
                     <svg viewbox="0 0 24 24">
                       <path d="M5 12h13"></path>
                       <path d="m14 7 5 5-5 5"></path>
                     </svg>
                   </span>
-                </a>
+                </button>
               </div>
               <style>
-  #pcsu-analysis-cta,
-  #pcsu-analysis-cta *,
-  #pcsu-analysis-cta *::before,
-  #pcsu-analysis-cta *::after {
+  #tor-meet-elena-cta,
+  #tor-meet-elena-cta *,
+  #tor-meet-elena-cta *::before,
+  #tor-meet-elena-cta *::after {
     box-sizing: border-box;
   }
-  #pcsu-analysis-cta {
+  #tor-meet-elena-cta {
     display: block;
     width: 100%;
     max-width: none;
@@ -640,7 +658,10 @@
       Arial,
       sans-serif;
   }
-  #pcsu-analysis-cta .pcsu-analysis-link {
+  #tor-meet-elena-cta .tor-meet-elena-link {
+    appearance: none;
+    padding: 0;
+    font-family: inherit;
     position: relative;
     isolation: isolate;
     display: flex;
@@ -677,7 +698,7 @@
       box-shadow 220ms ease;
   }
   /* Restrained animated light sweep */
-  #pcsu-analysis-cta .pcsu-analysis-link::before {
+  #tor-meet-elena-cta .tor-meet-elena-link::before {
     content: "";
     position: absolute;
     z-index: -1;
@@ -698,10 +719,10 @@
     opacity: 0;
     transform: skewX(-20deg);
     animation:
-      pcsu-analysis-sweep 5.5s ease-in-out infinite;
+      tor-meet-elena-sweep 5.5s ease-in-out infinite;
   }
   /* Interior depth */
-  #pcsu-analysis-cta .pcsu-analysis-link::after {
+  #tor-meet-elena-cta .tor-meet-elena-link::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -711,7 +732,7 @@
       inset 0 0 16px rgba(214, 175, 76, 0.025),
       inset 0 -1px 0 rgba(0, 0, 0, 0.55);
   }
-  #pcsu-analysis-cta .pcsu-analysis-icon {
+  #tor-meet-elena-cta .tor-meet-elena-icon {
     display: grid;
     width: 24px;
     height: 24px;
@@ -724,8 +745,8 @@
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.04);
   }
-  #pcsu-analysis-cta .pcsu-analysis-icon svg,
-  #pcsu-analysis-cta .pcsu-analysis-arrow svg {
+  #tor-meet-elena-cta .tor-meet-elena-icon svg,
+  #tor-meet-elena-cta .tor-meet-elena-arrow svg {
     width: 14px;
     height: 14px;
     fill: none;
@@ -734,7 +755,7 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  #pcsu-analysis-cta .pcsu-analysis-text {
+  #tor-meet-elena-cta .tor-meet-elena-text {
     overflow: hidden;
     color: #f5f2e9;
     font-size: 13px;
@@ -745,7 +766,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  #pcsu-analysis-cta .pcsu-analysis-arrow {
+  #tor-meet-elena-cta .tor-meet-elena-arrow {
     display: grid;
     width: 18px;
     height: 18px;
@@ -755,7 +776,7 @@
     transition:
       transform 220ms ease;
   }
-  #pcsu-analysis-cta .pcsu-analysis-link:hover {
+  #tor-meet-elena-cta .tor-meet-elena-link:hover {
     transform: translateY(-1px);
     border-color: rgba(229, 194, 105, 0.72);
     box-shadow:
@@ -763,19 +784,19 @@
       0 9px 22px rgba(0, 0, 0, 0.30),
       0 0 20px rgba(214, 175, 76, 0.11);
   }
-  #pcsu-analysis-cta
-    .pcsu-analysis-link:hover
-    .pcsu-analysis-arrow {
+  #tor-meet-elena-cta
+    .tor-meet-elena-link:hover
+    .tor-meet-elena-arrow {
     transform: translateX(3px);
   }
-  #pcsu-analysis-cta .pcsu-analysis-link:active {
+  #tor-meet-elena-cta .tor-meet-elena-link:active {
     transform: translateY(0) scale(0.995);
   }
-  #pcsu-analysis-cta .pcsu-analysis-link:focus-visible {
+  #tor-meet-elena-cta .tor-meet-elena-link:focus-visible {
     outline: 2px solid rgba(229, 194, 105, 0.92);
     outline-offset: 2px;
   }
-  @keyframes pcsu-analysis-sweep {
+  @keyframes tor-meet-elena-sweep {
     0%,
     18% {
       left: -45%;
@@ -791,65 +812,94 @@
     }
   }
   @media (max-width: 480px) {
-    #pcsu-analysis-cta {
+    #tor-meet-elena-cta {
       padding: 5px 7px;
     }
-    #pcsu-analysis-cta .pcsu-analysis-link {
+    #tor-meet-elena-cta .tor-meet-elena-link {
       height: 42px;
       gap: 8px;
     }
-    #pcsu-analysis-cta .pcsu-analysis-text {
+    #tor-meet-elena-cta .tor-meet-elena-text {
       font-size: 12px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    #pcsu-analysis-cta .pcsu-analysis-link::before {
+    #tor-meet-elena-cta .tor-meet-elena-link::before {
       animation: none;
     }
-    #pcsu-analysis-cta .pcsu-analysis-link,
-    #pcsu-analysis-cta .pcsu-analysis-arrow {
+    #tor-meet-elena-cta .tor-meet-elena-link,
+    #tor-meet-elena-cta .tor-meet-elena-arrow {
       transition: none;
     }
   }
 </style>
+              <style>
+  /* Place this embed in the homepage section, before the floating Elena embed. */
+  html:not(.tor-elena-launcher-revealed) #ae-floating-chat-button {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  #tor-meet-elena-notice {
+    display: block;
+    margin-top: 8px;
+    color: #f5f2e9;
+    font: 12px/1.4 Arial, sans-serif;
+    text-align: center;
+  }
+  #tor-meet-elena-notice:empty { display: none; }
+</style>
+              <p id="tor-meet-elena-notice" role="status" aria-live="polite"></p>
               <script>
-  (function () {
-    "use strict";
-    var destination =
-      "https://pcsunited-com-28346d.webflow.io/air-force/financial-analysis";
-    var link = document.getElementById("pcsu-analysis-link");
-    if (!link || link.dataset.pcsuNavigationReady === "1") {
-      return;
+(function () {
+  "use strict";
+  var cta = document.getElementById("tor-meet-elena-link");
+  if (!cta || cta.dataset.elenaLaunchReady === "1") return;
+  cta.dataset.elenaLaunchReady = "1";
+  var notice = document.getElementById("tor-meet-elena-notice");
+  var pending = false;
+  var poll = null;
+  var deadline = null;
+  function revealLauncher() {
+    document.documentElement.classList.add("tor-elena-launcher-revealed");
+  }
+  var revealTimer = setTimeout(revealLauncher, Math.max(0, 30000 - performance.now()));
+  function cleanup() {
+    clearInterval(poll);
+    clearTimeout(deadline);
+    pending = false;
+  }
+  function connect() {
+    var api = window.OrozcoAskElena;
+    var panel = document.getElementById("ae-side-panel");
+    if (!api || !panel || typeof api.open !== "function") return;
+    try {
+      if (!panel.open) api.open();
+      if (!panel.open) return;
+      // The Elena runtime now owns automatic microphone activation for all entry points.
+      var call = document.getElementById("ae-call");
+      if (call && call.textContent.trim() === "Talk to Elena") call.click();
+      cleanup();
+    } catch (error) {
+      cleanup();
+      notice.textContent = "Elena could not open. Please try the Ask Elena icon.";
     }
-    link.dataset.pcsuNavigationReady = "1";
-    link.addEventListener("click", function (event) {
-      event.preventDefault();
-      /*
-       * First try to navigate the full browser window.
-       * This prevents the destination from loading inside an iframe.
-       */
-      try {
-        if (window.top && window.top !== window.self) {
-          window.top.location.assign(destination);
-          return;
-        }
-        window.location.assign(destination);
-      } catch (error) {
-        /*
-         * Some sandboxed frames block top-level navigation.
-         * In that case, open the page in a new browser tab.
-         */
-        var newWindow = window.open(
-          destination,
-          "_blank",
-          "noopener,noreferrer"
-        );
-        if (!newWindow) {
-          window.location.href = destination;
-        }
-      }
-    });
-  })();
+  }
+  cta.addEventListener("click", function () {
+    clearTimeout(revealTimer);
+    revealLauncher();
+    notice.textContent = "";
+    if (pending) return;
+    pending = true;
+    deadline = setTimeout(function () {
+      cleanup();
+      notice.textContent = "Elena is taking longer to load. Please try again.";
+    }, 15000);
+    poll = setInterval(connect, 150);
+    connect();
+  });
+  window.addEventListener("pagehide", cleanup);
+})();
 </script>
             </div>
           </div>
@@ -1728,16 +1778,16 @@
       <div data-tor-node="n157" class="tl-values">
         <div data-tor-node="n158" class="tl-wrap--tl-values-grid">
           <div data-tor-node="n159">
-            <h3 data-tor-node="n160">Clarity before commitment.</h3>
-            <p data-tor-node="n161">Start with information. Explore at a pace that works for you.</p>
+            <h3 data-tor-node="n160">Real estate guidance, through conversation.</h3>
+            <p data-tor-node="n161">Speak or type naturally. Elena’s conversational A.I. helps you explore homebuying questions, make sense of unfamiliar topics, and find a useful place to begin.</p>
           </div>
           <div data-tor-node="n162">
-            <h3 data-tor-node="n163">Technology with a human purpose.</h3>
-            <p data-tor-node="n164">Useful tools, understandable assumptions, and thoughtful guidance.</p>
+            <h3 data-tor-node="n163">Your goals. A clearer next step.</h3>
+            <p data-tor-node="n164">From exploring your budget to planning a military move, Elena helps you find relevant TOR tools and resources based on what you share.</p>
           </div>
           <div data-tor-node="n165">
-            <h3 data-tor-node="n166">Rooted in service.</h3>
-            <p data-tor-node="n167">Veteran-owned, with a commitment to Texas families and long-term relationships.</p>
+            <h3 data-tor-node="n166">A.I. convenience. Human connection.</h3>
+            <p data-tor-node="n167">Use Elena to explore your options and prepare better questions, then connect with the TOR team when you’re ready for personal guidance.</p>
           </div>
         </div>
       </div>
@@ -1746,11 +1796,8 @@
           <div class="cta-text-wrapper-6">
             <div class="space-mid-2"></div>
             <div class="cta-paragraph">
-              <h2 class="centered-on-mobile slide-in-from-left-animation">Our Mission Statement</h2>
-              <p class="slide-in-from-left-animation-2">We believe real estate should feel informed, modern, and human. Our mission is to help Texas families navigate one of life’s biggest decisions with clarity, confidence, and trusted guidance.<br>‍<br>Founded on values of service, integrity, and long-term relationships, The Orozco Realty combines local insight, modern technology, and personalized support to create a more thoughtful real estate experience.<br></p>
-              <div class="tl-actions-copy">
-                <a type="button" aria-controls="ae-side-panel" aria-haspopup="dialog" data-tor-open-elena="" href="about-us.html" class="tl-btn w-button"><span aria-hidden="true">About TheOrozcoRealty ↗</span></a>
-              </div>
+              <h2 class="centered-on-mobile slide-in-from-left-animation">Our Core Values </h2>
+              <p class="slide-in-from-left-animation-2">We Don&#x27;t Believe Every Home Should Be Bought.<br><br>‍We believe every home should be evaluated. Your finances, your lifestyle and your future deserve more than a sales pitch. <br>Our technology challenges assumptions, reveals financial realities and helps you determine whether homeownership is the right decision.<br>We believe real estate should feel informed, modern, and human. Our mission is to help Texas families navigate one of life’s biggest decisions with clarity, confidence, and trusted guidance.<br></p>
             </div>
           </div>
         </div>
@@ -1769,7 +1816,7 @@
                 starts with a plan.</h2>
               <p data-tor-node="n173">Explore the Buyer Platform at your pace, or talk with our team about your goals. We’ll help you find a useful place to begin.</p>
               <div data-tor-node="n174" class="tl-actions">
-                <a data-tor-node="n175" href="buy/home-page.html" class="tl-btn w-inline-block"><span>Explore the Buyer Platform </span><span data-tor-node="n176" aria-hidden="true">↗</span></a>
+                <a data-tor-node="n175" href="/buy/home-page" class="tl-btn w-inline-block"><span>Explore the Buyer Platform </span><span data-tor-node="n176" aria-hidden="true">↗</span></a>
                 <a data-tor-node="n177" href="#tl-journey" class="tl-link w-inline-block"><span>Explore your options </span><span data-tor-node="n178" aria-hidden="true">↑</span></a>
               </div>
             </div>
@@ -1830,7 +1877,24 @@
           </div>
         </div>
       </div>
-      <section class="tor-intro-section"></section>
+      <section class="tor-intro-section">
+        <section aria-labelledby="pcsu26-title" class="pcsu26-hero">
+          <div class="pcsu26-hero-copy-copy">
+            <h6 class="pcsu-title"> Military Intelligence Platform</h6>
+            <h1 id="pcsu26-title" class="pcsu26-h1-2">Military Support</h1>
+            <p class="pcsu26-lead-2">PCSUnited.com is a military intelligence platform. Explore PCS planning, military pay and housing resources, and VA homebuying information through an OrozcoRealty build platoform.</p>
+            <a href="https://pcsunited.com" target="_blank" class="pcsu26-primary">Visit PCSUnited.com<span aria-hidden="true">→</span></a>
+            <p class="pcsu26-reassurance">Free to use. No account. No sales pressure.</p>
+            <p class="pcsu26-audience">For service members, veterans, and military families.<br></p>
+          </div>
+          <div class="pcsu26-hero-visual">
+            <a href="military/air-force.html" class="w-inline-block"><img src="images/Military-New-Home.png" loading="lazy" width="Auto" height="Auto" alt="Home is where the Air Force sends us." srcset="images/bafab13b1bfb46db75565125747a8822_Property-Small-Image-7-p-500.png 500w, images/bafab13b1bfb46db75565125747a8822_Property-Small-Image-7-p-800.png 800w, images/bafab13b1bfb46db75565125747a8822_Property-Small-Image-7-p-1080.png 1080w, images/Military-New-Home.png 1568w" sizes="(max-width: 479px) 88vw, (max-width: 767px) 93vw, (max-width: 991px) 98vw, 100vw" class="pcsu26-hero-image-2"></a>
+            <div class="pcsu26-image-note-2"><span class="pcsu26-note-label">MORE THAN A CHANGE OF ADDRESS</span>
+              <p class="pcsu26-note-text-2">PCSUnited.com</p>
+            </div>
+          </div>
+        </section>
+      </section>
       <div data-tor-node="modal-shell" class="w-embed">
         <dialog id="tl-tool-dialog" aria-labelledby="tl-tool-title">
           <div class="tl-tool-head">
@@ -1890,22 +1954,6 @@
           </div>
         </dialog>
       </div>
-      <section aria-labelledby="pcsu26-title" class="pcsu26-hero">
-        <div class="pcsu26-hero-copy-copy">
-          <h6 class="main-headline-tor">Military Intelligence Platform</h6>
-          <h1 id="pcsu26-title" class="pcsu26-h1-2">Military Support</h1>
-          <p class="pcsu26-lead-2">PCSUnited.com is a military intelligence platform. Explore PCS planning, military pay and housing resources, and VA homebuying information through an OrozcoRealty build platoform.</p>
-          <a href="https://pcsunited.com" target="_blank" class="pcsu26-primary">Visit PCSUnited.com<span aria-hidden="true">→</span></a>
-          <p class="pcsu26-reassurance">Free to use. No account. No sales pressure.</p>
-          <p class="pcsu26-audience">For service members, veterans, and military families.<br></p>
-        </div>
-        <div class="pcsu26-hero-visual">
-          <a href="military/air-force.html" class="w-inline-block"><img src="images/tor-military-new-home.png" loading="lazy" width="Auto" height="Auto" alt="A service member and partner reviewing paperwork together at home." srcset="images/tor-military-new-home-p-500.png 500w, images/tor-military-new-home-p-800.png 800w, images/tor-military-new-home-p-1080.png 1080w, images/tor-military-new-home.png 1568w" sizes="(max-width: 479px) 88vw, (max-width: 767px) 93vw, (max-width: 991px) 98vw, 100vw" class="pcsu26-hero-image-2"></a>
-          <div class="pcsu26-image-note-2"><span class="pcsu26-note-label">MORE THAN A CHANGE OF ADDRESS</span>
-            <p class="pcsu26-note-text-2">A move that works<br>for your whole family.</p>
-          </div>
-        </div>
-      </section>
     </main>
     <div class="w-embed w-script"><!--  ASK ELENA — floating button and right-side panel wrapper  -->
       <style>
@@ -2001,6 +2049,8 @@
     max-height:none;
   }
   #ae-side-panel #ae-left {
+    padding-left:15px;
+    padding-right:15px;
     max-height:calc(100vh - 56px);
     max-height:calc(100dvh - 56px);
     overflow-y:auto;
@@ -2143,8 +2193,8 @@
     #ae-call-status:empty{display:none}
     @media (max-width:1199px){#ae-side-panel .ae-side-panel-content{padding-top:0}#ae-side-panel #ae-side-panel-close{position:fixed;right:12px;top:12px;z-index:5}#ae-left .ae-links{margin:10px 0 0;display:flex;flex-direction:row;overflow-x:auto;padding:4px}#ae-left .ae-link-btn{white-space:nowrap;flex:none}#ae-left .ae-badge{margin-top:8px}#ae-side-panel #ae-container{gap:8px}#ae-side-panel #ae-right{height:55dvh;min-height:340px;max-height:650px}#ae-side-panel #ae-left{padding:18px 12px 8px}#ae-side-panel .ae-avatar-wrapper{margin-bottom:10px}}
     .ae-avatar-wrapper {
-      width:168px;
-      height:168px;
+      width:184.8px;
+      height:184.8px;
       margin:0 auto 18px auto;
       position:relative;
       border-radius:50%;
@@ -2162,8 +2212,8 @@
     .ae-avatar {
       position:relative;
       z-index:2;
-      width:168px;
-      height:168px;
+      width:184.8px;
+      height:184.8px;
       border-radius:50%;
       background-image:url("https://cdn.prod.website-files.com/691facbe35fbba00c096f2b7/6b0c1e8ed7a396370eff09dc_Elena-Professional.jpg");
       background-size:cover;
@@ -2291,23 +2341,6 @@
       font-weight:700;
       color:var(--ae-muted);
       max-width:540px;
-    }
-    .ae-topbar-pill{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:10px 12px;
-      border-radius:999px;
-      background:rgba(201,170,115,.08);
-      border:1px solid var(--ae-line);
-      font-size:11px;
-      line-height:1;
-      font-weight:900;
-      letter-spacing:.10em;
-      text-transform:uppercase;
-      color:var(--ae-gold2);
-      white-space:nowrap;
-      box-shadow:var(--ae-shadow-soft);
     }
     .ae-input:focus {
       border-color:rgba(201,170,115,.52);
@@ -2468,7 +2501,6 @@
                     <h2>Ask Elena</h2>
                     <p>Find your next step at The Orozco Realty.</p>
                   </div>
-                  <div class="ae-topbar-pill">The Orozco Realty</div>
                 </div>
                 <div class="ae-chat" id="ae-chat" role="log" aria-live="polite" aria-label="Conversation with Elena"></div>
                 <div class="ae-footer">
@@ -2477,7 +2509,238 @@
                 </div>
               </div>
             </div>
-            <script defer="" src="https://tor-reso-preview.netlify.app/assets/elena-d4ef98ea4552bfbb.js" integrity="sha384-ZY+BOy6wPc6T5HHv4nluvud8WvbMx83vtlMas3zHQPc/7CoRUNBfH03bJafVeZwZ" crossorigin="anonymous"></script>
+            <script>
+(() => {
+  'use strict';
+  const root = document.getElementById('ask-elena-shell');
+  if (!root || root.dataset.elenaEmbedReady === '1') return;
+  root.dataset.elenaEmbedReady = root.dataset.elenaReady = '1';
+  const byId = id => document.getElementById(id);
+  const dialog = byId('ae-side-panel'), video = byId('ae-live-video');
+  const callButton = byId('ae-call'), faceButton = byId('ae-face-button');
+  const status = byId('ae-call-status'), chat = byId('ae-chat');
+  const input = byId('ae-input'), send = byId('ae-send');
+  const micButton = byId('ae-mic'), soundButton = byId('ae-sound');
+  let current = null;
+  let cleanup = Promise.resolve();
+  const connectionVersion = '2026-12-03.2';
+  function report(error, stage) {
+    // Never log session tokens, request headers, or microphone data.
+    console.warn('[Ask Elena]', {version: connectionVersion, stage,
+      code: error.code || error.name || 'CONNECTION_ERROR', status: error.statusCode || 0});
+  }
+  function retire(call) {
+    if (call.retiring) return call.retiring;
+    call.retiring = (async () => {
+      // stopStreaming cannot cancel an engine allocation that has not returned yet.
+      // Drain it first, then stop it before allowing another session to start.
+      await call.previousCleanup;
+      try { await call.starting; } catch {}
+      try { await call.client?.stopStreaming(); } catch {}
+    })();
+    cleanup = call.retiring;
+    return cleanup;
+  }
+  const destinations = new Map(Array.from(root.querySelectorAll('.ae-links a'), link =>
+    [link.textContent.trim().toLowerCase(), link.href]));
+  function writeMessage(line, role, text) {
+    line.replaceChildren();
+    if (role !== 'persona') { line.textContent = text; return; }
+    for (const part of text.split(/\b(About Us|Military|Buy|Sell)\b/gi)) {
+      const url = destinations.get(part.toLowerCase());
+      if (!url) { line.append(part); continue; }
+      const link = document.createElement('a');
+      link.href = url;
+      link.textContent = part;
+      link.style.color = 'inherit';
+      line.append(link);
+    }
+  }
+  function bubble(role, text) {
+    const line = document.createElement('div');
+    line.className = 'ae-msg ' + (role === 'user' ? 'ae-user' : 'ae-bot');
+    writeMessage(line, role, text);
+    chat.append(line);
+    chat.scrollTop = chat.scrollHeight;
+    return line;
+  }
+  function render(message = '') {
+    const label = current ? (current.ready ? 'End conversation' : 'Cancel connection') : 'Talk to Elena';
+    callButton.textContent = label;
+    faceButton.setAttribute('aria-label', label);
+    micButton.disabled = !current?.ready || !!current.micPending;
+    micButton.setAttribute('aria-checked', String(!!current?.mic));
+    micButton.textContent = current?.mic ? 'Microphone on' : 'Microphone off';
+    status.textContent = message;
+    send.disabled = !!current && !current.ready;
+  }
+  function stop(message = '') {
+    const call = current;
+    current = null;
+    if (call) {
+      call.abort.abort();
+      call.source?.disconnect();
+      call.destination?.stream.getTracks().forEach(track => track.stop());
+      call.audio?.close().catch(() => {});
+      clearTimeout(call.timer);
+      call.mic?.getTracks().forEach(track => track.stop());
+      void retire(call);
+    }
+    soundButton.hidden = true;
+    video.pause(); video.srcObject = null;
+    video.classList.remove('ae-playing');
+    render(message);
+  }
+  function failMessage(error) {
+    const code = String(error.code || '');
+    const detail = String(error.message || '');
+    if (error.name === 'NotAllowedError' || /MICROPHONE_PERMISSION_DENIED/i.test(code + detail)) return 'Allow microphone access to talk, or type a question below.';
+    if (error.name === 'NotFoundError') return 'No microphone was found. You can still type a question.';
+    if (/MAX_CONCURRENT_SESSIONS_REACHED/.test(code) || /concurrent session limit reached/i.test(detail)) return 'Elena is in another conversation or finishing the previous one. Please try again shortly.';
+    if (/SPEND_CAP_REACHED/.test(code) || /spend cap reached/i.test(detail)) return 'Voice conversations are unavailable because the service’s spending cap was reached.';
+    // The SDK also uses USAGE_LIMIT_REACHED for unrecognized HTTP 429 responses.
+    // It is not proof that the account has run out of included minutes.
+    if (error.statusCode === 429 || /USAGE_LIMIT_REACHED/.test(code)) return 'Elena’s service is temporarily limiting new connections. Please wait a moment and try again.';
+    if (error.statusCode === 401 || error.statusCode === 403 || /AUTHENTICATION|AUTHORIZATION/.test(code)) return 'Elena could not authorize this connection. Please refresh the page and try again.';
+    if (/WEBRTC|SIGNALLING/.test(code)) return 'Elena’s audio and video connection could not be established. Please check your network and try again.';
+    if (error.statusCode === 503) return 'Elena’s service is temporarily busy. Please try again shortly.';
+    if (error.name === 'TimeoutError' || error.name === 'AbortError') return 'Connecting to Elena took too long. Please try again.';
+    return 'Elena couldn’t connect to the conversation service. Please try again shortly.';
+  }
+  async function start() {
+    if (current || !dialog.open) return null;
+    const call = {previousCleanup: cleanup, stage: 'preparing', abort: new AbortController(), ready: false, mic: null, client: null, messages: new Map()};
+    current = call;
+    try {
+      // A silent input track lets the visitor attach a microphone later in the same session.
+      call.audio = new AudioContext();
+      call.destination = call.audio.createMediaStreamDestination();
+      void call.audio.resume().catch(() => {});
+      render('Connecting to Elena…');
+      await call.previousCleanup;
+      if (current !== call) return null;
+      call.stage = 'authorization';
+      call.timer = setTimeout(() => { if (current === call) stop('The connection timed out. Try again.'); }, 45000);
+      const [sdk, response] = await Promise.all([
+        import('https://cdn.jsdelivr.net/npm/@anam-ai/js-sdk@4.29.3/+esm'),
+        fetch('https://api.anam.ai/v1/auth/widget', {method:'POST', credentials:'omit', signal:call.abort.signal, headers:{'Content-Type':'application/json'}, body:JSON.stringify({agentId:'8a347f9e-a615-48fc-845f-7cdc81eb78d7'})})
+      ]);
+      if (!response.ok) {
+        const error = new Error('Widget authorization failed');
+        error.statusCode = response.status;
+        error.code = 'WIDGET_AUTHORIZATION_FAILED';
+        throw error;
+      }
+      const {sessionToken} = await response.json();
+      if (current !== call) return null;
+      if (!sessionToken) throw new Error('Missing session');
+      call.stage = 'session-start';
+      // A session-start POST must not be automatically retried: a slow response
+      // can already have reserved the account's only concurrent session.
+      const client = call.client = sdk.createClient(sessionToken, {
+        api: {requestTimeoutMs: 35000, retry: {maxAttempts: 1}}
+      });
+      // Wait for Anam's dialogue engine; the first video frame can arrive before it is ready for a question.
+      const waitFor = register => new Promise(resolve => {
+        register(resolve);
+        call.abort.signal.addEventListener('abort', resolve, {once:true});
+      });
+      const engineReady = waitFor(done => client.addListener(sdk.AnamEvent.SESSION_READY, done));
+      client.addListener(sdk.AnamEvent.CONNECTION_CLOSED, (reason, details) => {
+        if (current !== call) return;
+        const error = {code: String(reason), message: typeof details === 'string' ? details : ''};
+        if (reason === sdk.ConnectionClosedCode?.NORMAL) stop('Conversation ended.');
+        else { report(error, call.stage); stop(failMessage(error)); }
+      });
+      client.addListener(sdk.AnamEvent.MESSAGE_HISTORY_UPDATED, history => {
+        if (current !== call) return;
+        for (const item of history) {
+          if (!item.content || !item.id || !['user','persona'].includes(item.role)) continue;
+          let line = call.messages.get(item.id);
+          if (!line) { line = bubble(item.role,item.content); call.messages.set(item.id,line); }
+          else if (line.textContent !== item.content) writeMessage(line, item.role, item.content);
+        }
+      });
+      call.starting = client.streamToVideoElement(video.id, call.destination.stream);
+      await Promise.all([call.starting, engineReady]);
+      if (current !== call) { await retire(call); return null; }
+      clearTimeout(call.timer);
+      call.ready = true;
+      call.stage = 'conversation';
+      call.timer = setTimeout(() => { if (current === call) stop('Your 60-second conversation has ended.'); }, 60000);
+      // Start voice on every new conversation; the browser still controls permission.
+      void enableMicrophone(call);
+      return client;
+    } catch (error) {
+      if (current === call) { report(error, call.stage); stop(failMessage(error)); }
+      return null;
+    }
+  }
+  video.addEventListener('playing', () => { if (current) video.classList.add('ae-playing'); });
+  root.querySelector('.ae-links').addEventListener('click', event => {
+    if (event.target.closest('a')) stop();
+  });
+  dialog.addEventListener('elena-open', () => { void start(); });
+  video.addEventListener('loadedmetadata', () => {
+    const call = current;
+    if (call) video.play().catch(() => { if (current === call && video.paused) soundButton.hidden = false; });
+  });
+  video.addEventListener('playing', () => { soundButton.hidden = true; });
+  soundButton.addEventListener('click', () => { video.play().catch(() => render('Tap Play to hear Elena.')); });
+  async function enableMicrophone(call) {
+    if (current !== call || !call?.ready || call.mic || call.micPending) return;
+    call.micPending = true;
+    render('Allow microphone access to speak.');
+    let stream;
+    let message;
+    try {
+      await call.audio.resume();
+      if (current !== call) return;
+      stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true}, video: false});
+      if (current !== call) return;
+      call.source = call.audio.createMediaStreamSource(stream);
+      call.source.connect(call.destination);
+      call.mic = stream;
+      message = 'Speak to Elena or type below.';
+    } catch { message = 'Microphone unavailable. You can still type.'; }
+    finally {
+      if (stream !== call.mic) stream?.getTracks().forEach(track => track.stop());
+      call.micPending = false;
+      if (current === call) render(message);
+    }
+  }
+  micButton.addEventListener('click', async () => {
+    const call = current;
+    if (!call?.ready || call.micPending) return;
+    if (call.mic) {
+      call.source.disconnect();
+      call.mic.getTracks().forEach(track => track.stop());
+      call.mic = call.source = null;
+      render('You can keep typing.');
+      return;
+    }
+    await enableMicrophone(call);
+  });
+  function toggleCall() { if (current) stop('Conversation ended.'); else void start(); }
+  faceButton.addEventListener('click', toggleCall);
+  callButton.addEventListener('click', toggleCall);
+  async function typeQuestion() {
+    const message = input.value.trim();
+    if (!message || send.disabled) return;
+    const client = current?.ready ? current.client : await start();
+    if (!client || current?.client !== client) return;
+    try { client.sendUserMessage(message); bubble('user', message); if (input.value.trim() === message) input.value = ''; }
+    catch { status.textContent = 'Please try sending your question again.'; }
+  }
+  send.addEventListener('click', typeQuestion);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); void typeQuestion(); } });
+  function reset() { stop(); chat.replaceChildren(); input.value = ''; }
+  dialog.addEventListener('close', reset);
+  window.addEventListener('pagehide', () => stop());
+  window.OrozcoAskElena = {open: () => byId('ae-floating-chat-button').click(), close: () => dialog.close(), reset};
+  reset();
+})();
+</script>
           </div>
         </div>
       </dialog>
