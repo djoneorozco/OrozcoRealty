@@ -1,4 +1,4 @@
-<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Thu Dec 03 2026 03:57:01 GMT+0000 (Coordinated Universal Time)  -->
+<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Thu Dec 10 2026 23:56:34 GMT+0000 (Coordinated Universal Time)  -->
 <html data-wf-page="691facbf35fbba00c096f388" data-wf-site="691facbe35fbba00c096f2b7" lang="en">
 <head>
   <meta charset="utf-8">
@@ -15,6 +15,7 @@
   <link href="css/normalize.css" rel="stylesheet" type="text/css">
   <link href="css/webflow.css" rel="stylesheet" type="text/css">
   <link href="css/orozcorealty.webflow.css" rel="stylesheet" type="text/css">
+  <style>html.w-mod-js:not(.w-mod-ix3):is([line-split="hero-header"]) {visibility: hidden !important;}html.w-mod-js:not(.w-mod-ix3):is([line-split="hero-header"]) * {visibility: hidden !important;}html.w-mod-js:not(.w-mod-ix3):is([fade-in="line"]) {visibility: hidden !important;}html.w-mod-js:not(.w-mod-ix3):is([fade-in="line"]) * {visibility: hidden !important;}html.w-mod-js:not(.w-mod-ix3) :is([line-split="hero-header"], [reveal-content="true"] [line-split="intro"], [reveal-content="true"] [fade-in="intro"], [fade-in="line"], .img-curtain-2, .parallax, [parallax-container="true"] .parallax) {visibility: hidden !important;}</style>
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous">
   <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script>
@@ -24,20 +25,794 @@
   <link href="images/webclip.png" rel="apple-touch-icon">
 </head>
 <body>
-  <div class="_404-page-wrap">
-    <div class="max-width-1440px">
-      <div class="utility-page-content"><img src="images/Logo.png" alt="" class="icon-main">
-        <h1 class="_404-title">404</h1>
-        <p class="centered">Looks like we hit a snag! The page you&#x27;re seeking seems to have gone on an unexpected vacation.</p>
-        <div class="space-text"></div>
-        <div class="row">
-          <a href="#" class="button-yellow w-button">Back To Home</a>
+  <div class="w-embed w-script"><!-- 
+THE OROZCO REALTY • CUSTOM 404 HERO • v1.7
+Paste into the site's 404 page Embed. Use once per page.
+Selected logo retained. Muted, inline background video with an image fallback and
+responsive centered cropping; copper frame, links and reduced-motion support retained.
+All recovery links use canonical site URLs so they work from missing paths.
+This embed supplies the page content; the host must serve the HTTP 404 status.
+ -->
+    <div id="tor-404">
+      <style>
+    #tor-404 {
+      --tor-copper: #e7ab70;
+      --tor-ivory: #f6f1e7;
+      --tor-muted: #dedad2;
+      --tor-line: rgba(231,171,112,.5);
+      width: 100%;
+      isolation: isolate;
+      container: tor-error / inline-size;
+      color: var(--tor-ivory);
+      font: 16px/1.5 Inter, Arial, Helvetica, sans-serif;
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+    #tor-404 *,
+    #tor-404 *::before,
+    #tor-404 *::after {
+      box-sizing: border-box;
+    }
+    #tor-404 h1,
+    #tor-404 h2,
+    #tor-404 p {
+      margin: 0;
+      color: inherit;
+      font-family: inherit;
+    }
+    #tor-404 a {
+      color: inherit;
+      text-decoration: none;
+    }
+    #tor-404 a:focus-visible {
+      outline: 3px solid var(--tor-ivory);
+      outline-offset: 5px;
+    }
+    /* MAIN STAGE */
+    #tor-404 .tor-stage {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      width: 100%;
+      max-width: none;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 48px;
+      padding: clamp(28px, 3.4cqw, 54px);
+      background: #0b0e10;
+    }
+    /* COPPER FRAME */
+    #tor-404 .tor-frame {
+      position: absolute;
+      z-index: 3;
+      inset: 14px;
+      border: 1px solid var(--tor-line);
+      pointer-events: none;
+      background:
+        linear-gradient(var(--tor-copper),var(--tor-copper))
+          left top / 44px 3px no-repeat,
+        linear-gradient(var(--tor-copper),var(--tor-copper))
+          left top / 3px 44px no-repeat,
+        linear-gradient(var(--tor-copper),var(--tor-copper))
+          right top / 44px 3px no-repeat,
+        linear-gradient(var(--tor-copper),var(--tor-copper))
+          right top / 3px 44px no-repeat,
+        linear-gradient(var(--tor-copper),var(--tor-copper))
+          left bottom / 44px 3px no-repeat,
+        linear-gradient(var(--tor-copper),var(--tor-copper))
+          left bottom / 3px 44px no-repeat,
+        linear-gradient(var(--tor-copper),var(--tor-copper))
+          right bottom / 44px 3px no-repeat,
+        linear-gradient(var(--tor-copper),var(--tor-copper))
+          right bottom / 3px 44px no-repeat;
+    }
+    /* ELENA 404 BACKGROUND VIDEO AND POSTER */
+    #tor-404 .tor-photo {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    #tor-404 .tor-photo img,
+    #tor-404 .tor-photo video {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      max-width: none;
+      /* Fill the hero using the widescreen media without extra zoom.
+         Narrow screens crop the sides while keeping Elena centered. */
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    #tor-404 .tor-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      /* Light, even tint for readable text; no opaque side gradients. */
+      background: rgba(11,14,16,.22);
+    }
+    #tor-404 .tor-topline,
+    #tor-404 .tor-intro,
+    #tor-404 .tor-footer {
+      text-shadow: 0 2px 8px rgba(0,0,0,.85);
+    }
+    /* BRAND */
+    #tor-404 .tor-topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    #tor-404 .tor-brand {
+      display: grid;
+      gap: 10px;
+    }
+    #tor-404 .tor-mark {
+      display: block;
+      width: 90px;
+      height: 40px;
+      object-fit: contain;
+      object-position: left center;
+    }
+    #tor-404 .tor-wordmark {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      line-height: 1.2;
+    }
+    #tor-404 .tor-location {
+      max-width: 230px;
+      padding-top: 8px;
+      color: var(--tor-copper);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+    /* INTRODUCTION */
+    #tor-404 .tor-intro {
+      position: relative;
+      max-width: 42%;
+      margin-top: 28px;
+    }
+    #tor-404 h1 {
+      font-size: 44px;
+      font-size: clamp(30px, 3.3cqw, 53px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+    #tor-404 h1 span {
+      color: var(--tor-copper);
+    }
+    #tor-404 .tor-lead {
+      margin-top: 16px;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    #tor-404 .tor-description {
+      margin-top: 12px;
+      color: var(--tor-muted);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    #tor-404 .tor-start {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 44px;
+      margin-top: 16px;
+      color: var(--tor-copper);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+    /* RECOVERY LINKS */
+    #tor-404 .tor-panels {
+      display: grid;
+      grid-template-columns:
+        minmax(0,1fr)
+        minmax(0,1.5fr)
+        minmax(0,1fr);
+      gap: 22px 0;
+      margin-top: 30px;
+    }
+    #tor-404 .tor-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 24px;
+      border: 1px solid var(--tor-line);
+      border-radius: 2px;
+      background: rgba(11,14,16,.91);
+      transition:
+        background .2s ease,
+        border-color .2s ease;
+    }
+    #tor-404 .tor-panel::before,
+    #tor-404 .tor-panel::after {
+      content: "";
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      pointer-events: none;
+    }
+    #tor-404 .tor-panel::before {
+      top: 6px;
+      left: 6px;
+      border-top: 2px solid var(--tor-copper);
+      border-left: 2px solid var(--tor-copper);
+    }
+    #tor-404 .tor-panel::after {
+      right: 6px;
+      bottom: 6px;
+      border-right: 2px solid var(--tor-copper);
+      border-bottom: 2px solid var(--tor-copper);
+    }
+    #tor-404 .tor-panel:hover {
+      background: #192126;
+      border-color: var(--tor-copper);
+    }
+    #tor-404 .tor-search {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    #tor-404 .tor-guidance {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    #tor-404 .tor-resources {
+      grid-column: 3;
+      grid-row: 1;
+    }
+    #tor-404 .tor-contact {
+      grid-column: 3;
+      grid-row: 2;
+    }
+    /* COPPER SCANNING ANIMATIONS */
+    #tor-404 .tor-scan {
+      position: absolute;
+      z-index: 1;
+      top: 3%;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        linear-gradient(
+          90deg,
+          transparent,
+          rgba(231,171,112,.2),
+          var(--tor-copper),
+          rgba(231,171,112,.2),
+          transparent
+        );
+      box-shadow: 0 0 12px rgba(231,171,112,.35);
+      animation: tor404HeroScan 7s ease-in-out infinite;
+    }
+    #tor-404 .tor-guidance .tor-scan {
+      animation-delay: -3.5s;
+    }
+    #tor-404 .tor-resources .tor-scan {
+      animation-delay: -1.75s;
+    }
+    #tor-404 .tor-contact .tor-scan {
+      animation-delay: -5.25s;
+    }
+    @keyframes tor404HeroScan {
+      0% {
+        top: 3%;
+        opacity: 0;
+      }
+      10% {
+        opacity: .6;
+      }
+      65% {
+        opacity: .4;
+      }
+      80%,
+      100% {
+        top: 97%;
+        opacity: 0;
+      }
+    }
+    /* PANEL CONTENT */
+    #tor-404 .tor-kicker {
+      margin-bottom: 12px;
+      color: var(--tor-copper);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    #tor-404 .tor-panel h2 {
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -.025em;
+      overflow-wrap: break-word;
+    }
+    #tor-404 .tor-panel p {
+      margin-top: 12px;
+      color: var(--tor-muted);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    #tor-404 .tor-panel-link {
+      display: block;
+      margin-top: auto;
+      padding-top: 18px;
+      color: var(--tor-copper);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    /* FOOTER */
+    #tor-404 .tor-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+      /* Remaining hero space goes above this final panel. */
+      margin-top: auto;
+      padding-top: 24px;
+      flex-shrink: 0;
+      border-top: 1px solid var(--tor-line);
+    }
+    #tor-404 .tor-footer-title {
+      color: var(--tor-copper);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    #tor-404 .tor-footer p {
+      margin-top: 8px;
+      max-width: 600px;
+      color: var(--tor-muted);
+      font-size: 15px;
+    }
+    #tor-404 .tor-cta {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+      flex-shrink: 0;
+      min-height: 52px;
+      padding: 14px 22px;
+      border: 1px solid var(--tor-copper);
+      background: #0b0e10;
+      font-size: 17px;
+      font-weight: 600;
+    }
+    #tor-404 .tor-cta:hover {
+      background: #263039;
+    }
+    #tor-404 .tor-arrow {
+      color: var(--tor-copper);
+    }
+    /* TABLET / NARROW WEBFLOW CONTAINERS */
+    @container tor-error (max-width: 900px) {
+      #tor-404 .tor-stage {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 32px;
+      }
+      #tor-404 .tor-intro {
+        max-width: 100%;
+      }
+      #tor-404 .tor-description {
+        max-width: 600px;
+      }
+      /* Keep the portrait behind the entire hero on phones and tablets. */
+      #tor-404 .tor-photo {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        margin: 0;
+      }
+      #tor-404 .tor-photo img,
+    #tor-404 .tor-photo video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+      }
+      #tor-404 .tor-photo::after {
+        /* Translucent shading keeps text readable over the photograph. */
+        background: linear-gradient(
+          180deg,
+          rgba(11,14,16,.58) 0%,
+          rgba(11,14,16,.38) 40%,
+          rgba(11,14,16,.12) 65%,
+          rgba(11,14,16,.48) 100%
+        );
+      }
+      #tor-404 .tor-panels {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 18px;
+        margin-top: 18px;
+      }
+      #tor-404 .tor-panel {
+        grid-column: auto;
+        grid-row: auto;
+      }
+      #tor-404 .tor-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+    /* VIEWPORT FALLBACK / LANDSCAPE PHONES */
+    @media (max-width: 900px),
+      (max-height: 500px) and (max-width: 1000px) and (pointer: coarse) {
+      #tor-404 .tor-stage {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 32px;
+      }
+      #tor-404 .tor-intro {
+        max-width: 100%;
+      }
+      #tor-404 .tor-description {
+        max-width: 600px;
+      }
+      /* Keep the portrait behind the entire hero on phones and tablets. */
+      #tor-404 .tor-photo {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        margin: 0;
+      }
+      #tor-404 .tor-photo img,
+    #tor-404 .tor-photo video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+      }
+      #tor-404 .tor-photo::after {
+        /* Translucent shading keeps text readable over the photograph. */
+        background: linear-gradient(
+          180deg,
+          rgba(11,14,16,.58) 0%,
+          rgba(11,14,16,.38) 40%,
+          rgba(11,14,16,.12) 65%,
+          rgba(11,14,16,.48) 100%
+        );
+      }
+      #tor-404 .tor-panels {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 18px;
+        margin-top: 18px;
+      }
+      #tor-404 .tor-panel {
+        grid-column: auto;
+        grid-row: auto;
+      }
+      #tor-404 .tor-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+    /* PHONE / SMALL CONTAINERS */
+    @container tor-error (max-width: 520px) {
+      #tor-404 .tor-stage {
+        padding: 28px 24px;
+      }
+      #tor-404 .tor-frame {
+        inset: 9px;
+      }
+      #tor-404 .tor-topline {
+        flex-direction: column;
+        gap: 14px;
+      }
+      #tor-404 .tor-location {
+        max-width: none;
+        padding: 0;
+        text-align: left;
+      }
+      #tor-404 .tor-wordmark {
+        font-size: clamp(16px, 4.6cqw, 21px);
+        letter-spacing: .06em;
+      }
+      #tor-404 h1 {
+        font-size: 36px;
+      }
+      #tor-404 .tor-lead {
+        font-size: 21px;
+      }
+      #tor-404 .tor-photo {
+        margin: 0;
+      }
+      #tor-404 .tor-panels {
+        grid-template-columns: minmax(0,1fr);
+      }
+      #tor-404 .tor-panel {
+        padding: 24px;
+      }
+      #tor-404 .tor-cta {
+        width: 100%;
+      }
+    }
+    @media (max-width: 520px) {
+      #tor-404 .tor-stage {
+        padding: 28px 24px;
+      }
+      #tor-404 .tor-frame {
+        inset: 9px;
+      }
+      #tor-404 .tor-topline {
+        flex-direction: column;
+        gap: 14px;
+      }
+      #tor-404 .tor-location {
+        max-width: none;
+        padding: 0;
+        text-align: left;
+      }
+      #tor-404 .tor-wordmark {
+        font-size: clamp(16px, 4.6cqw, 21px);
+        letter-spacing: .06em;
+      }
+      #tor-404 h1 {
+        font-size: 36px;
+      }
+      #tor-404 .tor-lead {
+        font-size: 21px;
+      }
+      #tor-404 .tor-photo {
+        margin: 0;
+      }
+      #tor-404 .tor-panels {
+        grid-template-columns: minmax(0,1fr);
+      }
+      #tor-404 .tor-panel {
+        padding: 24px;
+      }
+      #tor-404 .tor-cta {
+        width: 100%;
+      }
+    }
+    /* RESPECT DEVICE REDUCED-MOTION SETTINGS */
+    @media (prefers-reduced-motion: reduce) {
+      #tor-404 .tor-scan {
+        animation: none;
+        opacity: 0;
+      }
+      #tor-404 .tor-panel {
+        transition: none;
+      }
+    }
+    /* PLAYBACK-SYNCHRONIZED HOMEPAGE COUNTDOWN */
+    #tor-404 .tor-countdown {
+      gap: 14px;
+      max-width: 100%;
+      white-space: normal;
+    }
+    #tor-404 .tor-countdown-clock {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+    }
+    #tor-404 .tor-countdown-clock svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      fill: none;
+      stroke-width: 2;
+    }
+    #tor-404 .tor-countdown-track { stroke: rgba(231,171,112,.2); }
+    #tor-404 .tor-countdown-progress {
+      stroke: var(--tor-copper);
+      stroke-linecap: round;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 0;
+    }
+    #tor-404 .tor-countdown.is-running .tor-countdown-progress {
+      animation: none; /* Progress follows actual video playback. */
+    }
+    #tor-404 .tor-countdown-number {
+      color: var(--tor-copper);
+      font-size: 24px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    #tor-404 .tor-countdown-status {
+      max-width: 175px;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    @keyframes tor404Countdown {
+      to { stroke-dashoffset: 100; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #tor-404 .tor-countdown.is-running .tor-countdown-progress {
+        animation: none;
+      }
+    }
+    /* Reveal moving footage only after playback actually starts. */
+    #tor-404 .tor-photo video { opacity: 0; }
+    #tor-404 .tor-photo video.is-playing { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      #tor-404 .tor-photo video { display: none; }
+    }
+  </style>
+      <section class="tor-stage" aria-labelledby="tor-404-title">
+        <div class="tor-frame" aria-hidden="true"></div>
+        <!--  BRAND: original selected logo retained  -->
+        <div class="tor-topline">
+          <a class="tor-brand" href="https://theorozcorealty.com/" aria-label="The Orozco Realty home">
+            <img class="tor-mark" src="images/TOR.png" width="90" height="40" alt="" decoding="async">
+            <span class="tor-wordmark">THE OROZCO REALTY</span>
+          </a>
+          <span class="tor-location">
+            A little unexpected.<br>
+            You’re still welcome.
+          </span>
         </div>
-      </div>
+        <!--  404 MESSAGE  -->
+        <div class="tor-intro">
+          <h1 id="tor-404-title"><span>404</span> · Page not found</h1>
+          <p class="tor-lead">Oops! You caught us before we were ready.</p>
+          <p class="tor-description">
+            Elena’s still setting up, and this page can’t be found.
+            The link may have changed, or the address may be incorrect.
+            Let’s get you back to a familiar place.
+          </p>
+          <a class="tor-start" href="https://theorozcorealty.com/">
+            Take me home <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <!--  BACKGROUND VIDEO: selected image retained as a loading/autoplay fallback  -->
+        <div class="tor-photo" aria-hidden="true">
+          <img src="images/Elena-A.I-Concierge-for-Air-Force.jpg" width="1672" height="941" alt="" loading="eager" decoding="async" fetchpriority="high">
+          <video class="tor-background-video" autoplay="" muted="" playsinline="" webkit-playsinline="" preload="auto" tabindex="-1" disablepictureinpicture="" poster="https://cdn.prod.website-files.com/691facbe35fbba00c096f2b7/6b173ec9c25b26d8ecbe54cb_3e8e6df58bac75a7a05292af838af9cb_Amy%20A.I%20Concierge%20for%20Air%20Force.jpg">
+            <source src="https://media.theorozcorealty.com/404-Video.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="tor-footer">
+          <div>
+            <div class="tor-footer-title">Let’s get you back home.</div>
+            <p>Return to TheOrozcoRealty.com for homebuying guidance, planning tools, and a fresh starting point.</p>
+          </div>
+          <a class="tor-cta tor-countdown" href="https://theorozcorealty.com/" aria-label="Go to the homepage now">
+            <span class="tor-countdown-clock" aria-hidden="true">
+              <svg viewbox="0 0 48 48" focusable="false">
+                <circle class="tor-countdown-track" cx="24" cy="24" r="20"></circle>
+                <circle class="tor-countdown-progress" cx="24" cy="24" r="20" pathlength="100"></circle>
+              </svg>
+              <span class="tor-countdown-number">4</span>
+            </span>
+            <span role="status" aria-live="polite" aria-atomic="true" class="tor-countdown-status">Returning home in 4 seconds</span>
+          </a>
+        </div>
+      </section>
+      <script>
+(() => {
+  const root = document.getElementById('tor-404');
+  const countdown = root && root.querySelector('.tor-countdown');
+  if (!countdown || countdown.dataset.started === 'true') return;
+  countdown.dataset.started = 'true';
+  const video = root.querySelector('.tor-background-video');
+  const number = countdown.querySelector('.tor-countdown-number');
+  const status = countdown.querySelector('.tor-countdown-status');
+  const progress = countdown.querySelector('.tor-countdown-progress');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const destination = 'https://theorozcorealty.com/';
+  const fallbackSeconds = 4;
+  let mode = 'loading';
+  let frame = 0;
+  let watchdog = 0;
+  let deadline = 0;
+  let previous = -1;
+  const display = (remaining, total) => {
+    const seconds = Math.max(0, Math.ceil(remaining));
+    if (seconds !== previous) {
+      previous = seconds;
+      number.textContent = String(seconds);
+      status.textContent = seconds > 0
+        ? `Returning home in ${seconds} ${seconds === 1 ? 'second' : 'seconds'}`
+        : 'Returning home…';
+    }
+    progress.style.strokeDashoffset = String(100 * (1 - Math.max(0, Math.min(1, remaining / total))));
+  };
+  const finish = () => {
+    if (mode === 'done') return;
+    mode = 'done';
+    window.clearTimeout(watchdog);
+    window.cancelAnimationFrame(frame);
+    display(0, fallbackSeconds);
+    window.location.replace(destination);
+  };
+  const tick = () => {
+    if (mode === 'done') return;
+    if (mode === 'fallback') {
+      const remaining = Math.max(0, (deadline - performance.now()) / 1000);
+      display(remaining, fallbackSeconds);
+      if (remaining <= 0) { finish(); return; }
+    } else if (mode === 'video' && Number.isFinite(video.duration) && video.duration > 0) {
+      display(Math.max(0, video.duration - video.currentTime), video.duration);
+    }
+    frame = window.requestAnimationFrame(tick);
+  };
+  const fallback = () => {
+    if (mode === 'done' || mode === 'fallback') return;
+    mode = 'fallback';
+    window.clearTimeout(watchdog);
+    window.cancelAnimationFrame(frame);
+    if (video) {
+      video.autoplay = false;
+      video.pause();
+      video.classList.remove('is-playing');
+    }
+    deadline = performance.now() + fallbackSeconds * 1000;
+    display(fallbackSeconds, fallbackSeconds);
+    tick();
+  };
+  // Leave a useful image and countdown if loading or playback stalls.
+  const armWatchdog = () => {
+    window.clearTimeout(watchdog);
+    watchdog = window.setTimeout(fallback, 8000);
+  };
+  countdown.href = destination;
+  if (!video || motion.matches) { fallback(); return; }
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.loop = false;
+  video.addEventListener('playing', () => {
+    if (mode === 'fallback' || mode === 'done' || motion.matches) {
+      video.pause();
+      return;
+    }
+    mode = 'video';
+    window.clearTimeout(watchdog);
+    window.cancelAnimationFrame(frame);
+    video.classList.add('is-playing');
+    tick();
+  });
+  video.addEventListener('ended', () => { if (mode === 'video') finish(); });
+  video.addEventListener('error', fallback);
+  const source = video.querySelector('source');
+  if (source) source.addEventListener('error', fallback);
+  video.addEventListener('waiting', () => { if (mode === 'video') armWatchdog(); });
+  video.addEventListener('stalled', () => { if (mode === 'video') armWatchdog(); });
+  const motionChanged = () => { if (motion.matches) fallback(); };
+  if (motion.addEventListener) motion.addEventListener('change', motionChanged);
+  else if (motion.addListener) motion.addListener(motionChanged);
+  number.textContent = '…';
+  status.textContent = 'Loading video…';
+  armWatchdog();
+  try {
+    const attempt = video.play();
+    if (attempt && typeof attempt.catch === 'function') attempt.catch(fallback);
+  } catch (_) { fallback(); }
+})();
+  </script>
     </div>
   </div>
   <script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=691facbe35fbba00c096f2b7" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
   <script src="js/webflow.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/gsap/3.15.0/gsap.min.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/gsap/3.15.0/SplitText.min.js" type="text/javascript"></script>
   <script src="https://cdn.prod.website-files.com/gsap/3.15.0/ScrollTrigger.min.js" type="text/javascript"></script>
 </body>
 </html>
