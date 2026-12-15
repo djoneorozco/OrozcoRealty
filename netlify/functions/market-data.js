@@ -21,8 +21,8 @@
 // netlify/functions/data/market/san-antonio.json
 // ============================================================
 
-import fs from "fs/promises";
-import path from "path";
+const fs = require("fs/promises");
+const path = require("path");
 
 const CENSUS_BASE = "https://api.census.gov/data";
 const DEFAULT_CENSUS_YEAR = "2024";
@@ -560,7 +560,7 @@ async function loadMarketJson(city) {
   return JSON.parse(raw);
 }
 
-export async function handler(event) {
+exports.handler = async function handler(event) {
   if (event.httpMethod === "OPTIONS") {
     return {
       statusCode: 204,
@@ -676,4 +676,4 @@ export async function handler(event) {
       "Cache-Control": "no-store"
     });
   }
-}
+};
