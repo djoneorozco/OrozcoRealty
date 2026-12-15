@@ -1,4 +1,4 @@
-<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Thu Dec 10 2026 23:56:34 GMT+0000 (Coordinated Universal Time)  -->
+<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Tue Dec 15 2026 05:19:35 GMT+0000 (Coordinated Universal Time)  -->
 <html data-wf-page="691facbf35fbba00c096f3f2" data-wf-site="691facbe35fbba00c096f2b7" lang="en">
 <head>
   <meta charset="utf-8">
@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous">
   <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script>
-  <script type="text/javascript">WebFont.load({  google: {    families: ["PT Serif:400,400italic,700,700italic","Droid Serif:400,400italic,700,700italic","Varela:400","Montserrat:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic","Inconsolata:400,700","Lato:100,100italic,300,300italic,400,400italic,700,700italic,900,900italic","Open Sans:300,300italic,400,400italic,600,600italic,700,700italic,800,800italic","Barlow:300,400,500,600,700","Barlow Condensed:300,400,500,600,700","Gilda Display:300,400,500,600,700","Material Icons Outlined:300,400,500,600,700","Material Icons Two Tone:300,400,500,600,700","Material Symbols Outlined:300,400,500,600,700"]  }});</script>
+  <script type="text/javascript">WebFont.load({  google: {    families: ["PT Serif:400,400italic,700,700italic","Droid Serif:400,400italic,700,700italic","Varela:400","Montserrat:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic","Inconsolata:400,700","Lato:100,100italic,300,300italic,400,400italic,700,700italic,900,900italic","Open Sans:300,300italic,400,400italic,600,600italic,700,700italic,800,800italic","Merriweather:300,300italic,400,400italic,700,700italic,900,900italic","Barlow:300,400,500,600,700","Barlow Condensed:300,400,500,600,700","Gilda Display:300,400,500,600,700","Material Icons Outlined:300,400,500,600,700","Material Icons Two Tone:300,400,500,600,700","Material Symbols Outlined:300,400,500,600,700"]  }});</script>
   <script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script>
   <link href="../images/favicon.png" rel="shortcut icon" type="image/x-icon">
   <link href="../images/webclip.png" rel="apple-touch-icon">
@@ -401,7 +401,7 @@ body { overflow-wrap: break-word; }
   const nav=document.querySelector('.modern-navbar-2'),menu=nav?.querySelector('.navbar-fullscreen-menu-2'),button=nav?.querySelector('.navbar-two-menu-button-5');
   if(!menu||!button)return;
   const mq=matchMedia('(max-width:991px)');
-  [['.blog-text','/military/financial-guidance'],['.contact-text','/military/va-homebuying-guide'],['.home-text','/blogs-and-more']].forEach(([selector,url])=>{
+  [['.blog-text','/military/financial-guidance'],['.contact-text','/military/va-homebuying-guide'],['.home-text','/properties']].forEach(([selector,url])=>{
    const text=menu.querySelector(selector);if(!text||text.closest('a'))return;
    const link=document.createElement('a');link.className='tor-main-menu-destination';link.href=url;text.before(link);link.append(text);
    const arrow=link.nextElementSibling;if(arrow?.classList.contains('navbar-two-arrow-wrapper'))link.append(arrow);
@@ -604,7 +604,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
                   <div class="navbar-two-arrow-wrapper overflow-hidden"><img src="../images/Arrow.svg" loading="lazy" width="32" height="22" alt="Icon" data-w-id="b1528e0d-a6c8-b084-10ee-3837d94d0fb9" class="navbar-two-arrow blog-arrow"></div>
                 </div>
                 <div data-w-id="b1528e0d-a6c8-b084-10ee-3837d94d0fba" class="w-layout-hflex navbar-two-menu-items">
-                  <a href="/military/air-force" class="tor-main-menu-destination w-inline-block">
+                  <a href="/military/support" class="tor-main-menu-destination w-inline-block">
                     <div data-w-id="b1528e0d-a6c8-b084-10ee-3837d94d0fbc" class="menu-big-text pages-text">Military</div>
                     <div class="navbar-two-arrow-wrapper overflow-hidden"><img src="../images/Arrow.svg" loading="lazy" width="32" height="22" alt="Icon" data-w-id="b1528e0d-a6c8-b084-10ee-3837d94d0fbf" class="navbar-two-arrow pages-arrow"></div>
                   </a>
@@ -622,10 +622,10 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
                 <div data-w-id="b1528e0d-a6c8-b084-10ee-3837d94d0fcb" class="w-layout-vflex sub-menu portfolio-sub-menu">
                   <a href="../about-us.html" class="sub-menu-text">About TheOrozcoRealty</a>
                   <a href="../resources-page.html" class="sub-menu-text">Information Center</a>
-                  <a href="/contact-us/contact-us" class="sub-menu-text">Contact Us</a>
+                  <a href="/utilities/contact-orozco-realty" class="sub-menu-text">Contact Us</a>
                 </div>
                 <div data-w-id="b1528e0d-a6c8-b084-10ee-3837d94d0fd2" class="w-layout-vflex sub-menu blog-menu">
-                  <a href="/military/air-force-pcs-support#pcs1-find" class="sub-menu-text">BAH &amp; Base Pay</a>
+                  <a href="/military/pcs-support#pcs1-find" class="sub-menu-text">BAH &amp; Base Pay</a>
                   <a href="https://thewing.netlify.app/Retirement-Calculator/" class="sub-menu-text">Retirement Calculator</a>
                   <a href="https://thewing.netlify.app/VA-Calculator/?amy=tor" class="sub-menu-text">VA Calculator</a>
                 </div>
@@ -641,14 +641,14 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
                 <div data-w-id="b1528e0d-a6c8-b084-10ee-3837d94d0fe5" class="w-layout-hflex military">
                   <div class="w-layout-vflex sub-menu">
                     <a href="../military/pcs-support.html" class="sub-menu-text">PCS Support</a>
-                    <a href="/buy/financial-support" class="sub-menu-text">Mortgage Guidance</a>
+                    <a href="/buy/financial-guidance" class="sub-menu-text">Mortgage Guidance</a>
                     <a href="../military/va-homebuying-guide.html" class="sub-menu-text">VA Home Loan Overview</a>
                   </div>
                   <div class="w-layout-vflex sub-menu">
-                    <a href="/military/air-force-pcs-support#pcs1-find" class="sub-menu-text">BAH Calculator</a>
-                    <a href="/military/air-force-pcs-support#pcs1-find" class="sub-menu-text">PCS-Snapshot</a>
-                    <a href="/military/air-force-pcs-support#pcs1-move" class="sub-menu-text">PCS Calculator</a>
-                    <a href="/military/air-force-pcs-support#pcsmap-trigger" class="sub-menu-text">U.S. Base Map</a>
+                    <a href="/military/pcs-support#pcs1-find" class="sub-menu-text">BAH Calculator</a>
+                    <a href="/military/pcs-support#pcs1-find" class="sub-menu-text">PCS-Snapshot</a>
+                    <a href="/military/pcs-support#pcs1-move" class="sub-menu-text">PCS Calculator</a>
+                    <a href="/military/pcs-support#pcsmap-trigger" class="sub-menu-text">U.S. Base Map</a>
                     <a href="../military/va-homebuying-guide.html" class="sub-menu-text">VA Home Loan Education</a>
                   </div>
                 </div>
@@ -696,7 +696,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
         </div>
       </div>
       <div class="w-layout-hflex navbar-two-main-wrapper-3">
-        <a href="#" role="link" class="home-three-nav-logo-3 w-nav-brand"><img src="../images/TOR.png" loading="lazy" width="Auto" height="Auto" alt="" srcset="../images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-500.png 500w, ../images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-800.png 800w, ../images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1080.png 1080w, ../images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1600.png 1600w, ../images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2000.png 2000w, ../images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2600.png 2600w, ../images/TOR.png 2851w" sizes="(max-width: 767px) 98vw, (max-width: 991px) 728px, 940px" class="image-254"></a>
+        <a href="#" role="link" class="home-three-nav-logo-3 w-nav-brand"><img src="../images/TOR.png" loading="lazy" width="Auto" height="Auto" alt="" srcset="../images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-500.png 500w, ../images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-800.png 800w, ../images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1080.png 1080w, ../images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1600.png 1600w, ../images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2000.png 2000w, ../images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2600.png 2600w, ../images/TOR.png 2851w" sizes="(max-width: 479px) 100px, 125px" class="image-254"></a>
         <div data-w-id="b1528e0d-a6c8-b084-10ee-3837d94d102f" class="navbar-two-menu-button-5">
           <div style="-webkit-transform:translate3d(0, 0px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0)" class="navbar-bar bar-one"></div>
           <div class="navbar-bar-copy bar-two-copy"></div>
@@ -845,7 +845,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
         <div class="pcsj-grid-4">
           <article data-pcsj-card="base" class="pcsj-card-4">
             <a id="pcsj-trigger-base" href="#" data-pcsj-topic="base" aria-controls="pcsj-preview-base" aria-expanded="false" role="button" class="pcsj-trigger-4 w-inline-block">
-              <div class="pcsj-photo-wrap-4"><img src="../images/vitaly-gariev-Tn0fjekZemA-unsplash.jpg" loading="lazy" sizes="(max-width: 1531px) 100vw, 1531px" srcset="../images/882c6876ffe6e326dd1f412d56e28dde_vitaly-gariev-Tn0fjekZemA-unsplash-p-500.jpg 500w, ../images/882c6876ffe6e326dd1f412d56e28dde_vitaly-gariev-Tn0fjekZemA-unsplash-p-800.jpg 800w, ../images/882c6876ffe6e326dd1f412d56e28dde_vitaly-gariev-Tn0fjekZemA-unsplash-p-1080.jpg 1080w, ../images/vitaly-gariev-Tn0fjekZemA-unsplash.jpg 1531w" alt="Illustrative military family walking through a coastal neighborhood." class="pcsj-photo-2"></div>
+              <div class="pcsj-photo-wrap-4"><img src="../images/vitaly-gariev-Tn0fjekZemA-unsplash.jpg" loading="lazy" sizes="(max-width: 479px) 96vw, (max-width: 767px) 30vw, (max-width: 1439px) 31vw, (max-width: 1919px) 32vw, 33vw" srcset="../images/882c6876ffe6e326dd1f412d56e28dde_vitaly-gariev-Tn0fjekZemA-unsplash-p-500.jpg 500w, ../images/882c6876ffe6e326dd1f412d56e28dde_vitaly-gariev-Tn0fjekZemA-unsplash-p-800.jpg 800w, ../images/882c6876ffe6e326dd1f412d56e28dde_vitaly-gariev-Tn0fjekZemA-unsplash-p-1080.jpg 1080w, ../images/vitaly-gariev-Tn0fjekZemA-unsplash.jpg 1531w" alt="Illustrative military family walking through a coastal neighborhood." class="pcsj-photo-2"></div>
               <div class="pcsj-card-copy-3">
                 <p class="pcsj-stage-2">Stage 1 / PCS RESOURCES</p>
                 <h3 class="pcsj-card-title-4">PCS Resources &amp; Tools</h3>
@@ -856,7 +856,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
           </article>
           <article data-pcsj-card="budget" class="pcsj-card-4">
             <a id="pcsj-trigger-budget" href="#" data-pcsj-topic="budget" aria-controls="pcsj-preview-budget" aria-expanded="false" role="button" class="pcsj-trigger-4 w-inline-block">
-              <div class="pcsj-photo-wrap-4"><img src="../images/Tab-Image-2.jpg" loading="lazy" sizes="(max-width: 1300px) 100vw, 1300px" srcset="../images/a7facc65996edfce83b219e3f3f4f89a_Tab-Image-2-p-500.jpg 500w, ../images/a7facc65996edfce83b219e3f3f4f89a_Tab-Image-2-p-800.jpg 800w, ../images/a7facc65996edfce83b219e3f3f4f89a_Tab-Image-2-p-1080.jpg 1080w, ../images/Tab-Image-2.jpg 1300w" alt="Illustrative service member and partner reviewing paperwork at a table." class="pcsj-photo-2"></div>
+              <div class="pcsj-photo-wrap-4"><img src="../images/Tab-Image-2.jpg" loading="lazy" sizes="(max-width: 479px) 96vw, (max-width: 767px) 30vw, (max-width: 1439px) 31vw, (max-width: 1919px) 32vw, 33vw" srcset="../images/a7facc65996edfce83b219e3f3f4f89a_Tab-Image-2-p-500.jpg 500w, ../images/a7facc65996edfce83b219e3f3f4f89a_Tab-Image-2-p-800.jpg 800w, ../images/a7facc65996edfce83b219e3f3f4f89a_Tab-Image-2-p-1080.jpg 1080w, ../images/Tab-Image-2.jpg 1300w" alt="Illustrative service member and partner reviewing paperwork at a table." class="pcsj-photo-2"></div>
               <div class="pcsj-card-copy-3">
                 <p class="pcsj-stage-2">Stage 2 / FINANCIAL GUIDANCE</p>
                 <h3 class="pcsj-card-title-4">Understand Your Financial Health</h3>
@@ -867,7 +867,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
           </article>
           <article data-pcsj-card="buy" class="pcsj-card-4">
             <a id="pcsj-trigger-buy" href="#" data-pcsj-topic="buy" aria-controls="pcsj-preview-buy" aria-expanded="false" role="button" class="pcsj-trigger-4 w-inline-block">
-              <div class="pcsj-photo-wrap-4"><img src="../images/Military-New-Home.png" loading="lazy" sizes="(max-width: 1568px) 100vw, 1568px" srcset="../images/bafab13b1bfb46db75565125747a8822_Property-Small-Image-7-p-500.png 500w, ../images/bafab13b1bfb46db75565125747a8822_Property-Small-Image-7-p-800.png 800w, ../images/bafab13b1bfb46db75565125747a8822_Property-Small-Image-7-p-1080.png 1080w, ../images/Military-New-Home.png 1568w" alt="A house with a covered front porch and a blue front door." class="pcsj-photo-2"></div>
+              <div class="pcsj-photo-wrap-4"><img src="../images/Military-New-Home.png" loading="lazy" sizes="(max-width: 479px) 96vw, (max-width: 767px) 30vw, (max-width: 1439px) 31vw, (max-width: 1919px) 32vw, 33vw" srcset="../images/bafab13b1bfb46db75565125747a8822_Property-Small-Image-7-p-500.png 500w, ../images/bafab13b1bfb46db75565125747a8822_Property-Small-Image-7-p-800.png 800w, ../images/bafab13b1bfb46db75565125747a8822_Property-Small-Image-7-p-1080.png 1080w, ../images/Military-New-Home.png 1568w" alt="A house with a covered front porch and a blue front door." class="pcsj-photo-2"></div>
               <div class="pcsj-card-copy-3">
                 <p class="pcsj-stage-2">Stage 3 / VA-HOMELOAN</p>
                 <h3 class="pcsj-card-title-4">Your Homebuying Guide</h3>
@@ -921,7 +921,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
             </div>
             <div class="features-wrapper">
               <div class="features-card-wrapper">
-                <div class="image-steps-wrapper-14"><img src="../images/img_1img.webp" loading="lazy" sizes="(max-width: 1439px) 100vw, 1440px" srcset="../images/img_1img.webp 500w, ../images/img_1img.webp 800w, ../images/img_1img.webp 1080w, ../images/img_1img.webp 1440w" alt="Posh Room" class="image-scroll-movement-3"></div>
+                <div class="image-steps-wrapper-14"><img src="../images/img_1img.webp" loading="lazy" sizes="(max-width: 479px) 100vw, (max-width: 767px) 280px, (max-width: 991px) 480px, 720px" srcset="../images/img_1img.webp 500w, ../images/img_1img.webp 800w, ../images/img_1img.webp 1080w, ../images/img_1img.webp 1440w" alt="Posh Room" class="image-scroll-movement-3"></div>
                 <div class="steps-text-flex-2">
                   <h3>Consultation<br></h3>
                   <div class="line-vertical-separator-3"></div>
@@ -929,7 +929,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
                 </div>
               </div>
               <div class="features-card-wrapper">
-                <div class="image-steps-wrapper-14"><img src="../images/OrozcoRealty-404-Page.jpg" loading="lazy" sizes="(max-width: 1297px) 100vw, 1297px" srcset="../images/60242e29e1a409acfd723486731bb624_OrozcoRealty-404-Page-p-500.jpg 500w, ../images/60242e29e1a409acfd723486731bb624_OrozcoRealty-404-Page-p-800.jpg 800w, ../images/60242e29e1a409acfd723486731bb624_OrozcoRealty-404-Page-p-1080.jpg 1080w, ../images/60242e29e1a409acfd723486731bb624_OrozcoRealty-404-Page-p-1600.jpg 1600w, ../images/OrozcoRealty-404-Page.jpg 1672w" alt="San Antonio A.I Realtor" class="image-scroll-movement-3"></div>
+                <div class="image-steps-wrapper-14"><img src="../images/OrozcoRealty-404-Page.png" loading="lazy" sizes="(max-width: 479px) 100vw, (max-width: 767px) 280px, (max-width: 991px) 480px, 720px" srcset="../images/a2284a7abe07aafc65f4052a13c6f08b_OrozcoRealty-404-Page-p-500.png 500w, ../images/a2284a7abe07aafc65f4052a13c6f08b_OrozcoRealty-404-Page-p-800.png 800w, ../images/a2284a7abe07aafc65f4052a13c6f08b_OrozcoRealty-404-Page-p-1080.png 1080w, ../images/a2284a7abe07aafc65f4052a13c6f08b_OrozcoRealty-404-Page-p-1600.png 1600w, ../images/OrozcoRealty-404-Page.png 1672w" alt="San Antonio A.I Realtor" class="image-scroll-movement-3"></div>
                 <div class="steps-text-flex-2 opposite">
                   <h3>Property Tours<br></h3>
                   <div class="line-vertical-separator-3"></div>
@@ -937,7 +937,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
                 </div>
               </div>
               <div class="features-card-wrapper">
-                <div class="image-steps-wrapper-14"><img src="../images/Hero-Image-1.jpg" loading="lazy" sizes="(max-width: 1297px) 100vw, 1297px" srcset="../images/Hero-Image-1-p-500.jpg 500w, ../images/Hero-Image-1-p-800.jpg 800w, ../images/Hero-Image-1-p-1080.jpg 1080w, ../images/Hero-Image-1.jpg 1297w" alt="glass house" class="image-scroll-movement-3"></div>
+                <div class="image-steps-wrapper-14"><img src="../images/Hero-Image-1.jpg" loading="lazy" sizes="(max-width: 479px) 100vw, (max-width: 767px) 280px, (max-width: 991px) 480px, 720px" srcset="../images/Hero-Image-1-p-500.jpg 500w, ../images/Hero-Image-1-p-800.jpg 800w, ../images/Hero-Image-1-p-1080.jpg 1080w, ../images/Hero-Image-1.jpg 1297w" alt="glass house" class="image-scroll-movement-3"></div>
                 <div class="steps-text-flex-2">
                   <h3>Acquisitions<br></h3>
                   <div class="line-vertical-separator-3"></div>
@@ -957,7 +957,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
               <h3 id="pcsj-preview-budget-title" class="pcsj-panel-title">Connect your income, home costs and budget.</h3>
               <p class="pcsj-panel-lead">Work through income, a mortgage scenario and monthly expenses, then open Financial Analysis using those same figures.</p>
               <div class="pcsj-links">
-                <a href="../financial-guidance.html" class="pcsj-primary-link">Open Financial Guidance ↗</a>
+                <a href="/military/financial-guidance" class="pcsj-primary-link">Open Financial Guidance ↗</a>
                 <a href="/information-page#pi-flow" class="pcsj-text-link">See how the tools connect ↗</a>
               </div>
               <p class="pcsj-limit">Select “Provide Financial Analysis” on Financial Guidance and keep that tab open. Missing deductions, costs or unreviewed expenses keep results provisional. These are planning estimates, not loan approval.</p>
@@ -995,7 +995,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
             </div>
             <div class="features-wrapper">
               <div class="features-card-wrapper">
-                <div class="image-steps-wrapper-14"><img src="../images/img_1img.webp" loading="lazy" sizes="(max-width: 1439px) 100vw, 1440px" srcset="../images/img_1img.webp 500w, ../images/img_1img.webp 800w, ../images/img_1img.webp 1080w, ../images/img_1img.webp 1440w" alt="Posh Room" class="image-scroll-movement-3"></div>
+                <div class="image-steps-wrapper-14"><img src="../images/img_1img.webp" loading="lazy" sizes="(max-width: 479px) 100vw, (max-width: 767px) 280px, (max-width: 991px) 480px, 720px" srcset="../images/img_1img.webp 500w, ../images/img_1img.webp 800w, ../images/img_1img.webp 1080w, ../images/img_1img.webp 1440w" alt="Posh Room" class="image-scroll-movement-3"></div>
                 <div class="steps-text-flex-2">
                   <h3>Consultation<br></h3>
                   <div class="line-vertical-separator-3"></div>
@@ -1003,7 +1003,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
                 </div>
               </div>
               <div class="features-card-wrapper">
-                <div class="image-steps-wrapper-14"><img src="../images/OrozcoRealty-404-Page.jpg" loading="lazy" sizes="(max-width: 1297px) 100vw, 1297px" srcset="../images/60242e29e1a409acfd723486731bb624_OrozcoRealty-404-Page-p-500.jpg 500w, ../images/60242e29e1a409acfd723486731bb624_OrozcoRealty-404-Page-p-800.jpg 800w, ../images/60242e29e1a409acfd723486731bb624_OrozcoRealty-404-Page-p-1080.jpg 1080w, ../images/60242e29e1a409acfd723486731bb624_OrozcoRealty-404-Page-p-1600.jpg 1600w, ../images/OrozcoRealty-404-Page.jpg 1672w" alt="San Antonio A.I Realtor" class="image-scroll-movement-3"></div>
+                <div class="image-steps-wrapper-14"><img src="../images/OrozcoRealty-404-Page.png" loading="lazy" sizes="(max-width: 479px) 100vw, (max-width: 767px) 280px, (max-width: 991px) 480px, 720px" srcset="../images/a2284a7abe07aafc65f4052a13c6f08b_OrozcoRealty-404-Page-p-500.png 500w, ../images/a2284a7abe07aafc65f4052a13c6f08b_OrozcoRealty-404-Page-p-800.png 800w, ../images/a2284a7abe07aafc65f4052a13c6f08b_OrozcoRealty-404-Page-p-1080.png 1080w, ../images/a2284a7abe07aafc65f4052a13c6f08b_OrozcoRealty-404-Page-p-1600.png 1600w, ../images/OrozcoRealty-404-Page.png 1672w" alt="San Antonio A.I Realtor" class="image-scroll-movement-3"></div>
                 <div class="steps-text-flex-2 opposite">
                   <h3>Property Tours<br></h3>
                   <div class="line-vertical-separator-3"></div>
@@ -1011,7 +1011,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
                 </div>
               </div>
               <div class="features-card-wrapper">
-                <div class="image-steps-wrapper-14"><img src="../images/Hero-Image-1.jpg" loading="lazy" sizes="(max-width: 1297px) 100vw, 1297px" srcset="../images/Hero-Image-1-p-500.jpg 500w, ../images/Hero-Image-1-p-800.jpg 800w, ../images/Hero-Image-1-p-1080.jpg 1080w, ../images/Hero-Image-1.jpg 1297w" alt="glass house" class="image-scroll-movement-3"></div>
+                <div class="image-steps-wrapper-14"><img src="../images/Hero-Image-1.jpg" loading="lazy" sizes="(max-width: 479px) 100vw, (max-width: 767px) 280px, (max-width: 991px) 480px, 720px" srcset="../images/Hero-Image-1-p-500.jpg 500w, ../images/Hero-Image-1-p-800.jpg 800w, ../images/Hero-Image-1-p-1080.jpg 1080w, ../images/Hero-Image-1.jpg 1297w" alt="glass house" class="image-scroll-movement-3"></div>
                 <div class="steps-text-flex-2">
                   <h3>Acquisitions<br></h3>
                   <div class="line-vertical-separator-3"></div>
@@ -1031,7 +1031,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
               <h3 id="pcsj-preview-buy-title" class="pcsj-panel-title">We want to buy. What happens next?</h3>
               <p class="pcsj-panel-lead">Prepare for the decisions between a first lender conversation and your first day at home.</p>
               <div class="pcsj-links">
-                <a href="/va-command-center#tw-va-basics" class="pcsj-primary-link">Explore the VA Command Center ↗</a>
+                <a href="/military/va-homebuying-guide#tw-va-basics" class="pcsj-primary-link">Explore the VA Command Center ↗</a>
                 <a href="https://www.consumerfinance.gov/owning-a-home/" rel="noopener noreferrer" class="pcsj-text-link">CFPB guide: loan choices through closing ↗</a>
               </div>
             </div>
@@ -1064,7 +1064,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
             </div>
             <div class="features-wrapper">
               <div class="features-card-wrapper">
-                <div class="image-steps-wrapper-14"><img src="../images/img_1img.webp" loading="lazy" sizes="(max-width: 1439px) 100vw, 1440px" srcset="../images/img_1img.webp 500w, ../images/img_1img.webp 800w, ../images/img_1img.webp 1080w, ../images/img_1img.webp 1440w" alt="Posh Room" class="image-scroll-movement-3"></div>
+                <div class="image-steps-wrapper-14"><img src="../images/img_1img.webp" loading="lazy" sizes="(max-width: 479px) 100vw, (max-width: 767px) 280px, (max-width: 991px) 480px, 720px" srcset="../images/img_1img.webp 500w, ../images/img_1img.webp 800w, ../images/img_1img.webp 1080w, ../images/img_1img.webp 1440w" alt="Posh Room" class="image-scroll-movement-3"></div>
                 <div class="steps-text-flex-2">
                   <h3>Consultation<br></h3>
                   <div class="line-vertical-separator-3"></div>
@@ -1072,7 +1072,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
                 </div>
               </div>
               <div class="features-card-wrapper">
-                <div class="image-steps-wrapper-14"><img src="../images/OrozcoRealty-404-Page.jpg" loading="lazy" sizes="(max-width: 1297px) 100vw, 1297px" srcset="../images/60242e29e1a409acfd723486731bb624_OrozcoRealty-404-Page-p-500.jpg 500w, ../images/60242e29e1a409acfd723486731bb624_OrozcoRealty-404-Page-p-800.jpg 800w, ../images/60242e29e1a409acfd723486731bb624_OrozcoRealty-404-Page-p-1080.jpg 1080w, ../images/60242e29e1a409acfd723486731bb624_OrozcoRealty-404-Page-p-1600.jpg 1600w, ../images/OrozcoRealty-404-Page.jpg 1672w" alt="San Antonio A.I Realtor" class="image-scroll-movement-3"></div>
+                <div class="image-steps-wrapper-14"><img src="../images/OrozcoRealty-404-Page.png" loading="lazy" sizes="(max-width: 479px) 100vw, (max-width: 767px) 280px, (max-width: 991px) 480px, 720px" srcset="../images/a2284a7abe07aafc65f4052a13c6f08b_OrozcoRealty-404-Page-p-500.png 500w, ../images/a2284a7abe07aafc65f4052a13c6f08b_OrozcoRealty-404-Page-p-800.png 800w, ../images/a2284a7abe07aafc65f4052a13c6f08b_OrozcoRealty-404-Page-p-1080.png 1080w, ../images/a2284a7abe07aafc65f4052a13c6f08b_OrozcoRealty-404-Page-p-1600.png 1600w, ../images/OrozcoRealty-404-Page.png 1672w" alt="San Antonio A.I Realtor" class="image-scroll-movement-3"></div>
                 <div class="steps-text-flex-2 opposite">
                   <h3>Property Tours<br></h3>
                   <div class="line-vertical-separator-3"></div>
@@ -1080,7 +1080,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
                 </div>
               </div>
               <div class="features-card-wrapper">
-                <div class="image-steps-wrapper-14"><img src="../images/Hero-Image-1.jpg" loading="lazy" sizes="(max-width: 1297px) 100vw, 1297px" srcset="../images/Hero-Image-1-p-500.jpg 500w, ../images/Hero-Image-1-p-800.jpg 800w, ../images/Hero-Image-1-p-1080.jpg 1080w, ../images/Hero-Image-1.jpg 1297w" alt="glass house" class="image-scroll-movement-3"></div>
+                <div class="image-steps-wrapper-14"><img src="../images/Hero-Image-1.jpg" loading="lazy" sizes="(max-width: 479px) 100vw, (max-width: 767px) 280px, (max-width: 991px) 480px, 720px" srcset="../images/Hero-Image-1-p-500.jpg 500w, ../images/Hero-Image-1-p-800.jpg 800w, ../images/Hero-Image-1-p-1080.jpg 1080w, ../images/Hero-Image-1.jpg 1297w" alt="glass house" class="image-scroll-movement-3"></div>
                 <div class="steps-text-flex-2">
                   <h3>Acquisitions<br></h3>
                   <div class="line-vertical-separator-3"></div>
@@ -1098,7 +1098,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
             <div class="center-wrap">
               <div class="heading-block tab-h02">
                 <div class="center-wrap"></div>
-                <h2 data-w-id="d678ab50-677b-fe05-d5f3-a92d82e43cde" style="opacity:0;-webkit-transform:translate3d(0, 0, 0) scale3d(0.9, 0.9, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(0.9, 0.9, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(0.9, 0.9, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(0.9, 0.9, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="title-military-housing-intelligence">Tools for your housing decisions</h2>
+                <h2 data-w-id="d678ab50-677b-fe05-d5f3-a92d82e43cde" style="opacity:0;-webkit-transform:translate3d(0, 0, 0) scale3d(0.9, 0.9, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(0.9, 0.9, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(0.9, 0.9, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(0.9, 0.9, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="title-military-housing-intelligence">PCS &amp; Home-Buying Tools</h2>
                 <div class="rich-text-block w-richtext">
                   <p class="paragraph-61">Explore the questions behind a housing decision: what a location costs, what your family needs and how a move could affect your budget. Use estimates and educational guidance as a starting point for your own research.</p>
                 </div>
@@ -1134,7 +1134,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
                           </div>
                         </div>
                       </div>
-                      <div class="image-wrap tabs"><img src="../images/Dallas.jpg" loading="lazy" sizes="100vw" srcset="../images/c3d8b5c74a55390484d10582774bc3b2_Dallas-p-500.jpg 500w, ../images/c3d8b5c74a55390484d10582774bc3b2_Dallas-p-800.jpg 800w, ../images/c3d8b5c74a55390484d10582774bc3b2_Dallas-p-1080.jpg 1080w, ../images/Dallas.jpg 1535w" alt="" class="image-263">
+                      <div class="image-wrap tabs"><img src="../images/Dallas.jpg" loading="lazy" sizes="(max-width: 479px) 91vw, (max-width: 767px) 89vw, (max-width: 991px) 92vw, (max-width: 1279px) 11vw, (max-width: 1919px) 10vw, 12vw" srcset="../images/c3d8b5c74a55390484d10582774bc3b2_Dallas-p-500.jpg 500w, ../images/c3d8b5c74a55390484d10582774bc3b2_Dallas-p-800.jpg 800w, ../images/c3d8b5c74a55390484d10582774bc3b2_Dallas-p-1080.jpg 1080w, ../images/Dallas.jpg 1535w" alt="" class="image-263">
                         <div class="image-content left-side"></div>
                       </div>
                     </div>
@@ -1145,7 +1145,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
                           <div class="sub-heading-01---40px-3">PCS Snapshot</div>
                           <div>How could your next assignment change your housing budget? PCS Snapshot brings estimated compensation, BAH comparisons and destination housing context into one overview.<br><br>Explore housing costs by home size and compare buying, renting and base housing. Use the results to identify trade-offs and questions for a more detailed budget.<br><br></div>
                           <div class="space-182"></div>
-                          <div class="tabs-tag-wrap-3"><img src="../images/TheWingIcon.png" loading="lazy" sizes="100vw" srcset="../images/0a60464e6a5ffa7452136acee37a55e2_RS-p-500.png 500w, ../images/0a60464e6a5ffa7452136acee37a55e2_RS-p-800.png 800w, ../images/0a60464e6a5ffa7452136acee37a55e2_RS-p-1080.png 1080w, ../images/TheWingIcon.png 1100w" alt="" class="image-268">
+                          <div class="tabs-tag-wrap-3"><img src="../images/TheWingIcon.png" loading="lazy" sizes="(max-width: 479px) 16vw, (max-width: 991px) 17vw, 9vw" srcset="../images/0a60464e6a5ffa7452136acee37a55e2_RS-p-500.png 500w, ../images/0a60464e6a5ffa7452136acee37a55e2_RS-p-800.png 800w, ../images/0a60464e6a5ffa7452136acee37a55e2_RS-p-1080.png 1080w, ../images/TheWingIcon.png 1100w" alt="" class="image-268">
                             <div>Powered by TheWing.ai</div>
                           </div>
                           <div class="space-182"></div>
@@ -1153,7 +1153,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
                           <div class="space-183"></div>
                         </div>
                       </div>
-                      <div class="image-wrap tabs"><img src="../images/Tab-Image-1.png" loading="lazy" sizes="100vw" srcset="../images/4a9017e7720935c53fcc2ecb609c2f8f_Tab-Image-1-p-500.png 500w, ../images/Tab-Image-1.png 741w" alt="Dashboard widget showing 29.7K ad spend sessions for this week with a wavy line graph." class="image-267">
+                      <div class="image-wrap tabs"><img src="../images/Tab-Image-1.png" loading="lazy" sizes="(max-width: 479px) 91vw, (max-width: 991px) 89vw, (max-width: 1279px) 28vw, (max-width: 1439px) 26vw, (max-width: 1919px) 27vw, 28vw" srcset="../images/4a9017e7720935c53fcc2ecb609c2f8f_Tab-Image-1-p-500.png 500w, ../images/Tab-Image-1.png 741w" alt="Dashboard widget showing 29.7K ad spend sessions for this week with a wavy line graph." class="image-267">
                         <div class="image-content right-side"></div>
                       </div>
                     </div>
@@ -1162,7 +1162,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
                 <div data-w-tab="Psychology Insight" class="tab-pane w-tab-pane w--tab-active">
                   <div class="tab-pane-bg-wrap-4">
                     <div data-w-id="d678ab50-677b-fe05-d5f3-a92d82e43d1f" style="opacity:0;-webkit-transform:translate3d(0, 0, 0) scale3d(0.9, 0.9, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(0.9, 0.9, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(0.9, 0.9, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(0.9, 0.9, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="services-h01-bg-block-3">
-                      <div class="image-wrap tabs"><img src="../images/Licencing-Image.png" loading="lazy" sizes="(max-width: 1341px) 100vw, 1341px" srcset="../images/a8b2c1b020b7332b38db930759c27466_Licencing-Image-p-500.png 500w, ../images/a8b2c1b020b7332b38db930759c27466_Licencing-Image-p-800.png 800w, ../images/a8b2c1b020b7332b38db930759c27466_Licencing-Image-p-1080.png 1080w, ../images/Licencing-Image.png 1341w" alt="Licencing image" class="image-266">
+                      <div class="image-wrap tabs"><img src="../images/Licencing-Image.png" loading="lazy" sizes="(max-width: 479px) 91vw, (max-width: 767px) 89vw, (max-width: 991px) 92vw, (max-width: 1279px) 35vw, (max-width: 1439px) 30vw, (max-width: 1919px) 31vw, 33vw" srcset="../images/a8b2c1b020b7332b38db930759c27466_Licencing-Image-p-500.png 500w, ../images/a8b2c1b020b7332b38db930759c27466_Licencing-Image-p-800.png 800w, ../images/a8b2c1b020b7332b38db930759c27466_Licencing-Image-p-1080.png 1080w, ../images/Licencing-Image.png 1341w" alt="Licencing image" class="image-266">
                         <div class="image-content right-side">
                           <div class="inside-image-2">
                             <div class="text-block-59">Clarify what matters most in your next home, from space and condition to location and commuting.<br></div>
@@ -1196,7 +1196,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
                           <div class="space-182"></div>
                           <div class="sub-heading-01---40px-3">Financial analysis</div>
                           <div class="text-block-57">What would remain in your monthly budget after housing and other obligations? Explore estimated ownership costs alongside military income, debt, recurring expenses and savings. Review the assumptions and consider how a different price or payment could affect your financial flexibility.<br>‍</div>
-                          <div class="tabs-tag-wrap-3"><img src="../images/TheWingIcon.png" loading="lazy" sizes="100vw" srcset="../images/0a60464e6a5ffa7452136acee37a55e2_RS-p-500.png 500w, ../images/0a60464e6a5ffa7452136acee37a55e2_RS-p-800.png 800w, ../images/0a60464e6a5ffa7452136acee37a55e2_RS-p-1080.png 1080w, ../images/TheWingIcon.png 1100w" alt="" class="image-269">
+                          <div class="tabs-tag-wrap-3"><img src="../images/TheWingIcon.png" loading="lazy" sizes="(max-width: 479px) 16vw, (max-width: 991px) 17vw, (max-width: 1919px) 9vw, 10vw" srcset="../images/0a60464e6a5ffa7452136acee37a55e2_RS-p-500.png 500w, ../images/0a60464e6a5ffa7452136acee37a55e2_RS-p-800.png 800w, ../images/0a60464e6a5ffa7452136acee37a55e2_RS-p-1080.png 1080w, ../images/TheWingIcon.png 1100w" alt="" class="image-269">
                             <div>Powered by TheWing.ai</div>
                           </div>
                           <div class="space-182">
@@ -1206,9 +1206,9 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
                           <div class="space-183"></div>
                         </div>
                       </div>
-                      <div class="image-wrap tabs"><img src="../images/Air-Force-Family.jpg" loading="lazy" sizes="100vw" srcset="../images/bde9a6a382165ce461ddc5827714f058_Air-Force-Family-p-500.jpg 500w, ../images/bde9a6a382165ce461ddc5827714f058_Air-Force-Family-p-800.jpg 800w, ../images/bde9a6a382165ce461ddc5827714f058_Air-Force-Family-p-1080.jpg 1080w, ../images/Air-Force-Family.jpg 1200w" alt="Military married couple looking at finances during PCS. " class="image-262">
+                      <div class="image-wrap tabs"><img src="../images/Air-Force-Family.jpg" loading="lazy" sizes="(max-width: 479px) 91vw, (max-width: 767px) 89vw, (max-width: 991px) 92vw, (max-width: 1279px) 29vw, (max-width: 1439px) 26vw, (max-width: 1919px) 27vw, 29vw" srcset="../images/bde9a6a382165ce461ddc5827714f058_Air-Force-Family-p-500.jpg 500w, ../images/bde9a6a382165ce461ddc5827714f058_Air-Force-Family-p-800.jpg 800w, ../images/bde9a6a382165ce461ddc5827714f058_Air-Force-Family-p-1080.jpg 1080w, ../images/Air-Force-Family.jpg 1200w" alt="Military married couple looking at finances during PCS. " class="image-262">
                         <div class="image-content right-side">
-                          <div class="image-block"><img sizes="100vw" srcset="../images/Tab-Image-1_1-p-500.png 500w, ../images/Tab-Image-1_1-p-800.png 800w, ../images/Tab-Image-1_1-p-1080.png 1080w, ../images/Tab-Image-1_1.png 1508w" alt="Dashboard widget showing 29.7K ad spend sessions for this week with a wavy line graph." src="../images/Tab-Image-1_1.png" loading="lazy" class="image-264"></div>
+                          <div class="image-block"><img sizes="(max-width: 479px) 67vw, (max-width: 767px) 82vw, (max-width: 991px) 86vw, (max-width: 1279px) 25vw, (max-width: 1439px) 23vw, (max-width: 1919px) 25vw, 27vw" srcset="../images/Tab-Image-1_1-p-500.png 500w, ../images/Tab-Image-1_1-p-800.png 800w, ../images/Tab-Image-1_1-p-1080.png 1080w, ../images/Tab-Image-1_1.png 1508w" alt="Dashboard widget showing 29.7K ad spend sessions for this week with a wavy line graph." src="../images/Tab-Image-1_1.png" loading="lazy" class="image-264"></div>
                         </div>
                       </div>
                     </div>
@@ -1220,7 +1220,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
                           <div class="space-182"></div>
                           <div class="sub-heading-01---40px-3">Your housing scenario</div>
                           <div class="text-block-57">Bring your pay, household expenses, savings and housing goals into one scenario. Review how the estimated costs fit together before committing to a purchase.<br><br>Consider the effect on monthly cash flow and your ability to handle unexpected costs or another PCS. This is educational scenario analysis, not a loan approval or a promise of future financial results.<br>‍</div>
-                          <div class="tabs-tag-wrap-3"><img sizes="100vw" srcset="../images/0a60464e6a5ffa7452136acee37a55e2_RS-p-500.png 500w, ../images/0a60464e6a5ffa7452136acee37a55e2_RS-p-800.png 800w, ../images/0a60464e6a5ffa7452136acee37a55e2_RS-p-1080.png 1080w, ../images/TheWingIcon.png 1100w" alt="" src="../images/TheWingIcon.png" loading="lazy" class="image-269">
+                          <div class="tabs-tag-wrap-3"><img sizes="(max-width: 479px) 16vw, (max-width: 991px) 17vw, (max-width: 1279px) 8vw, (max-width: 1439px) 7vw, 8vw" srcset="../images/0a60464e6a5ffa7452136acee37a55e2_RS-p-500.png 500w, ../images/0a60464e6a5ffa7452136acee37a55e2_RS-p-800.png 800w, ../images/0a60464e6a5ffa7452136acee37a55e2_RS-p-1080.png 1080w, ../images/TheWingIcon.png 1100w" alt="" src="../images/TheWingIcon.png" loading="lazy" class="image-269">
                             <div>Powered by TheWing.ai</div>
                           </div>
                           <div class="space-182">
@@ -1230,9 +1230,9 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
                           <div class="space-183"></div>
                         </div>
                       </div>
-                      <div class="image-wrap tabs"><img sizes="100vw" srcset="../images/c0deff88448595270fbed9c6ee8122f6_A1EB3C65-A1E3-4A1E-99A7-D2A4F508CD2E-p-500.jpg 500w, ../images/c0deff88448595270fbed9c6ee8122f6_A1EB3C65-A1E3-4A1E-99A7-D2A4F508CD2E-p-800.jpg 800w, ../images/c0deff88448595270fbed9c6ee8122f6_A1EB3C65-A1E3-4A1E-99A7-D2A4F508CD2E-p-1080.jpg 1080w, ../images/A1EB3C65-A1E3-4A1E-99A7-D2A4F508CD2E.jpg 1254w" alt="" src="../images/A1EB3C65-A1E3-4A1E-99A7-D2A4F508CD2E.jpg" loading="lazy" class="image-262">
+                      <div class="image-wrap tabs"><img sizes="(max-width: 479px) 91vw, (max-width: 767px) 89vw, (max-width: 991px) 92vw, (max-width: 1279px) 37vw, (max-width: 1439px) 33vw, (max-width: 1919px) 35vw, 37vw" srcset="../images/c0deff88448595270fbed9c6ee8122f6_A1EB3C65-A1E3-4A1E-99A7-D2A4F508CD2E-p-500.jpg 500w, ../images/c0deff88448595270fbed9c6ee8122f6_A1EB3C65-A1E3-4A1E-99A7-D2A4F508CD2E-p-800.jpg 800w, ../images/c0deff88448595270fbed9c6ee8122f6_A1EB3C65-A1E3-4A1E-99A7-D2A4F508CD2E-p-1080.jpg 1080w, ../images/A1EB3C65-A1E3-4A1E-99A7-D2A4F508CD2E.jpg 1254w" alt="" src="../images/A1EB3C65-A1E3-4A1E-99A7-D2A4F508CD2E.jpg" loading="lazy" class="image-262">
                         <div class="image-content right-side">
-                          <div class="image-block"><img sizes="100vw" srcset="../images/6122adc19604b91e2919d5c12eed9273_Tab-Image-3-p-500.png 500w, ../images/6122adc19604b91e2919d5c12eed9273_Tab-Image-3-p-800.png 800w, ../images/6122adc19604b91e2919d5c12eed9273_Tab-Image-3-p-1080.png 1080w, ../images/6122adc19604b91e2919d5c12eed9273_Tab-Image-3-p-1600.png 1600w, ../images/6122adc19604b91e2919d5c12eed9273_Tab-Image-3-p-2000.png 2000w, ../images/Tab-Image-3.png 2176w" alt="Weekly raffle display showing a total prize of $37,000 with two horizontal progress bars labeled 71% and 36%." src="../images/Tab-Image-3.png" loading="lazy" class="image-264"></div>
+                          <div class="image-block"><img sizes="(max-width: 479px) 67vw, (max-width: 767px) 82vw, (max-width: 991px) 86vw, (max-width: 1279px) 33vw, (max-width: 1439px) 30vw, (max-width: 1919px) 32vw, 35vw" srcset="../images/6122adc19604b91e2919d5c12eed9273_Tab-Image-3-p-500.png 500w, ../images/6122adc19604b91e2919d5c12eed9273_Tab-Image-3-p-800.png 800w, ../images/6122adc19604b91e2919d5c12eed9273_Tab-Image-3-p-1080.png 1080w, ../images/6122adc19604b91e2919d5c12eed9273_Tab-Image-3-p-1600.png 1600w, ../images/6122adc19604b91e2919d5c12eed9273_Tab-Image-3-p-2000.png 2000w, ../images/Tab-Image-3.png 2176w" alt="Weekly raffle display showing a total prize of $37,000 with two horizontal progress bars labeled 71% and 36%." src="../images/Tab-Image-3.png" loading="lazy" class="image-264"></div>
                         </div>
                       </div>
                     </div>
@@ -1559,7 +1559,7 @@ header .navbar-small-sub-menus:has(.navbar-two-social-link-wrapper){display:none
                     <div class="full-size-2">
                       <div class="pedding-stroke-13 big--size full-size">
                         <div class="inside-button-15 none-padding full-size for--blog">
-                          <a href="https://www.thewing.ai" target="_blank" class="link-block-16 w-inline-block"><img src="../images/ChatGPT-Image-Apr-25-2026-08_21_56-PM.png" loading="lazy" sizes="(max-width: 1535px) 100vw, 1535px" srcset="../images/f12a0e867348af5e78f7bceb192af540_ChatGPT-Image-Apr-25-2026-08_21_56-PM-p-500.png 500w, ../images/f12a0e867348af5e78f7bceb192af540_ChatGPT-Image-Apr-25-2026-08_21_56-PM-p-800.png 800w, ../images/f12a0e867348af5e78f7bceb192af540_ChatGPT-Image-Apr-25-2026-08_21_56-PM-p-1080.png 1080w, ../images/ChatGPT-Image-Apr-25-2026-08_21_56-PM.png 1535w" alt="" class="image-265"></a>
+                          <a href="https://www.thewing.ai" target="_blank" class="link-block-16 w-inline-block"><img src="../images/ChatGPT-Image-Apr-25-2026-08_21_56-PM.png" loading="lazy" sizes="(max-width: 479px) 90vw, (max-width: 767px) 84vw, (max-width: 991px) 85vw, (max-width: 1919px) 43vw, 42vw" srcset="../images/f12a0e867348af5e78f7bceb192af540_ChatGPT-Image-Apr-25-2026-08_21_56-PM-p-500.png 500w, ../images/f12a0e867348af5e78f7bceb192af540_ChatGPT-Image-Apr-25-2026-08_21_56-PM-p-800.png 800w, ../images/f12a0e867348af5e78f7bceb192af540_ChatGPT-Image-Apr-25-2026-08_21_56-PM-p-1080.png 1080w, ../images/ChatGPT-Image-Apr-25-2026-08_21_56-PM.png 1535w" alt="" class="image-265"></a>
                         </div>
                       </div>
                       <div class="glow-wrapper stroke for--boxes">
@@ -1779,12 +1779,12 @@ html[data-wf-page="691facbf35fbba00c096f3f2"] #pcsw-benefits .pcs-acronym{displa
               <div>Oops! Something went wrong while submitting the form.</div>
             </div>
           </div>
-        </div><img src="../images/ChatGPT-Image-Apr-25-2026-08_21_56-PM.png" loading="lazy" sizes="(max-width: 1535px) 100vw, 1535px" srcset="../images/f12a0e867348af5e78f7bceb192af540_ChatGPT-Image-Apr-25-2026-08_21_56-PM-p-500.png 500w, ../images/f12a0e867348af5e78f7bceb192af540_ChatGPT-Image-Apr-25-2026-08_21_56-PM-p-800.png 800w, ../images/f12a0e867348af5e78f7bceb192af540_ChatGPT-Image-Apr-25-2026-08_21_56-PM-p-1080.png 1080w, ../images/ChatGPT-Image-Apr-25-2026-08_21_56-PM.png 1535w" alt="" class="footer_image">
+        </div><img src="../images/ChatGPT-Image-Apr-25-2026-08_21_56-PM.png" loading="lazy" sizes="(max-width: 479px) 96vw, (max-width: 767px) 97vw, (max-width: 991px) 48vw, (max-width: 1919px) 49vw, 934px" srcset="../images/f12a0e867348af5e78f7bceb192af540_ChatGPT-Image-Apr-25-2026-08_21_56-PM-p-500.png 500w, ../images/f12a0e867348af5e78f7bceb192af540_ChatGPT-Image-Apr-25-2026-08_21_56-PM-p-800.png 800w, ../images/f12a0e867348af5e78f7bceb192af540_ChatGPT-Image-Apr-25-2026-08_21_56-PM-p-1080.png 1080w, ../images/ChatGPT-Image-Apr-25-2026-08_21_56-PM.png 1535w" alt="" class="footer_image">
       </div>
       <div data-w-id="77bcc241-a15b-bf9c-e1db-cada5c04dafa" style="opacity:0" class="footer-flex-wrapper-9">
         <div class="footer-content-wrapper-4">
           <a href="#" class="footer-logo-link w-inline-block">
-            <div class="logo-footer-wrapper-7"><img width="73" height="175" alt="pcsunited-official-symbol" src="../images/PCSUnited-Crest.png" loading="lazy" srcset="../images/c6888af0fa07f62155e39e416aa2a8c9_Button-Shape-p-500.png 500w, ../images/c6888af0fa07f62155e39e416aa2a8c9_Button-Shape-p-800.png 800w, ../images/c6888af0fa07f62155e39e416aa2a8c9_Button-Shape-p-1080.png 1080w, ../images/PCSUnited-Crest.png 1536w" sizes="73px" class="logo-image half-size">
+            <div class="logo-footer-wrapper-7"><img width="73" height="175" alt="pcsunited-official-symbol" src="../images/PCSUnited-Crest.png" loading="lazy" srcset="../images/c6888af0fa07f62155e39e416aa2a8c9_Button-Shape-p-500.png 500w, ../images/c6888af0fa07f62155e39e416aa2a8c9_Button-Shape-p-800.png 800w, ../images/c6888af0fa07f62155e39e416aa2a8c9_Button-Shape-p-1080.png 1080w, ../images/PCSUnited-Crest.png 1536w" sizes="(max-width: 479px) 60px, (max-width: 767px) 8vw, (max-width: 991px) 9vw, (max-width: 1279px) 7vw, (max-width: 1439px) 6vw, (max-width: 1919px) 7vw, 131px" class="logo-image half-size">
               <div>
                 <h4 class="logo-text-6">PCSUnited</h4>
                 <h6 class="logo-text-small-12">Military FinTech Solutions</h6>
@@ -1845,7 +1845,7 @@ const section=document.getElementById('pcsj-journey'),header=document.getElement
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let openStage=()=>{};
 if(section&&!section.dataset.pcsuGlassReady){
- const destinations={base:'/military/air-force-pcs-support',budget:'/military/financial-guidance',buy:'/military/va-homebuying-guide'};
+ const destinations={base:'/military/pcs-support',budget:'/military/financial-guidance',buy:'/military/va-homebuying-guide'};
  const sourceCards=[...section.querySelectorAll('[data-pcsj-topic]')],panels=[...section.querySelectorAll('[data-pcsj-panel]')];
  if(sourceCards.length===3&&panels.length===3&&sourceCards.every(a=>a.querySelector('.pcsj-card-action')&&a.querySelector('.pcsj-card-title-4')&&destinations[a.dataset.pcsjTopic])){
  const triggers=sourceCards.map(a=>{
