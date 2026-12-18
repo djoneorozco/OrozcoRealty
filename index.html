@@ -1,4 +1,4 @@
-<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Tue Dec 15 2026 05:19:35 GMT+0000 (Coordinated Universal Time)  -->
+<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Fri Dec 18 2026 05:14:09 GMT+0000 (Coordinated Universal Time)  -->
 <html data-wf-page="6ad60461c2e3315d81af3aa7" data-wf-site="691facbe35fbba00c096f2b7" lang="en">
 <head>
   <meta charset="utf-8">
@@ -135,6 +135,106 @@
 #tor-life a.link-to-info:hover,
 #tor-life a.link-to-info:focus-visible{color:#e3af5a;opacity:1;}
 </style>
+  <style id="tor-home-about-glow">
+/* About Us — keep both lights on the rounded edge at every button width. */
+#tor-life .about-us-button .glow-wrapper.stroke {
+  margin: 0;
+  filter: blur(5px) brightness(1.5);
+  pointer-events: none;
+  opacity: .6;
+  transition: opacity .5s linear;
+  animation: tor-about-edge 6s linear infinite;
+}
+@keyframes tor-about-edge {
+  to { transform: rotate(1turn); }
+}
+@supports (offset-path: inset(0 round 100px)) {
+  #tor-life .about-us-button .glow-wrapper.stroke { animation: none; }
+  #tor-life .about-us-button .glow-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    offset-path: inset(0 round 100px);
+    offset-rotate: 0deg;
+    animation: tor-about-orbit 6s linear infinite;
+  }
+  #tor-life .about-us-button .glow-item.left { animation-delay: -3s; }
+}
+@keyframes tor-about-orbit {
+  to { offset-distance: 100%; }
+}
+#tor-life .about-us-button .hover-line-46 {
+  pointer-events: none;
+  transform: translateX(-100%);
+}
+#tor-life .about-us-button a:is(:hover, :focus-visible, :active) .glow-wrapper.stroke {
+  opacity: 1;
+}
+#tor-life .about-us-button a:is(:hover, :focus-visible, :active) .hover-line-46 {
+  transform: translateX(50%);
+  transition: transform 1s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  #tor-life .about-us-button .glow-wrapper.stroke,
+  #tor-life .about-us-button .glow-item { animation: none; }
+  #tor-life .about-us-button .hover-line-46 { display: none; }
+}
+</style>
+  <!--  TOR Buyer’s Brief / start  -->
+  <style>
+/* Scoped copy of the Financial Guidance dialog layout, independent of other homepage embeds. */
+#tor-buyers-brief .pfi{--i:#17334d;--m:#526777;--a:#b44720;height:100%;min-width:0;display:flex;flex-direction:column;font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--i);text-align:left;letter-spacing:.6px}
+#tor-buyers-brief .pfi :is(h2,h3,p){margin:0}
+#tor-buyers-brief .pfi button{font:inherit;cursor:pointer;letter-spacing:normal}
+#tor-buyers-brief :is(button,input,select,summary,a):focus-visible{outline:#b95422 solid 3px;outline-offset:3px}
+#tor-buyers-brief .pf-head{display:grid;grid-template-columns:minmax(260px,1fr) minmax(360px,1.05fr) auto;gap:26px;align-items:center;padding:24px 32px;background:#fff;border-bottom:1px solid #e4e1dd;flex:none}
+#tor-buyers-brief :is(.fi-eyebrow,.pf-kicker){font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--a)}
+#tor-buyers-brief .fi-status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#tor-buyers-brief .pfi .fi-status button{min-height:55px;border:1px solid #c8d2d7;background:#fff;color:var(--i);border-radius:13px;padding:12px 8px;font-size:15px;font-weight:750;white-space:normal}
+#tor-buyers-brief .pfi .fi-status button[aria-pressed=true]{background:#17334d;color:#fff;border-color:#17334d;box-shadow:0 5px 12px #17334d14}
+#tor-buyers-brief .pfi .pf-close{min-height:46px;padding:10px 16px;border:1px solid #dddeda;background:#f8f7f4;color:#23333b;border-radius:99px;white-space:nowrap;font-size:13px}
+#tor-buyers-brief .pf-scroll{flex:1;min-height:0;min-width:0;overflow:auto;padding:30px 34px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#tor-buyers-brief .fi-welcome{padding:24px 0;min-height:100%;background:radial-gradient(ellipse at 100% 100%,#e5eee8 0,transparent 58%)}
+#tor-buyers-brief .pfi .fi-welcome h2{font-size:clamp(34px,4.5vw,68px);line-height:1.12;letter-spacing:-.045em;text-transform:uppercase;max-width:1050px;margin:26px 0 24px;font-weight:850}
+#tor-buyers-brief .fi-intro{font-size:clamp(16px,1.6vw,22px);color:var(--m);max-width:850px;line-height:1.65}
+#tor-buyers-brief .fi-start-note{padding-top:24px;border-top:1px solid #dce2df;font-size:14px;color:var(--m);max-width:680px}
+#tor-buyers-brief .pf-foot{display:flex;justify-content:space-between;gap:12px;padding:10px 32px;border-top:1px solid #e4e1dd;font-size:10px;background:#fff;color:var(--m);flex:none}
+@media(max-width:1150px){
+ #tor-buyers-brief .pf-head{grid-template-columns:minmax(0,1fr) auto;gap:18px}
+ #tor-buyers-brief .fi-status{grid-column:1/-1;grid-row:2}
+ #tor-buyers-brief .pfi .pf-close{grid-column:2;grid-row:1}
+ #tor-buyers-brief .pfi .fi-status button{min-height:48px}
+}
+@media(max-width:540px){
+ #tor-buyers-brief .pf-head{padding:14px 16px;gap:13px}
+ #tor-buyers-brief .pf-kicker{font-size:9px}
+ #tor-buyers-brief .pfi .pf-close{font-size:12px;padding:10px 12px}
+ #tor-buyers-brief .fi-status{gap:7px}
+ #tor-buyers-brief .pfi .fi-status button{font-size:13px;padding:10px 4px}
+ #tor-buyers-brief .pf-scroll{padding:22px 16px}
+ #tor-buyers-brief .pf-foot{padding:8px 16px;font-size:9px}
+}
+#tor-buyers-brief,#tor-buyers-brief *{box-sizing:border-box}
+#tor-buyers-brief{position:fixed;inset:0;margin:auto;padding:0;border:1px solid #e4e1dd;border-radius:22px;background:#fcfbf8;box-shadow:0 28px 90px #14252e35;width:min(1480px,calc(100% - 32px));height:min(960px,calc(100dvh - 32px));max-width:none;max-height:none;overflow:hidden;color:#17334d}
+#tor-buyers-brief [hidden],#tor-buyers-brief:not([open]){display:none!important}
+#tor-buyers-brief::backdrop{background:#13232c55;backdrop-filter:blur(4px)}
+#tor-buyers-brief #brief-title{font-size:clamp(20px,1.8vw,28px);line-height:1.2;letter-spacing:-.03em;margin-top:8px;font-weight:750}
+#tor-buyers-brief .fi-status button:hover:not([aria-pressed=true]){background:#f2f6f7}
+#tor-buyers-brief .pf-close:hover{background:#eeece8}
+#tor-buyers-brief .pf-scroll{scrollbar-color:#acbfc5 transparent}
+@media(max-width:540px){
+ #tor-buyers-brief{width:calc(100% - 16px);height:calc(100dvh - 16px);border-radius:16px}
+ #tor-buyers-brief #brief-title{font-size:20px}
+}
+@media print{
+ body:has(#tor-buyers-brief[open])> :not(#tor-buyers-brief){display:none!important}
+ #tor-buyers-brief[open]{position:static;width:100%;height:auto;margin:0;border:0;box-shadow:none;overflow:visible}
+ #tor-buyers-brief::backdrop{background:transparent;backdrop-filter:none}
+ #tor-buyers-brief .pf-scroll{overflow:visible;padding:8px}
+ #tor-buyers-brief .pf-head{padding:5px;display:block}
+ #tor-buyers-brief .pf-close,#tor-buyers-brief .fi-status{display:none}
+}
+</style>
 </head>
 <body class="body">
   <header class="modern-navbar-2 home-copy-blur-layer">
@@ -178,7 +278,7 @@
                 <div data-w-id="46b09602-9566-bf53-0922-0f94a5a2f6ff" class="w-layout-vflex sub-menu portfolio-sub-menu">
                   <a href="about-us.html" class="sub-menu-text">About OrozcoRealty</a>
                   <a href="resources-page.html" class="sub-menu-text">Information Center</a>
-                  <a href="/utilities/contact-orozco-realty" class="sub-menu-text">Contact Us</a>
+                  <a href="/contact-us/contact-us" class="sub-menu-text">Contact Us</a>
                 </div>
                 <div data-w-id="46b09602-9566-bf53-0922-0f94a5a2f706" class="w-layout-vflex sub-menu blog-menu">
                   <a href="#" class="sub-menu-text">BAH &amp; Base Pay</a>
@@ -197,7 +297,7 @@
                 <div data-w-id="46b09602-9566-bf53-0922-0f94a5a2f719" class="w-layout-hflex military">
                   <div class="w-layout-vflex sub-menu">
                     <a href="military/pcs-support.html" class="sub-menu-text">PCS Support</a>
-                    <a href="/buy/financial-guidance" class="sub-menu-text">Mortgage Guidance</a>
+                    <a href="/buy/financial-support" class="sub-menu-text">Mortgage Guidance</a>
                     <a href="#" class="sub-menu-text">VA-Home Loan Overview</a>
                   </div>
                   <div class="w-layout-vflex sub-menu">
@@ -262,19 +362,19 @@
   </header>
   <div class="w-embed"><!--  TOR lifecycle styling only. Edit wording and images in the native page sections.  -->
     <style>
-#tor-life{--bg:#111210;--panel:#1b1d19;--ivory:#f2eee5;--muted:#b6b6aa;--gold:#d7b875;--line:#ffffff24;color:var(--ivory);background:var(--bg);font:16px/1.65 Barlow,Arial,sans-serif;isolation:isolate;overflow:clip}#tor-life *{box-sizing:border-box}#tor-life h1,#tor-life h2,#tor-life h3,#tor-life p{margin:0;text-transform:none;letter-spacing:normal}#tor-life h1,#tor-life h2,#tor-life h3{font-family:'Gilda Display',Georgia,serif;font-weight:400;color:var(--ivory)}#tor-life h1{font-size:clamp(48px,5.7vw,82px);line-height:1.06;letter-spacing:-.045em}#tor-life h2{font-size:clamp(34px,3.3vw,49px);line-height:1.14;letter-spacing:-.025em}#tor-life h3{font-size:27px;line-height:1.2}#tor-life p{color:var(--muted)}#tor-life a{color:inherit;text-decoration:none}#tor-life button,#tor-life input{font:inherit}#tor-life button{cursor:pointer}#tor-life img{display:block;max-width:100%;height:auto}#tor-life :focus-visible{outline:3px solid var(--gold);outline-offset:5px}#tor-life [hidden]{display:none!important}#tor-life section[id]{scroll-margin-top:100px}#tor-life :is(.tl-wrap,.tl-wrap--tl-header-inner,.tl-wrap--tl-split,.tl-wrap--tl-values-grid,.tl-wrap--tl-bottom-grid){width:min(1280px,calc(100% - 96px));margin-inline:auto}#tor-life .tl-eyebrow{font:600 11px/1.5 Barlow,Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:var(--gold)}#tor-life :is(.tl-rule,.tl-journey--tl-rule,.tl-section--tl-stage-two--tl-rule){border-top:1px solid var(--line)}#tor-life :is(.tl-section,.tl-section--tl-stage-two--tl-rule,.tl-section--tl-ownership){padding:96px 0}#tor-life .tl-btn{display:inline-flex;align-items:center;justify-content:center;gap:26px;min-height:50px;padding:12px 22px;border:1px solid var(--gold);background:var(--gold);color:#161811;font-weight:600;font-size:14px;line-height:1.4;border-radius:4px;transition:background .18s,transform .18s}#tor-life .tl-btn:hover{background:#e8cb8b;transform:translateY(-2px)}#tor-life .tl-btn-outline{background:transparent;color:var(--ivory);border-color:#ffffff40}#tor-life .tl-btn-outline:hover{background:#ffffff0c}#tor-life .tl-link{display:inline-flex;gap:16px;align-items:center;min-height:44px;font-size:14px;font-weight:500;border-bottom:1px solid #d7b87565;color:var(--gold)}#tor-life .tl-actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:27px}#tor-life .tl-caption{font-size:12px;color:#bcbdb2}#tor-life .tl-pill{display:inline-block;border:1px solid #d7b87540;border-radius:20px;padding:4px 10px;font:500 10px/1.4 Barlow,Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}#tor-life .tl-skip{position:absolute;top:0;left:20px;transform:translateY(-150%);z-index:100;background:var(--gold);color:#111;padding:12px}#tor-life .tl-skip:focus{transform:translateY(0)}
+#tor-life{--bg:#111210;--panel:#1b1d19;--ivory:#f2eee5;--muted:#b6b6aa;--gold:#d7b875;--line:#ffffff24;color:var(--ivory);background:var(--bg);font:16px/1.65 Barlow,Arial,sans-serif;isolation:isolate;overflow:clip}#tor-life *{box-sizing:border-box}#tor-life h1,#tor-life h2,#tor-life h3,#tor-life p{margin:0;text-transform:none;letter-spacing:normal}#tor-life h1,#tor-life h2,#tor-life h3{font-family:'Gilda Display',Georgia,serif;font-weight:400;color:var(--ivory)}#tor-life h1{font-size:clamp(48px,5.7vw,82px);line-height:1.06;letter-spacing:-.045em}#tor-life h2{font-size:clamp(34px,3.3vw,49px);line-height:1.14;letter-spacing:-.025em}#tor-life h3{font-size:27px;line-height:1.2}#tor-life p{color:var(--muted)}#tor-life a{color:inherit;text-decoration:none}#tor-life button,#tor-life input{font:inherit}#tor-life button{cursor:pointer}#tor-life img{display:block;max-width:100%;height:auto}#tor-life :focus-visible{outline:3px solid var(--gold);outline-offset:5px}#tor-life [hidden]{display:none!important}#tor-life section[id]{scroll-margin-top:100px}#tor-life :is(.tl-wrap:where(:not(.tl-overview)),.tl-wrap--tl-header-inner,.tl-wrap--tl-split,.tl-wrap--tl-values-grid,.tl-wrap--tl-bottom-grid){width:min(1280px,calc(100% - 96px));margin-inline:auto}#tor-life .tl-eyebrow{font:600 11px/1.5 Barlow,Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;color:var(--gold)}#tor-life :is(.tl-rule,.tl-journey--tl-rule,.tl-section--tl-stage-two--tl-rule){border-top:1px solid var(--line)}#tor-life :is(.tl-section,.tl-section--tl-stage-two--tl-rule,.tl-section--tl-ownership){padding:96px 0}#tor-life .tl-btn{display:inline-flex;align-items:center;justify-content:center;gap:26px;min-height:50px;padding:12px 22px;border:1px solid var(--gold);background:var(--gold);color:#161811;font-weight:600;font-size:14px;line-height:1.4;border-radius:4px;transition:background .18s,transform .18s}#tor-life .tl-btn:hover{background:#e8cb8b;transform:translateY(-2px)}#tor-life .tl-btn-outline{background:transparent;color:var(--ivory);border-color:#ffffff40}#tor-life .tl-btn-outline:hover{background:#ffffff0c}#tor-life .tl-link{display:inline-flex;gap:16px;align-items:center;min-height:44px;font-size:14px;font-weight:500;border-bottom:1px solid #d7b87565;color:var(--gold)}#tor-life .tl-actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:27px}#tor-life .tl-caption{font-size:12px;color:#bcbdb2}#tor-life .tl-pill{display:inline-block;border:1px solid #d7b87540;border-radius:20px;padding:4px 10px;font:500 10px/1.4 Barlow,Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}#tor-life .tl-skip{position:absolute;top:0;left:20px;transform:translateY(-150%);z-index:100;background:var(--gold);color:#111;padding:12px}#tor-life .tl-skip:focus{transform:translateY(0)}
 #tor-life .tl-header{position:sticky;top:0;z-index:40;background:#111210f2;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}#tor-life :is(.tl-header-inner,.tl-wrap--tl-header-inner){height:88px;display:flex;align-items:center;gap:34px;justify-content:space-between}#tor-life .tl-brand{display:flex;gap:12px;align-items:center;flex-shrink:0}#tor-life .tl-brand img{width:70px;height:60px;object-fit:contain}#tor-life .tl-brand span{font:23px/1.03 'Gilda Display',Georgia,serif;color:var(--gold)}#tor-life .tl-brand small{display:block;font:9px/1.7 Barlow,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-top:7px;color:#c3bdab}#tor-life .tl-nav{display:flex;align-items:center;gap:29px}#tor-life .tl-nav a{font-size:13px;color:#d9d8d0;padding:10px 0}#tor-life .tl-nav a:hover{color:var(--gold)}#tor-life .tl-nav .tl-contact{border:1px solid #d7b87565;padding:10px 16px;border-radius:4px;color:var(--gold)}#tor-life .tl-menu{display:none;border:1px solid var(--line);background:transparent;color:var(--ivory);padding:10px 13px;min-height:44px;border-radius:4px}
 #tor-life .tl-hero{padding:58px 0 44px}#tor-life .tl-hero-grid{display:grid;grid-template-columns:1fr 1.03fr;gap:58px;align-items:center}#tor-life .tl-hero h1{margin:22px 0}#tor-life .tl-hero h1 em{font-style:italic;color:var(--gold)}#tor-life .tl-hero-copy>p:not(.tl-eyebrow){max-width:475px;font-size:18px;line-height:1.65}#tor-life .tl-hero-copy .tl-caption{font-size:12px!important;margin-top:20px}#tor-life .tl-hero-photo{height:540px;position:relative;overflow:hidden;border-radius:100px 6px 6px 6px;background:#292a23}#tor-life .tl-hero-photo>img{height:100%;width:100%;object-fit:cover;object-position:55% 50%}#tor-life .tl-hero-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#131713d9)}#tor-life .tl-photo-note{position:absolute;z-index:1;bottom:25px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:end;gap:20px;border-top:1px solid #ffffff55;padding-top:20px}#tor-life .tl-photo-note p{color:#eeeee4;font-size:16px;line-height:1.5}#tor-life .tl-photo-note span{font:52px/1 Georgia,serif;color:#f2eee5a6}#tor-life .tl-hero-bottom{display:flex;justify-content:space-between;gap:20px;align-items:center;padding-top:40px;font-size:12px;color:#b0b2a5}#tor-life .tl-hero-bottom span:first-child{letter-spacing:.08em;text-transform:uppercase;font-size:10px}#tor-life .tl-hero-bottom .tl-line{height:1px;background:var(--line);flex:1;max-width:550px}
-#tor-life .tl-intro{display:flex;justify-content:space-between;gap:45px;align-items:end;margin-bottom:32px}#tor-life .tl-intro h2{margin-top:13px;max-width:660px}#tor-life .tl-intro>p{max-width:310px;font-size:15px}#tor-life :is(.tl-journey,.tl-journey--tl-rule){padding:54px 0 74px;background:#181a16}#tor-life .tl-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden}#tor-life .tl-stage-card{padding:28px 28px 24px;display:flex;flex-direction:column;min-height:280px;position:relative;transition:background .18s}#tor-life .tl-stage-card+.tl-stage-card{border-left:1px solid var(--line)}#tor-life .tl-stage-card:hover{background:#24271f}#tor-life .tl-stage-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}#tor-life .tl-stage-top span{font:36px/1 'Gilda Display',Georgia,serif;color:var(--gold)}#tor-life .tl-stage-top small{color:#b8bcae;font-size:11px;letter-spacing:.08em;text-transform:uppercase}#tor-life .tl-stage-card p{font-size:14px;margin-top:12px;max-width:285px}#tor-life .tl-stage-card .tl-card-link{margin-top:auto;padding-top:25px;color:var(--gold);font-size:13px;display:flex;justify-content:space-between}
+#tor-life .tl-intro{display:flex;justify-content:space-between;gap:45px;align-items:end;margin-bottom:32px}#tor-life .tl-intro h2{margin-top:13px;max-width:660px}#tor-life .tl-intro>p{max-width:310px;font-size:15px}:where(#tor-life .tl-journey,#tor-life .tl-journey--tl-rule){padding:54px 0 74px}#tor-life .tl-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden}#tor-life .tl-stage-card{display:flex;flex-direction:column;min-height:280px;position:relative;transition:background .18s}:where(#tor-life .tl-stage-card){padding:28px 28px 24px}#tor-life .tl-stage-card+.tl-stage-card{border-left:1px solid var(--line)}#tor-life .tl-stage-card:hover{background:#24271f}#tor-life .tl-stage-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}#tor-life .tl-stage-top span{font:36px/1 'Gilda Display',Georgia,serif;color:var(--gold)}#tor-life .tl-stage-top small{color:#b8bcae;font-size:11px;letter-spacing:.08em;text-transform:uppercase}#tor-life .tl-stage-card p{font-size:14px;margin-top:12px;max-width:285px}#tor-life .tl-stage-card .tl-card-link{margin-top:auto;padding-top:25px;color:var(--gold);font-size:13px;display:flex;justify-content:space-between}
 #tor-life :is(.tl-split,.tl-wrap--tl-split){display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}#tor-life .tl-section-copy h2{margin:15px 0 20px;max-width:480px}#tor-life .tl-section-copy>p:not(.tl-eyebrow){max-width:470px;font-size:16px}#tor-life .tl-feature-list{margin:28px 0 0;padding:0;list-style:none}#tor-life .tl-feature-list li{border-top:1px solid var(--line);padding:15px 0;display:grid;grid-template-columns:26px 1fr;gap:9px}#tor-life .tl-feature-list b{font-weight:500;font-size:15px}#tor-life .tl-feature-list p{font-size:13px;margin-top:4px;line-height:1.5}#tor-life .tl-feature-list .tl-symbol{color:var(--gold);font-size:19px}#tor-life .tl-soon{font:500 10px/1.4 Barlow,Arial,sans-serif;color:#d0bf98;margin-left:8px;border:1px solid #d0bf9844;border-radius:20px;padding:2px 7px;white-space:nowrap}
 #tor-life .tl-finance{background:#eae6dc;color:#252e28;border-radius:7px;padding:30px;box-shadow:0 18px 60px #0002}#tor-life .tl-finance p{color:#5b655c}#tor-life .tl-finance-head{display:flex;justify-content:space-between;gap:16px;align-items:center;border-bottom:1px solid #25372c25;padding-bottom:17px;font-size:13px}#tor-life .tl-finance .tl-pill{color:#5a654d;border-color:#68725460;font-size:9px}#tor-life .tl-finance-heading{margin:24px 0 3px;font:34px/1.1 'Gilda Display',Georgia,serif}#tor-life .tl-finance .tl-caption{font-size:12px;color:#637064}#tor-life .tl-cost-bar{display:flex;height:17px;border-radius:3px;overflow:hidden;margin:26px 0 23px;gap:3px}#tor-life .tl-cost-bar span:nth-child(1){width:61%;background:#354b3e}#tor-life .tl-cost-bar span:nth-child(2){width:16%;background:#80917a}#tor-life .tl-cost-bar span:nth-child(3){width:11%;background:#b49a66}#tor-life .tl-cost-bar span:nth-child(4){width:12%;background:#c1c5b6}#tor-life .tl-cost-row{display:flex;justify-content:space-between;border-bottom:1px solid #25372c1a;padding:11px 0;font-size:13px;gap:20px}#tor-life .tl-cost-row span:last-child{color:#66715e;font-size:12px;text-align:right}#tor-life .tl-budget-note{margin-top:23px;background:#d7dece;padding:16px;border-radius:4px}#tor-life .tl-budget-note strong{font-size:13px;color:#304837;font-weight:600}#tor-life .tl-budget-note p{font-size:12px;margin-top:5px}#tor-life .tl-tool-links{display:flex;gap:10px;margin-top:18px}#tor-life .tl-tool-links .tl-btn{flex:1;font-size:12px;padding:12px 10px;gap:8px}#tor-life .tl-tool-links .tl-btn:first-child{background:#334b3e;border-color:#334b3e;color:#fff}#tor-life .tl-tool-links .tl-btn:last-child{background:transparent;border-color:#d7b87580;color:#f2eee5}
 #tor-life :is(.tl-stage-two,.tl-section--tl-stage-two--tl-rule){background:#1b1c18}#tor-life .tl-milestone-panel{margin-top:34px;border:1px solid var(--line);border-radius:6px;overflow:hidden}#tor-life .tl-milestone-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#141612}#tor-life .tl-milestone-tabs button{border:0;border-right:1px solid var(--line);border-bottom:2px solid transparent;background:transparent;text-align:left;padding:22px 20px;color:#b7b9ad;font-size:13px;line-height:1.45;min-height:100px}#tor-life .tl-milestone-tabs button:last-child{border-right:0}#tor-life .tl-milestone-tabs button span{display:block;color:var(--gold);font-size:11px;margin-bottom:8px}#tor-life .tl-milestone-tabs button[aria-selected=true]{background:#282b22;color:var(--ivory);border-bottom-color:var(--gold)}#tor-life .tl-milestone-body{padding:32px;display:grid;grid-template-columns:1.2fr 1fr;gap:50px}#tor-life .tl-milestone-body h3{font-size:30px;margin-bottom:13px}#tor-life .tl-milestone-body p{font-size:14px}#tor-life .tl-milestone-body aside{padding-left:30px;border-left:1px solid var(--line)}#tor-life .tl-milestone-body aside strong{font-size:12px;color:var(--gold);font-weight:500;display:block;margin-bottom:10px}#tor-life .tl-milestone-foot{padding:18px 32px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:30px;align-items:center}#tor-life .tl-milestone-foot p{font-size:12px;max-width:700px}
 #tor-life :is(.tl-ownership,.tl-section--tl-ownership){background:radial-gradient(ellipse at 20% 50%,#292c20 0,transparent 55%),#111210}#tor-life .tl-ownership-preview{border:1px solid #c4b18a4d;border-radius:7px;background:#1b211bcc;padding:28px}#tor-life .tl-preview-top{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:25px}#tor-life .tl-preview-top h3{font-size:24px}#tor-life .tl-chart{width:100%;height:auto;display:block;margin:18px 0 4px}#tor-life .tl-chart text{font:11px Barlow,Arial,sans-serif;fill:#b8bcae}#tor-life .tl-chart-legend{display:flex;gap:23px;font-size:11px;color:#c4c6bb;margin-top:12px;flex-wrap:wrap}#tor-life .tl-chart-legend i{display:inline-block;height:7px;width:15px;margin-right:7px;background:var(--gold)}#tor-life .tl-chart-legend span:last-child i{background:#97ae9b}#tor-life .tl-preview-tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}#tor-life .tl-preview-tools div{border:1px solid var(--line);padding:16px;border-radius:4px}#tor-life .tl-preview-tools strong{font-size:13px;display:block;font-weight:500}#tor-life .tl-preview-tools span{display:block;color:#adb5a6;font-size:11px;margin-top:5px}#tor-life .tl-ownership-preview>.tl-caption{margin-top:22px;font-size:11px;line-height:1.6}
 #tor-life .tl-values{border-block:1px solid var(--line);padding:30px 0}#tor-life :is(.tl-values-grid,.tl-wrap--tl-values-grid){display:grid;grid-template-columns:repeat(3,1fr);gap:40px}#tor-life .tl-values h3{font:500 15px/1.5 Barlow,Arial,sans-serif;margin-bottom:5px}#tor-life .tl-values p{font-size:13px;line-height:1.5}#tor-life .tl-bottom{padding:70px 0}#tor-life :is(.tl-bottom-grid,.tl-wrap--tl-bottom-grid){display:grid;grid-template-columns:1.5fr 1fr;gap:60px;align-items:center}#tor-life .tl-bottom h2{margin:12px 0 16px}#tor-life .tl-bottom p{max-width:600px;font-size:15px}#tor-life .tl-military{border-left:1px solid var(--line);padding-left:35px}#tor-life .tl-military h3{font-size:25px;margin:12px 0}#tor-life .tl-military p{font-size:14px}#tor-life .tl-footer{background:#0c0e0c;border-top:1px solid var(--line);padding:36px 0 22px}#tor-life .tl-footer-top{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-bottom:28px}#tor-life .tl-footer-links{display:flex;gap:25px;flex-wrap:wrap;font-size:13px;color:#c0c3b6}#tor-life .tl-footer-bottom{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:20px;font-size:11px;color:#9fa594}#tor-life .tl-footer-bottom div{display:flex;gap:20px}
 @media(min-width:1500px){#tor-life .tl-hero{padding-top:74px;padding-bottom:48px}}
-@media(max-width:1050px){#tor-life :is(.tl-wrap,.tl-wrap--tl-header-inner,.tl-wrap--tl-split,.tl-wrap--tl-values-grid,.tl-wrap--tl-bottom-grid){width:calc(100% - 56px)}#tor-life .tl-nav{gap:18px}#tor-life .tl-nav a{font-size:12px}#tor-life .tl-hero-grid{gap:32px}#tor-life .tl-hero-photo{height:490px}#tor-life :is(.tl-split,.tl-wrap--tl-split){gap:38px}#tor-life .tl-stage-card{padding:25px 20px}#tor-life .tl-stage-card h3{font-size:24px}#tor-life .tl-finance{padding:24px}#tor-life .tl-tool-links{flex-direction:column}}
-@media(max-width:800px){#tor-life :is(.tl-header-inner,.tl-wrap--tl-header-inner){height:76px}#tor-life .tl-menu{display:block}#tor-life .tl-nav{display:none;position:absolute;top:76px;left:0;right:0;background:#171a15;padding:20px 28px 25px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:4px;max-height:calc(100dvh - 76px);overflow:auto}#tor-life .tl-nav[data-open=true]{display:flex}#tor-life .tl-nav a{padding:12px;font-size:15px}#tor-life .tl-nav .tl-contact{margin-top:8px}#tor-life .tl-hero-grid{grid-template-columns:1fr 1fr;gap:25px}#tor-life h1{font-size:52px}#tor-life .tl-hero-photo{height:470px;border-top-left-radius:70px}#tor-life .tl-hero-copy>p:not(.tl-eyebrow){font-size:16px}#tor-life .tl-stage-top{margin-bottom:22px}#tor-life .tl-stage-top small{font-size:9px}#tor-life .tl-stage-card{padding:22px 16px}#tor-life .tl-stage-card h3{font-size:23px}#tor-life :is(.tl-split,.tl-wrap--tl-split){grid-template-columns:1fr;gap:32px}#tor-life .tl-section-copy>p:not(.tl-eyebrow),#tor-life .tl-section-copy h2{max-width:600px}#tor-life :is(.tl-section,.tl-section--tl-stage-two--tl-rule,.tl-section--tl-ownership){padding:70px 0}#tor-life .tl-finance{max-width:650px;width:100%}#tor-life .tl-tool-links{flex-direction:row}#tor-life .tl-intro{align-items:start;flex-direction:column;gap:18px}#tor-life .tl-intro>p{max-width:580px}#tor-life .tl-milestone-tabs button{padding:16px 12px;font-size:12px}#tor-life .tl-milestone-body{gap:25px;padding:25px}#tor-life :is(.tl-bottom-grid,.tl-wrap--tl-bottom-grid){gap:30px}#tor-life .tl-footer-top{align-items:start;flex-direction:column}#tor-life :is(.tl-ownership,.tl-section--tl-ownership) .tl-section-copy{order:-1}}
-@media(max-width:600px){#tor-life :is(.tl-wrap,.tl-wrap--tl-header-inner,.tl-wrap--tl-split,.tl-wrap--tl-values-grid,.tl-wrap--tl-bottom-grid){width:calc(100% - 36px)}#tor-life .tl-brand img{width:51px;height:48px}#tor-life .tl-brand span{font-size:20px}#tor-life .tl-brand small{font-size:8px}#tor-life :is(.tl-header-inner,.tl-wrap--tl-header-inner){gap:15px}#tor-life .tl-hero{padding:34px 0 30px}#tor-life .tl-hero-grid{grid-template-columns:1fr;gap:30px}#tor-life h1{font-size:57px;max-width:370px}#tor-life .tl-hero h1{margin:18px 0}#tor-life .tl-hero-copy>p:not(.tl-eyebrow){max-width:360px}#tor-life .tl-hero-photo{height:310px;border-top-left-radius:60px}#tor-life .tl-photo-note{left:21px;right:21px;bottom:20px;padding-top:15px}#tor-life .tl-photo-note span{font-size:43px}#tor-life .tl-photo-note p{font-size:14px}#tor-life .tl-hero-bottom{padding-top:25px;gap:15px;flex-wrap:wrap}#tor-life .tl-hero-bottom .tl-line{display:none}#tor-life .tl-hero-bottom span:last-child{font-size:11px}#tor-life :is(.tl-journey,.tl-journey--tl-rule){padding:45px 0}#tor-life .tl-stages{grid-template-columns:1fr}#tor-life .tl-stage-card{min-height:0;padding:24px}#tor-life .tl-stage-card+.tl-stage-card{border-left:0;border-top:1px solid var(--line)}#tor-life .tl-stage-top{margin-bottom:18px}#tor-life .tl-stage-top small{font-size:10px}#tor-life .tl-stage-card h3{font-size:27px}#tor-life .tl-stage-card p{max-width:none}#tor-life .tl-stage-card .tl-card-link{padding-top:18px}#tor-life :is(.tl-section,.tl-section--tl-stage-two--tl-rule,.tl-section--tl-ownership){padding:55px 0}#tor-life h2{font-size:36px}#tor-life .tl-finance{padding:22px 18px}#tor-life .tl-finance-heading{font-size:31px}#tor-life .tl-tool-links{flex-direction:column}#tor-life .tl-milestone-tabs{grid-template-columns:repeat(5,1fr)}#tor-life .tl-milestone-tabs button{padding:14px 5px;text-align:center;font-size:10px;min-height:85px;overflow-wrap:anywhere}#tor-life .tl-milestone-body{grid-template-columns:1fr;padding:24px 20px;gap:22px}#tor-life .tl-milestone-body aside{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}#tor-life .tl-milestone-foot{padding:20px;flex-direction:column;align-items:start;gap:15px}#tor-life .tl-preview-top{align-items:start}#tor-life .tl-preview-top h3{font-size:23px}#tor-life .tl-preview-top .tl-pill{font-size:8px}#tor-life .tl-ownership-preview{padding:24px 18px}#tor-life .tl-preview-tools{gap:8px}#tor-life .tl-preview-tools div{padding:12px}#tor-life :is(.tl-values-grid,.tl-wrap--tl-values-grid){grid-template-columns:1fr;gap:23px}#tor-life .tl-values{padding:28px 0}#tor-life .tl-bottom{padding:50px 0}#tor-life :is(.tl-bottom-grid,.tl-wrap--tl-bottom-grid){grid-template-columns:1fr;gap:36px}#tor-life .tl-military{border-left:0;border-top:1px solid var(--line);padding:28px 0 0}#tor-life .tl-footer-links{gap:12px 22px}#tor-life .tl-footer-links a{padding:8px 0}#tor-life .tl-footer-bottom{flex-direction:column;gap:10px}#tor-life .tl-actions{gap:15px}#tor-life .tl-btn{padding:12px 17px;gap:15px}}
+@media(max-width:1050px){#tor-life :is(.tl-wrap:where(:not(.tl-overview)),.tl-wrap--tl-header-inner,.tl-wrap--tl-split,.tl-wrap--tl-values-grid,.tl-wrap--tl-bottom-grid){width:calc(100% - 56px)}#tor-life .tl-nav{gap:18px}#tor-life .tl-nav a{font-size:12px}#tor-life .tl-hero-grid{gap:32px}#tor-life .tl-hero-photo{height:490px}#tor-life :is(.tl-split,.tl-wrap--tl-split){gap:38px}:where(#tor-life .tl-stage-card){padding:25px 20px}#tor-life .tl-stage-card h3{font-size:24px}#tor-life .tl-finance{padding:24px}#tor-life .tl-tool-links{flex-direction:column}}
+@media(max-width:800px){#tor-life :is(.tl-header-inner,.tl-wrap--tl-header-inner){height:76px}#tor-life .tl-menu{display:block}#tor-life .tl-nav{display:none;position:absolute;top:76px;left:0;right:0;background:#171a15;padding:20px 28px 25px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:4px;max-height:calc(100dvh - 76px);overflow:auto}#tor-life .tl-nav[data-open=true]{display:flex}#tor-life .tl-nav a{padding:12px;font-size:15px}#tor-life .tl-nav .tl-contact{margin-top:8px}#tor-life .tl-hero-grid{grid-template-columns:1fr 1fr;gap:25px}#tor-life h1{font-size:52px}#tor-life .tl-hero-photo{height:470px;border-top-left-radius:70px}#tor-life .tl-hero-copy>p:not(.tl-eyebrow){font-size:16px}#tor-life .tl-stage-top{margin-bottom:22px}#tor-life .tl-stage-top small{font-size:9px}:where(#tor-life .tl-stage-card){padding:22px 16px}#tor-life .tl-stage-card h3{font-size:23px}#tor-life :is(.tl-split,.tl-wrap--tl-split){grid-template-columns:1fr;gap:32px}#tor-life .tl-section-copy>p:not(.tl-eyebrow),#tor-life .tl-section-copy h2{max-width:600px}#tor-life :is(.tl-section,.tl-section--tl-stage-two--tl-rule,.tl-section--tl-ownership){padding:70px 0}#tor-life .tl-finance{max-width:650px;width:100%}#tor-life .tl-tool-links{flex-direction:row}#tor-life .tl-intro{align-items:start;flex-direction:column;gap:18px}#tor-life .tl-intro>p{max-width:580px}#tor-life .tl-milestone-tabs button{padding:16px 12px;font-size:12px}#tor-life .tl-milestone-body{gap:25px;padding:25px}#tor-life :is(.tl-bottom-grid,.tl-wrap--tl-bottom-grid){gap:30px}#tor-life .tl-footer-top{align-items:start;flex-direction:column}#tor-life :is(.tl-ownership,.tl-section--tl-ownership) .tl-section-copy{order:-1}}
+@media(max-width:600px){#tor-life :is(.tl-wrap,.tl-wrap--tl-header-inner,.tl-wrap--tl-split,.tl-wrap--tl-values-grid,.tl-wrap--tl-bottom-grid){width:calc(100% - 36px)}#tor-life .tl-brand img{width:51px;height:48px}#tor-life .tl-brand span{font-size:20px}#tor-life .tl-brand small{font-size:8px}#tor-life :is(.tl-header-inner,.tl-wrap--tl-header-inner){gap:15px}#tor-life .tl-hero{padding:34px 0 30px}#tor-life .tl-hero-grid{grid-template-columns:1fr;gap:30px}#tor-life h1{font-size:57px;max-width:370px}#tor-life .tl-hero h1{margin:18px 0}#tor-life .tl-hero-copy>p:not(.tl-eyebrow){max-width:360px}#tor-life .tl-hero-photo{height:310px;border-top-left-radius:60px}#tor-life .tl-photo-note{left:21px;right:21px;bottom:20px;padding-top:15px}#tor-life .tl-photo-note span{font-size:43px}#tor-life .tl-photo-note p{font-size:14px}#tor-life .tl-hero-bottom{padding-top:25px;gap:15px;flex-wrap:wrap}#tor-life .tl-hero-bottom .tl-line{display:none}#tor-life .tl-hero-bottom span:last-child{font-size:11px}:where(#tor-life .tl-journey,#tor-life .tl-journey--tl-rule){padding:45px 0}#tor-life .tl-stages{grid-template-columns:1fr}#tor-life .tl-stage-card{min-height:0}:where(#tor-life .tl-stage-card){padding:24px}#tor-life .tl-stage-card+.tl-stage-card{border-left:0;border-top:1px solid var(--line)}#tor-life .tl-stage-top{margin-bottom:18px}#tor-life .tl-stage-top small{font-size:10px}#tor-life .tl-stage-card h3{font-size:27px}#tor-life .tl-stage-card p{max-width:none}#tor-life .tl-stage-card .tl-card-link{padding-top:18px}#tor-life :is(.tl-section,.tl-section--tl-stage-two--tl-rule,.tl-section--tl-ownership){padding:55px 0}#tor-life h2{font-size:36px}#tor-life .tl-finance{padding:22px 18px}#tor-life .tl-finance-heading{font-size:31px}#tor-life .tl-tool-links{flex-direction:column}#tor-life .tl-milestone-tabs{grid-template-columns:repeat(5,1fr)}#tor-life .tl-milestone-tabs button{padding:14px 5px;text-align:center;font-size:10px;min-height:85px;overflow-wrap:anywhere}#tor-life .tl-milestone-body{grid-template-columns:1fr;padding:24px 20px;gap:22px}#tor-life .tl-milestone-body aside{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}#tor-life .tl-milestone-foot{padding:20px;flex-direction:column;align-items:start;gap:15px}#tor-life .tl-preview-top{align-items:start}#tor-life .tl-preview-top h3{font-size:23px}#tor-life .tl-preview-top .tl-pill{font-size:8px}#tor-life .tl-ownership-preview{padding:24px 18px}#tor-life .tl-preview-tools{gap:8px}#tor-life .tl-preview-tools div{padding:12px}#tor-life :is(.tl-values-grid,.tl-wrap--tl-values-grid){grid-template-columns:1fr;gap:23px}#tor-life .tl-values{padding:28px 0}#tor-life .tl-bottom{padding:50px 0}#tor-life :is(.tl-bottom-grid,.tl-wrap--tl-bottom-grid){grid-template-columns:1fr;gap:36px}#tor-life .tl-military{border-left:0;border-top:1px solid var(--line);padding:28px 0 0}#tor-life .tl-footer-links{gap:12px 22px}#tor-life .tl-footer-links a{padding:8px 0}#tor-life .tl-footer-bottom{flex-direction:column;gap:10px}#tor-life .tl-actions{gap:15px}#tor-life .tl-btn{padding:12px 17px;gap:15px}}
 @media(max-width:600px){#tor-life :is(.tl-header-inner,.tl-wrap--tl-header-inner){gap:10px}#tor-life .tl-brand{min-width:0;flex-shrink:1;gap:8px}#tor-life .tl-brand img{width:40px;flex-shrink:0}#tor-life .tl-brand span{font-size:19px}#tor-life .tl-brand small{display:none}#tor-life .tl-menu{flex-shrink:0;white-space:nowrap;padding:10px;line-height:22px}#tor-life .tl-menu span{display:none}}
 @media(prefers-reduced-motion:reduce){#tor-life *,#tor-life *:before,#tor-life *:after{scroll-behavior:auto!important;transition:none!important}}
 /* TOR luxury presentation and on-demand workspaces */
@@ -292,6 +392,29 @@
 #tor-life [data-tl-stage-close]:hover{border-color:var(--gold);color:var(--gold)}
 #tor-life[data-stage-accordion] #tl-discovery,#tor-life[data-stage-accordion] #tl-buying,#tor-life[data-stage-accordion] #tl-ownership{padding-top:28px;scroll-margin-top:100px}
 @media(max-width:767px){#tor-life [data-tl-stage-toolbar]{margin-bottom:22px}#tor-life[data-stage-accordion] #tl-discovery,#tor-life[data-stage-accordion] #tl-buying,#tor-life[data-stage-accordion] #tl-ownership{scroll-margin-top:80px}}
+@media(max-width:991px){#tor-life #tl-journey > .tl-overview{width:calc(100% - 56px);margin-inline:auto}}
+@media(max-width:600px){#tor-life #tl-journey > .tl-overview{width:calc(100% - 36px)}}
+/* Keep horizontal image margins inside each card. */
+#tor-life #tl-journey .tor-overview-photo{max-width:-webkit-fill-available;max-width:stretch}
+/* Three-stage overview only. Width is set in Designer on tl-wrap + tl-overview. */
+@media (min-width:992px){
+  #tor-life #tl-journey > .tl-overview{container-type:inline-size}
+  #tor-life #tl-journey .tl-overview .tl-stages{
+    --tor-card-unit:clamp(.7px, .078125cqw, 1.5px);
+    border-radius:calc(6 * var(--tor-card-unit))
+  }
+  :where(#tor-life #tl-journey .tl-overview .tl-stage-card){padding:calc(28 * var(--tor-card-unit)) calc(28 * var(--tor-card-unit)) calc(24 * var(--tor-card-unit))}
+  /* Photo spacing and corner radius use the native tor-overview-photo class. */
+  #tor-life #tl-journey .tl-overview .tl-stage-top{margin-bottom:calc(30 * var(--tor-card-unit))}
+  #tor-life #tl-journey .tl-overview .tl-stage-top span{font-size:calc(36 * var(--tor-card-unit))}
+  #tor-life #tl-journey .tl-overview .tl-stage-card h3{font-size:calc(27 * var(--tor-card-unit))}
+  #tor-life #tl-journey .tl-overview .tl-stage-card p{font-size:max(14px,14 * var(--tor-card-unit));margin-top:calc(12 * var(--tor-card-unit));max-width:max(285px,285 * var(--tor-card-unit))}
+  #tor-life #tl-journey .tl-overview .tor-insight-toggle{
+    margin:0 calc(28 * var(--tor-card-unit)) calc(24 * var(--tor-card-unit));padding:calc(10 * var(--tor-card-unit)) calc(14 * var(--tor-card-unit));
+    min-height:max(44px,44 * var(--tor-card-unit));font-size:max(13px,13 * var(--tor-card-unit));border-radius:calc(6 * var(--tor-card-unit))
+  }
+  #tor-life #tl-journey .tl-overview .tor-insight-chevron{font-size:max(20px,20 * var(--tor-card-unit))}
+}
 </style>
     <style>#tor-life .tl-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
     <style>#tor-life h1,#tor-life h2,#tor-life h3{white-space:pre-line}</style>
@@ -299,12 +422,16 @@
     <style>#tor-life .tl-menu>span:first-child{display:inline}</style>
     <style id="tor-home-responsive-20261021">
 /* TOR homepage responsive repair. Layout only; all authored content retained. */
-#tor-life .introduction-section{width:100%;max-width:100%;margin:0;padding:72px clamp(18px,4vw,64px);transform:none}
-#tor-life .intro-section._2nd-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);width:100%;max-width:1280px;min-width:0;height:auto;margin:0 auto;padding:0;transform:none}
-#tor-life .introduction-section .text-wrapper{width:100%;max-width:100%;min-width:0;margin:0;padding:0}
+/* Meet Elena padding is set in Designer on Introduction Section and its children. */
+#tor-life .introduction-section{width:100%;max-width:100%;transform:none}
+#tor-life .intro-section._2nd-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);width:100%;max-width:1280px;min-width:0;height:auto;margin:0 auto;transform:none}
+/* Default side gutters on narrower screens. Native inner padding takes priority. */
+@media(max-width:1279px){:where(#tor-life .introduction-section > .intro-section._2nd-section){padding-inline:4vw}}
+@media(max-width:767px){:where(#tor-life .introduction-section > .intro-section._2nd-section){padding-inline:20px}}
+#tor-life .introduction-section .text-wrapper{width:100%;max-width:100%;min-width:0;margin:0}
 #tor-life .introduction-section :is(h6,h2,.createaccount-summary-2){width:auto;max-width:100%;margin:0;overflow-wrap:break-word}
 #tor-life .introduction-section .features-image-wrapper-22{width:100%;max-width:100%;min-width:0;height:auto;margin:0}
-#tor-life .introduction-section .flex-features-image{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;min-width:0;height:auto;gap:16px;padding:0;margin:0}
+#tor-life .introduction-section .flex-features-image{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;min-width:0;height:auto;gap:16px;margin:0}
 #tor-life .introduction-section :is(.features-image-wrapper-21,.features-image-wrapper-04){width:100%;max-width:100%;min-width:0;height:auto;margin:0}
 #tor-life .introduction-section .features-image-4{width:100%;min-width:0;max-width:100%;height:clamp(260px,32vw,460px);object-fit:cover}
 /* Keep the existing imported text and images visible even when their entrance animation has not initialized. */
@@ -333,7 +460,6 @@
  #tor-life .steps-flex-2{gap:20px}
 }
 @media(max-width:767px){
- #tor-life .introduction-section{padding:48px 20px}
  #tor-life .introduction-section .features-image-4{height:clamp(220px,60vw,350px)}
  #tor-life .section-279 .cta-wrapper-11{grid-template-columns:minmax(0,1fr)}
  #tor-life .section-279 .cta-text-wrapper-6{padding:32px 20px}
@@ -343,15 +469,15 @@
  #tor-life .steps-flex-2{grid-template-columns:minmax(0,1fr);gap:40px}
  #tor-life .steps-wrapper{max-width:520px;margin-inline:auto}
  #tor-life .pcsu26-hero{width:calc(100% - 36px);max-width:100%;margin-inline:auto}
- #tor-life .tor-hero-slider-section .glass-cabinet{width:calc(100% - 40px);max-width:700px;margin-inline:auto;padding:20px 16px}
- #tor-life .tor-hero-slider-section .home-one-slider-text-wrap{width:100%;max-width:100%;padding-inline:0}
- #tor-life .tor-hero-slider-section :is(h1,h2){overflow-wrap:break-word}
+ #tor-life :where(#tl-main) > .tor-hero .glass-cabinet{width:calc(100% - 40px);max-width:700px;margin-inline:auto;padding:20px 16px}
+ #tor-life :where(#tl-main) > .tor-hero .home-one-slider-text-wrap{width:100%;max-width:100%;padding-inline:0}
+ #tor-life :where(#tl-main) > .tor-hero :is(h1,h2){overflow-wrap:break-word}
  #tor-life .tl-tool-head{flex-wrap:wrap}
  #tor-ask-amy #tor-amy-launcher{bottom:48px;right:16px}
 }
 @media(max-width:360px){
- #tor-life .tor-hero-slider-section h1{font-size:42px}
- #tor-life .tl-stage-card{padding:20px}
+ #tor-life :where(#tl-main) > .tor-hero h1{font-size:42px}
+ :where(#tor-life .tl-stage-card){padding:20px}
  #tor-life .tl-stage-card h3{font-size:25px}
 }
 @media(max-height:600px) and (max-width:991px){
@@ -361,17 +487,17 @@
 @media(max-height:600px){#tor-amy-dialog{overflow-y:auto}#tor-amy-chat{flex:none;min-height:180px;max-height:45dvh}}
 #tor-life .section-279 h2{width:100%;min-width:0;max-width:100%;overflow-wrap:break-word}
 @media(max-width:767px){
- #tor-life .tor-hero-slider-section{height:auto;min-height:100svh}
- #tor-life .tor-hero-slider-section :is(.home-one-hero-slider,.w-slider-mask,.w-slide){height:auto;min-height:100svh}
- #tor-life .tor-hero-slider-section .home-one-slider-text-wrap{position:relative;height:auto;min-height:100svh;padding:104px 20px 88px;gap:16px;justify-content:center;align-items:center}
- #tor-life .tor-hero-slider-section .home-one-slider-text-wrap>*{flex-shrink:0;max-width:100%;height:auto}
- #tor-life .tor-hero-slider-section .overflow-none{width:100%;overflow:visible}
- #tor-life .tor-hero-slider-section :is(h1,h2,h6){width:100%;max-width:100%;min-width:0;height:auto;margin:0;transform:none!important;opacity:1!important}
- #tor-life .tor-hero-slider-section .image-256{width:240px;max-width:100%;max-height:160px;object-fit:contain;margin:12px auto 0}
- #tor-life .tor-hero-slider-section .glass-cabinet{width:100%;height:auto;max-height:none;overflow:visible;margin:0;padding:20px 16px}
- #tor-life .tor-hero-slider-section .home1_hero_info-2{width:100%;height:auto;min-height:0;padding:0;gap:16px}
- #tor-life .tor-hero-slider-section .text-subwrapper{width:auto;max-width:100%;height:auto;min-height:0}
- #tor-life .tor-hero-slider-section .tl-actions{margin-top:12px;justify-content:center}
+ #tor-life :where(#tl-main) > .tor-hero{height:auto;min-height:100svh}
+ #tor-life :where(#tl-main) > .tor-hero :is(.home-one-hero-slider,.w-slider-mask,.w-slide){height:auto;min-height:100svh}
+ #tor-life :where(#tl-main) > .tor-hero .home-one-slider-text-wrap{position:relative;height:auto;min-height:100svh;padding:104px 20px 88px;gap:16px;justify-content:center;align-items:center}
+ #tor-life :where(#tl-main) > .tor-hero .home-one-slider-text-wrap>*{flex-shrink:0;max-width:100%;height:auto}
+ #tor-life :where(#tl-main) > .tor-hero .overflow-none{width:100%;overflow:visible}
+ #tor-life :where(#tl-main) > .tor-hero :is(h1,h2,h6){width:100%;max-width:100%;min-width:0;height:auto;margin:0;transform:none!important;opacity:1!important}
+ #tor-life :where(#tl-main) > .tor-hero .image-256{width:240px;max-width:100%;max-height:160px;object-fit:contain;margin:12px auto 0}
+ #tor-life :where(#tl-main) > .tor-hero .glass-cabinet{width:100%;height:auto;max-height:none;overflow:visible;margin:0;padding:20px 16px}
+ #tor-life :where(#tl-main) > .tor-hero .home1_hero_info-2{width:100%;height:auto;min-height:0;padding:0;gap:16px}
+ #tor-life :where(#tl-main) > .tor-hero .text-subwrapper{width:auto;max-width:100%;height:auto;min-height:0}
+ #tor-life :where(#tl-main) > .tor-hero .tl-actions{margin-top:12px;justify-content:center}
 }
 </style>
     <style id="tor-military-visual-fix-20261021">
@@ -427,11 +553,50 @@
 }
 @media(prefers-reduced-motion:reduce){#tor-life #tl-tool-dialog[data-glass-ready][open]{animation:none}}
 </style>
+    <style id="tor-home-pinned-hero">
+/* TOR Home — the section scrolls over a stationary Webflow slider. */
+@supports (clip-path: inset(0)) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    #tl-main > .tor-hero {
+      --tor-hero-height: 100vh;
+      --tor-hero-offset: 0px;
+      --tor-hero-clip-bottom: 0px;
+      min-height: calc(var(--tor-hero-height) + var(--tor-hero-offset));
+      clip-path: inset(0 0 var(--tor-hero-clip-bottom));
+    }
+    @supports (height: 100svh) {
+      #tl-main > .tor-hero { --tor-hero-height: 100svh }
+    }
+    #tl-main > .tor-hero > .home-one-hero-wrap > .slider-wrapper {
+      position: fixed;
+      inset: 0 0 auto;
+      width: 100%;
+      height: var(--tor-hero-height);
+    }
+    /* Keep tall slides readable and let scrolling continue to the next section. */
+    #tl-main > .tor-hero .w-slide .home-one-slider-text-wrap {
+      max-height: var(--tor-hero-height);
+      overflow-y: auto;
+      overflow-x: hidden;
+      justify-content: safe center;
+    }
+    /* Match the site's existing breakpoint offsets without changing the following section. */
+    @media (min-width:1280px) and (max-width:1439px) {
+      #tl-main > .tor-hero { --tor-hero-offset: 102px }
+    }
+    @media (max-width:479px) {
+      #tl-main > .tor-hero { --tor-hero-clip-bottom: -100px }
+      #tl-main > .tor-hero .home-one-hero-slider { margin-top: 0 }
+      #tl-main > .tor-hero .main-headline-tor-copy { letter-spacing: min(1vw, 4px) }
+    }
+  }
+}
+</style>
   </div>
   <div id="tor-life" data-tor-node="n1">
     <a data-tor-node="n2" href="#tl-main" class="tl-skip w-inline-block">Skip to content</a>
     <main id="tl-main" data-tor-node="n17" class="main-3">
-      <section class="tor-hero-slider-section tor-hero">
+      <section class="tor-hero-slider tor-hero">
         <div class="home-one-hero-wrap position-relative">
           <div class="slider-wrapper">
             <div class="slider-subwrapper">
@@ -439,13 +604,13 @@
                 <div class="mask-5 w-slider-mask">
                   <div data-w-id="d778500e-6399-0d6f-f8c5-aa6525f96393" class="slide-copy-copy buyting-copy w-slide">
                     <div class="home-one-slider-text-wrap">
-                      <h6 class="main-headline-tor-copy">PROUD LEGACY &amp; MODERN TECHNOLOGY</h6><img src="images/TOR.png" loading="lazy" sizes="(max-width: 479px) 84vw, (max-width: 767px) 240px, (max-width: 1439px) 700px, 600px" srcset="images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-500.png 500w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-800.png 800w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1080.png 1080w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1600.png 1600w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2000.png 2000w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2600.png 2600w, images/TOR.png 2851w" alt="" class="image-256">
+                      <h6 class="main-headline-tor-copy">PROUD LEGACY &amp; MODERN TECHNOLOGY</h6><img src="images/TOR.png" loading="lazy" sizes="(max-width: 479px) 85vw, (max-width: 767px) 240px, (max-width: 1439px) 700px, 600px" srcset="images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-500.png 500w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-800.png 800w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1080.png 1080w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1600.png 1600w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2000.png 2000w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2600.png 2600w, images/TOR.png 2851w" alt="" class="image-256">
                       <div class="glass-cabinet">
                         <div class="home1_hero_info-2">
                           <div class="text-block-29">The Orozco Realty brings financial planning tools, homebuying guidance, and property search together—helping you understand your budget, explore your options, and move toward a home that fits your life.</div>
                           <div data-tor-node="n27" class="tl-actions">
                             <a data-tor-node="n28" href="military/home-search.html" class="tl-btn w-inline-block"><span>Search Homes</span><span data-tor-node="n29" aria-hidden="true">↗</span></a>
-                            <a data-tor-node="n30" href="about-us.html" class="tl-link w-inline-block"><span>Contact Orozco Realty </span><span data-tor-node="n31" aria-hidden="true">↗</span></a>
+                            <a data-tor-node="n30" href="about-us.html" class="tl-link w-inline-block"><span>Contact Us</span><span data-tor-node="n31" aria-hidden="true">↗</span></a>
                           </div>
                         </div>
                       </div>
@@ -473,7 +638,7 @@
                         </div>
                       </div>
                       <div class="text-subwrapper">
-                        <a href="/military/home-search" role="button" data-w-id="704827df-fa29-d4fb-858c-0439b6fada7b" style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hero-button-3 margin-top-thirty home-one-hero-slider-button w-inline-block">
+                        <a href="/listings/listings" role="button" data-w-id="704827df-fa29-d4fb-858c-0439b6fada7b" style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hero-button-3 margin-top-thirty home-one-hero-slider-button w-inline-block">
                           <div class="button-mask">
                             <div style="-webkit-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="link-text-wrp">
                               <div>Explore properties</div>
@@ -503,7 +668,7 @@
                         </div>
                       </div>
                       <div class="text-subwrapper">
-                        <a href="/military/home-search" role="button" data-w-id="d778500e-6399-0d6f-f8c5-aa6525f963b7" style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hero-button-3 margin-top-thirty home-one-hero-slider-button w-inline-block">
+                        <a href="/blogs/steps-to-home-buying" role="button" data-w-id="d778500e-6399-0d6f-f8c5-aa6525f963b7" style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hero-button-3 margin-top-thirty home-one-hero-slider-button w-inline-block">
                           <div class="button-mask">
                             <div style="-webkit-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="link-text-wrp">
                               <div>Explore properties</div>
@@ -533,7 +698,7 @@
                         </div>
                       </div>
                       <div class="text-subwrapper">
-                        <a href="/military/home-search" role="" data-w-id="d778500e-6399-0d6f-f8c5-aa6525f963cd" style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hero-button-3 margin-top-thirty home-one-hero-slider-button w-inline-block">
+                        <a href="/military/air-force-pcs-support" role="" data-w-id="d778500e-6399-0d6f-f8c5-aa6525f963cd" style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hero-button-3 margin-top-thirty home-one-hero-slider-button w-inline-block">
                           <div class="button-mask">
                             <div style="-webkit-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="link-text-wrp">
                               <div>Explore properties</div>
@@ -563,7 +728,7 @@
                         </div>
                       </div>
                       <div class="text-subwrapper">
-                        <a href="/military/home-search" role="" data-w-id="d778500e-6399-0d6f-f8c5-aa6525f963e3" style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hero-button-3 margin-top-thirty home-one-hero-slider-button w-inline-block">
+                        <a href="/blogs-and-more" role="" data-w-id="d778500e-6399-0d6f-f8c5-aa6525f963e3" style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hero-button-3 margin-top-thirty home-one-hero-slider-button w-inline-block">
                           <div class="button-mask">
                             <div style="-webkit-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="link-text-wrp">
                               <div>Explore properties</div>
@@ -585,26 +750,26 @@
         </div>
       </section>
       <section id="tl-journey" data-tor-node="n42" class="tl-journey--tl-rule">
-        <div data-tor-node="n43" class="tl-wrap">
-          <div data-tor-node="n44" class="tl-intro">
-            <div data-tor-node="n45">
-              <h5 class="tor-title">TheOrozcoRealty.com</h5>
-              <h3 data-tor-node="n47" class="heading-233">Homeownership, Thoughtfully Guided</h3>
-              <p data-tor-node="n48" class="paragraph-59">Build a buying plan, explore homes, or prepare for a military move.</p>
-            </div>
+        <div class="title-wrapper-16 fade-in-animation">
+          <h6 class="heading-245"> PROUD LEGACY &amp; MODERN TECHNOLLGY</h6>
+          <div class="seperator-wrapper-2">
+            <div data-w-id="20e405aa-93dd-d5df-cfe0-27babb4489ce" style="opacity:0" class="line-separator"></div><img class="separator-icon-5" src="images/TOR.png" alt="" style="opacity:0" sizes="(max-width: 1279px) 116px, (max-width: 1439px) 110px, 154px" data-w-id="20e405aa-93dd-d5df-cfe0-27babb4489cf" loading="lazy" srcset="images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-500.png 500w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-800.png 800w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1080.png 1080w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1600.png 1600w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2000.png 2000w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2600.png 2600w, images/TOR.png 2851w">
+            <div data-w-id="20e405aa-93dd-d5df-cfe0-27babb4489d0" style="opacity:0" class="line-separator"></div>
           </div>
+        </div>
+        <div data-tor-node="n43" class="tl-wrap tl-overview">
           <div data-tor-node="n49" class="tl-stages">
-            <a data-tor-insight-target="tl-discovery" data-tor-node="n50" href="buy/financial-guidance.html" class="tl-stage-card w-inline-block"><img src="images/Hero-Image-2_1.jpg" loading="lazy" sizes="(max-width: 479px) 82vw, (max-width: 767px) 86vw, (max-width: 1439px) 27vw, 370px" srcset="images/Hero-Image-2_1-p-500.jpg 500w, images/Hero-Image-2_1-p-800.jpg 800w, images/Hero-Image-2_1-p-1080.jpg 1080w, images/Hero-Image-2_1-p-1600.jpg 1600w, images/Hero-Image-2_1.jpg 1672w" alt="Contemporary home exterior" class="tor-overview-photo">
+            <a data-tor-insight-target="tl-discovery" data-tor-node="n50" href="buy/financial-guidance.html" class="tl-stage-card w-inline-block"><img src="images/Hero-Image-2_1.jpg" loading="lazy" sizes="(max-width: 767px) 82vw, (max-width: 991px) 27vw, (max-width: 1439px) 26vw, (max-width: 1919px) 25vw, 29vw" srcset="images/Hero-Image-2_1-p-500.jpg 500w, images/Hero-Image-2_1-p-800.jpg 800w, images/Hero-Image-2_1-p-1080.jpg 1080w, images/Hero-Image-2_1-p-1600.jpg 1600w, images/Hero-Image-2_1.jpg 1672w" alt="Contemporary home exterior" class="tor-overview-photo">
               <div data-tor-node="n51" class="tl-stage-top"><span data-tor-node="n52">Home-Buying</span></div>
               <h3 data-tor-node="n54">Financial Guidance</h3>
               <p data-tor-node="n55">Understand your income, explore ownership costs, and see how a home purchase could fit your everyday budget.</p>
             </a>
-            <a data-tor-insight-target="tl-buying" data-tor-node="n58" href="#" class="tl-stage-card w-inline-block"><img src="images/Laredo_1.png" loading="lazy" sizes="(max-width: 479px) 82vw, (max-width: 767px) 86vw, (max-width: 1279px) 27vw, (max-width: 1439px) 26vw, 369px" srcset="images/Laredo_1-p-500.png 500w, images/Laredo_1-p-800.png 800w, images/Laredo_1-p-1080.png 1080w, images/Laredo_1.png 1536w" alt="Staged living room" class="tor-overview-photo">
+            <a data-tor-insight-target="tl-buying" data-tor-node="n58" href="idx.html" class="tl-stage-card w-inline-block"><img src="images/Laredo_1.png" loading="lazy" sizes="(max-width: 767px) 82vw, (max-width: 1439px) 26vw, (max-width: 1919px) 25vw, 29vw" srcset="images/Laredo_1-p-500.png 500w, images/Laredo_1-p-800.png 800w, images/Laredo_1-p-1080.png 1080w, images/Laredo_1.png 1536w" alt="Staged living room" class="tor-overview-photo">
               <div data-tor-node="n59" class="tl-stage-top"><span data-tor-node="n60">Home-Search</span></div>
               <h3 data-tor-node="n62">Advanced Analytics</h3>
               <p data-tor-node="n63">Explore available homes and discover properties that match what you’re looking for.<br>‍</p>
             </a>
-            <a data-tor-insight-target="tl-ownership" data-tor-node="n66" href="military/support.html" class="tl-stage-card w-inline-block"><img src="images/Credit-Property-Image.png" loading="lazy" sizes="(max-width: 479px) 82vw, (max-width: 767px) 86vw, (max-width: 1279px) 27vw, (max-width: 1439px) 26vw, 369px" srcset="images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-500.png 500w, images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-800.png 800w, images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-1080.png 1080w, images/Credit-Property-Image.png 1535w" alt="Air Force family planning their next home" class="tor-overview-photo">
+            <a data-tor-insight-target="tl-ownership" data-tor-node="n66" href="military/support.html" class="tl-stage-card w-inline-block"><img src="images/Credit-Property-Image.png" loading="lazy" sizes="(max-width: 767px) 82vw, (max-width: 1439px) 26vw, (max-width: 1919px) 25vw, 29vw" srcset="images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-500.png 500w, images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-800.png 800w, images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-1080.png 1080w, images/Credit-Property-Image.png 1535w" alt="Air Force family planning their next home" class="tor-overview-photo">
               <div data-tor-node="n67" class="tl-stage-top"><span data-tor-node="n68">Military Support</span></div>
               <h3 data-tor-node="n70" class="tor-overview-pcsunited-title">PCSUnited.com</h3>
               <p data-tor-node="n71" class="paragraph-60">Connect with PCSUnited for military relocation planning, housing resources, and financial tools</p>
@@ -616,33 +781,47 @@
         <div class="intro-section _2nd-section">
           <div data-w-id="344ab415-0eea-b220-6044-e22b77059add" style="opacity:0" class="text-wrapper align-right-copy">
             <div class="div-13">
-              <h5 class="centered-on-mobile-small-2">Real Estate Intelligence Platform</h5>
-              <h1 class="thefuture">The Future of <br>Real Estate</h1>
+              <h6 class="centered-on-mobile-small-2">Theorozcorealty</h6>
+              <h1 class="thefuture">Proud Legacy</h1>
+              <div class="seperator-wrapper-2">
+                <div data-w-id="679a1247-5879-547a-3810-5cca8dc6085c" style="opacity:0" class="line-separator"></div><img src="images/OrozcoRealty-Crest.png" loading="lazy" style="opacity:0" data-w-id="679a1247-5879-547a-3810-5cca8dc6085d" alt="Crest for TheOrozcoRealty" class="separator-icon-5">
+                <div data-w-id="679a1247-5879-547a-3810-5cca8dc6085e" style="opacity:0" class="line-separator"></div>
+              </div>
+              <h1 class="thefuture">Modern Technology</h1>
             </div>
             <p class="createaccount-summary-2">Meet Elena, your A.I. concierge at The Orozco Realty. Bring your questions and goals into one conversation, and discover the tools, resources, and guidance that can help you move forward in your homeownership journey.<br><br>Every home journey begins with a different question. Whether you’re exploring your budget, considering your next home, or preparing for a military move, Elena helps you find a clearer starting point—guided by what matters to you.</p>
-            <div class="code-embed-101 w-embed w-script"><!--  TOR Meet Elena: replace only the old CTA embed. Keep the existing Elena panel.  -->
-              <div id="tor-meet-elena-cta">
-                <button id="tor-meet-elena-link" class="tor-meet-elena-link" type="button" aria-haspopup="dialog" aria-controls="ae-side-panel" aria-label="Meet Elena - Your A.I Concierge">
-                  <span class="tor-meet-elena-icon" aria-hidden="true">
-                    <svg viewbox="0 0 24 24">
-                      <path d="M5 19V11"></path>
-                      <path d="M10 19V7"></path>
-                      <path d="M15 19V13"></path>
-                      <path d="M20 19V4"></path>
-                    </svg>
-                  </span>
-                  <span class="tor-meet-elena-text">
-                    Meet Elena - Your A.I Concierge
-                  </span>
-                  <span class="tor-meet-elena-arrow" aria-hidden="true">
-                    <svg viewbox="0 0 24 24">
-                      <path d="M5 12h13"></path>
-                      <path d="m14 7 5 5-5 5"></path>
-                    </svg>
-                  </span>
-                </button>
-              </div>
-              <style>
+          </div>
+          <div class="elena-image-wrapper">
+            <div class="w-layout-hflex flex-features-image reverse-images-on-tab">
+              <div class="features-image-wrapper-21"><img src="images/SA.jpg" loading="lazy" alt="" class="features-image-4"></div>
+              <div class="features-image-wrapper-04"><img src="images/Salma1.jpg" loading="lazy" width="400" alt="" class="features-image-4"></div>
+            </div>
+            <div class="gradient-overlay-12"></div>
+          </div>
+          <a href="utilities/information-page.html" class="link-to-info"></a>
+          <div class="ask-elena-main-page w-embed w-script"><!--  TOR Meet Elena: replace only the old CTA embed. Keep the existing Elena panel.  -->
+            <div id="tor-meet-elena-cta">
+              <button id="tor-meet-elena-link" class="tor-meet-elena-link" type="button" aria-haspopup="dialog" aria-controls="ae-side-panel" aria-label="Meet Elena - Your A.I Concierge">
+                <span class="tor-meet-elena-icon" aria-hidden="true">
+                  <svg viewbox="0 0 24 24">
+                    <path d="M5 19V11"></path>
+                    <path d="M10 19V7"></path>
+                    <path d="M15 19V13"></path>
+                    <path d="M20 19V4"></path>
+                  </svg>
+                </span>
+                <span class="tor-meet-elena-text">
+                  Meet Elena - Your A.I Concierge
+                </span>
+                <span class="tor-meet-elena-arrow" aria-hidden="true">
+                  <svg viewbox="0 0 24 24">
+                    <path d="M5 12h13"></path>
+                    <path d="m14 7 5 5-5 5"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <style>
   #tor-meet-elena-cta,
   #tor-meet-elena-cta *,
   #tor-meet-elena-cta *::before,
@@ -840,7 +1019,7 @@
     }
   }
 </style>
-              <style>
+            <style>
   /* Place this embed in the homepage section, before the floating Elena embed. */
   html:not(.tor-elena-launcher-revealed) #ae-floating-chat-button {
     visibility: hidden !important;
@@ -856,8 +1035,8 @@
   }
   #tor-meet-elena-notice:empty { display: none; }
 </style>
-              <p id="tor-meet-elena-notice" role="status" aria-live="polite"></p>
-              <script>
+            <p id="tor-meet-elena-notice" role="status" aria-live="polite"></p>
+            <script>
 (function () {
   "use strict";
   var cta = document.getElementById("tor-meet-elena-link");
@@ -908,16 +1087,23 @@
   window.addEventListener("pagehide", cleanup);
 })();
 </script>
-            </div>
           </div>
-          <div class="elena-image-wrapper">
-            <div class="w-layout-hflex flex-features-image reverse-images-on-tab">
-              <div class="features-image-wrapper-21"><img src="images/About-1.jpg" loading="lazy" sizes="(max-width: 479px) 42vw, (max-width: 767px) 46vw, (max-width: 991px) 45vw, (max-width: 1439px) 21vw, 294px" srcset="images/About-1-p-500.jpg 500w, images/About-1.jpg 720w" alt="dining table" class="features-image-4"></div>
-              <div class="features-image-wrapper-04"><img src="images/Salma1.jpg" loading="lazy" width="400" alt="" class="features-image-4"></div>
-            </div>
-            <div class="gradient-overlay-12"></div>
+        </div>
+      </div>
+      <div data-tor-node="n157" class="tl-values">
+        <div data-tor-node="n158" class="tl-wrap--tl-values-grid">
+          <div data-tor-node="n159">
+            <h3 data-tor-node="n160">Real estate guidance, through conversation.</h3>
+            <p data-tor-node="n161">Speak or type naturally. Elena’s conversational A.I. helps you explore homebuying questions, make sense of unfamiliar topics, and find a useful place to begin.</p>
           </div>
-          <a href="utilities/information-page.html" class="link-to-info">Learn more about A.I Integration, Policies and Limits</a>
+          <div data-tor-node="n162">
+            <h3 data-tor-node="n163">Your goals. A clearer next step.</h3>
+            <p data-tor-node="n164">From exploring your budget to planning a military move, Elena helps you find relevant TOR tools and resources based on what you share.</p>
+          </div>
+          <div data-tor-node="n165">
+            <h3 data-tor-node="n166">A.I. convenience. Human connection.</h3>
+            <p data-tor-node="n167">Use Elena to explore your options and prepare better questions, then connect with the TOR team when you’re ready for personal guidance.</p>
+          </div>
         </div>
       </div>
       <section id="tl-discovery" data-tor-node="n74" class="tl-section">
@@ -946,19 +1132,19 @@
             </ul>
             <p data-tor-node="n97" class="tl-caption">Readiness estimates support your planning. Loan qualification is determined by a lender.</p>
           </div>
-          <div data-tor-node="n98" class="tl-launch-grid"><button data-tor-node="n99" type="button" data-tl-tool="mortgage" aria-haspopup="dialog" class="tl-launch"><img src="images/brown-and-white-wooden-house-near-green-trees-during-daytime-Flip.jpeg" alt="" sizes="(max-width: 479px) 100vw, (max-width: 767px) 94vw, (max-width: 991px) 92vw, (max-width: 1279px) 45vw, (max-width: 1439px) 43vw, 602px" data-tor-node="n100" loading="lazy" srcset="images/brown-and-white-wooden-house-near-green-trees-during-daytime-Flip-p-500.jpeg 500w, images/brown-and-white-wooden-house-near-green-trees-during-daytime-Flip-p-800.jpeg 800w, images/brown-and-white-wooden-house-near-green-trees-during-daytime-Flip-p-1080.jpeg 1080w, images/brown-and-white-wooden-house-near-green-trees-during-daytime-Flip.jpeg 1600w"><small data-tor-node="n101">Your ownership costs</small><strong data-tor-node="n102">Explore your mortgage.</strong><span data-tor-node="n103" class="tl-launch-copy">See principal, interest, taxes, insurance and other monthly housing costs together.</span><span data-tor-node="n104" class="tl-launch-action"><span>Open mortgage workspace </span><b data-tor-node="n105" aria-hidden="true">↗</b></span></button><button data-tor-node="n106" type="button" data-tl-tool="finance" aria-haspopup="dialog" class="tl-launch--tl-launch-finance"><small data-tor-node="n107">Your financial picture</small><strong data-tor-node="n108">Make room for what matters.</strong><span data-tor-node="n109" class="tl-launch-copy">Explore income, expenses, debt and the housing range that fits your budget.</span><span data-tor-node="n110" class="tl-launch-action"><span>Open financial workspace </span><b data-tor-node="n111" aria-hidden="true">↗</b></span></button>
+          <div data-tor-node="n98" class="tl-launch-grid"><button data-tor-node="n99" type="button" data-tl-tool="mortgage" aria-haspopup="dialog" class="tl-launch"><img src="images/brown-and-white-wooden-house-near-green-trees-during-daytime-Flip.jpeg" alt="" sizes="(max-width: 767px) 92vw, (max-width: 991px) 93vw, (max-width: 1279px) 45vw, (max-width: 1439px) 43vw, 602px" data-tor-node="n100" loading="lazy" srcset="images/brown-and-white-wooden-house-near-green-trees-during-daytime-Flip-p-500.jpeg 500w, images/brown-and-white-wooden-house-near-green-trees-during-daytime-Flip-p-800.jpeg 800w, images/brown-and-white-wooden-house-near-green-trees-during-daytime-Flip-p-1080.jpeg 1080w, images/brown-and-white-wooden-house-near-green-trees-during-daytime-Flip.jpeg 1600w"><small data-tor-node="n101">Your ownership costs</small><strong data-tor-node="n102">Explore your mortgage.</strong><span data-tor-node="n103" class="tl-launch-copy">See principal, interest, taxes, insurance and other monthly housing costs together.</span><span data-tor-node="n104" class="tl-launch-action"><span>Open mortgage workspace </span><b data-tor-node="n105" aria-hidden="true">↗</b></span></button><button data-tor-node="n106" type="button" data-tl-tool="finance" aria-haspopup="dialog" class="tl-launch--tl-launch-finance"><small data-tor-node="n107">Your financial picture</small><strong data-tor-node="n108">Make room for what matters.</strong><span data-tor-node="n109" class="tl-launch-copy">Explore income, expenses, debt and the housing range that fits your budget.</span><span data-tor-node="n110" class="tl-launch-action"><span>Open financial workspace </span><b data-tor-node="n111" aria-hidden="true">↗</b></span></button>
             <p data-tor-node="n112" class="tl-caption">Explore here, at your own pace. No account required. Each tool keeps its own inputs while this page is open.</p>
-            <div class="buttons-row-9">
-              <a href="#" class="primary-glow-wrapper full w-inline-block">
-                <div class="button-overflow-hidden-8 mobile-full-width">
+            <div data-w-id="ac93acc6-ae74-b294-b8e9-c870c852dbac" style="opacity:0" class="buttons-row-10">
+              <a href="#" data-w-id="ac93acc6-ae74-b294-b8e9-c870c852dbad" class="primary-glow-wrapper-box w-inline-block">
+                <div data-w-id="ac93acc6-ae74-b294-b8e9-c870c852dbae" class="button-overflow-hidden-10">
                   <div class="box-shadow-block-16">
                     <div class="pedding-stroke-13">
-                      <div class="inside-button-33">
-                        <div class="button-text-36">Financial &amp; Mortgage Calculator</div>
-                        <div class="hover-line-46"></div>
+                      <div class="inside-button-integration-2">
+                        <div style="-webkit-transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hover-line-47"></div>
+                        <div class="button-text-37">  A.I Concierge  </div>
                       </div>
                     </div>
-                    <div class="glow-wrapper stroke">
+                    <div style="opacity:0.6" class="glow-wrapper stroke">
                       <div class="glow-item left"></div>
                       <div class="glow-item"></div>
                     </div>
@@ -1294,15 +1480,9 @@
               </div>
               <div class="third-line-4">
                 <div class="buttons-row-9">
-                  <a href="#" class="primary-glow-wrapper full w-inline-block">
+                  <a href="#" class="wrapper-glow full w-inline-block">
                     <div class="button-overflow-hidden-8 mobile-full-width">
                       <div class="box-shadow-block-16">
-                        <div class="pedding-stroke-13">
-                          <div class="inside-button-33">
-                            <div class="button-text-36">Financial &amp; Mortgage Calculator</div>
-                            <div class="hover-line-46"></div>
-                          </div>
-                        </div>
                         <div class="glow-wrapper stroke">
                           <div class="glow-item left"></div>
                           <div class="glow-item"></div>
@@ -1311,6 +1491,24 @@
                     </div>
                   </a>
                 </div>
+              </div>
+              <div data-w-id="bf444cce-7c3c-d5dd-f072-0c6d2dea0541" style="opacity:0" class="buttons-row-11">
+                <a href="resources-page.html" data-w-id="bf444cce-7c3c-d5dd-f072-0c6d2dea0542" class="primary-glow-wrapper-box w-inline-block">
+                  <div data-w-id="bf444cce-7c3c-d5dd-f072-0c6d2dea0543" class="button-overflow-hidden-11">
+                    <div class="box-shadow-block-16">
+                      <div class="pedding-stroke-13">
+                        <div class="inside-button-integration-3">
+                          <div style="-webkit-transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hover-line-48"></div>
+                          <div class="button-text-38">  A.I Concierge  </div>
+                        </div>
+                      </div>
+                      <div style="opacity:0.6" class="glow-wrapper stroke">
+                        <div class="glow-item left"></div>
+                        <div class="glow-item"></div>
+                      </div>
+                    </div>
+                  </div>
+                </a>
               </div>
             </div>
           </div>
@@ -1338,22 +1536,6 @@
           </div>
         </div>
       </section>
-      <div data-tor-node="n157" class="tl-values">
-        <div data-tor-node="n158" class="tl-wrap--tl-values-grid">
-          <div data-tor-node="n159">
-            <h3 data-tor-node="n160">Real estate guidance, through conversation.</h3>
-            <p data-tor-node="n161">Speak or type naturally. Elena’s conversational A.I. helps you explore homebuying questions, make sense of unfamiliar topics, and find a useful place to begin.</p>
-          </div>
-          <div data-tor-node="n162">
-            <h3 data-tor-node="n163">Your goals. A clearer next step.</h3>
-            <p data-tor-node="n164">From exploring your budget to planning a military move, Elena helps you find relevant TOR tools and resources based on what you share.</p>
-          </div>
-          <div data-tor-node="n165">
-            <h3 data-tor-node="n166">A.I. convenience. Human connection.</h3>
-            <p data-tor-node="n167">Use Elena to explore your options and prepare better questions, then connect with the TOR team when you’re ready for personal guidance.</p>
-          </div>
-        </div>
-      </div>
       <section class="section-280">
         <div class="w-layout-blockcontainer container-full-20 reviews-image no-max-width w-container">
           <div class="cta-text-wrapper-6">
@@ -1361,17 +1543,27 @@
             <div class="cta-paragraph">
               <h2 class="centered-on-mobile slide-in-from-left-animation">Our Core Values </h2>
               <p class="slide-in-from-left-animation-2">We Don&#x27;t Believe Every Home Should Be Bought.<br><br>‍We believe every home should be evaluated. Your finances, your lifestyle and your future deserve more than a sales pitch. <br>Our technology challenges assumptions, reveals financial realities and helps you determine whether homeownership is the right decision.<br>We believe real estate should feel informed, modern, and human. Our mission is to help Texas families navigate one of life’s biggest decisions with clarity, confidence, and trusted guidance.<br></p>
-              <div class="buttons-row-9">
-                <a href="about-us.html" class="primary-glow-wrapper full w-inline-block">
-                  <div class="button-overflow-hidden-8 mobile-full-width">
+              <div data-w-id="902a7ed5-7c0c-87aa-443c-9a96c761e958" style="opacity:0" class="buttons-row">
+                <a href="#" data-w-id="902a7ed5-7c0c-87aa-443c-9a96c761e959" class="primary-glow-wrapper full w-inline-block">
+                  <div data-w-id="902a7ed5-7c0c-87aa-443c-9a96c761e95a" class="button-overflow-hidden-12 mobile-full-width">
                     <div class="box-shadow-block-16">
-                      <div class="pedding-stroke-13">
-                        <div class="inside-button-33">
-                          <div class="button-text-36">Learn more About Our story</div>
-                          <div class="hover-line-46"></div>
+                      <div style="opacity:0.6" class="glow-wrapper stroke">
+                        <div class="glow-item left second-version"></div>
+                        <div class="glow-item second-version"></div>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+                <a href="about-us.html" data-w-id="902a7ed5-7c0c-87aa-443c-9a96c761e964" class="primary-glow-wrapper full w-inline-block">
+                  <div data-w-id="902a7ed5-7c0c-87aa-443c-9a96c761e965" class="button-overflow-hidden-12 mobile-full-width">
+                    <div class="box-shadow-block-16">
+                      <div class="pedding-stroke-15">
+                        <div class="inside-button-35">
+                          <div class="button-text-39">Click Here - About Us Page</div>
+                          <div style="-webkit-transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hover-line-49"></div>
                         </div>
                       </div>
-                      <div class="glow-wrapper stroke">
+                      <div style="opacity:0.6" class="glow-wrapper stroke">
                         <div class="glow-item left"></div>
                         <div class="glow-item"></div>
                       </div>
@@ -1381,6 +1573,271 @@
               </div>
             </div>
           </div>
+        </div>
+      </section>
+      <section id="pcs1-find" aria-labelledby="pcs1-find-title" class="_01-total-income-5">
+        <div id="pcs1-map-layout" class="pcs1-map-layout">
+          <div class="pcs1-map-copy-5">
+            <section data-pcs-class="hero wrap" class="pcsplan-hero-3">
+              <div class="pcsplan-div">
+                <h4 class="pcsplan-h1-9"><span class="pcsplan-span-2-9">Home Ownership <br>Thoughtfully  Guided</span></h4>
+                <aside data-tor-node="n179" class="tl-military">
+                  <h3 data-tor-node="n181" class="heading-246">Your Quality of Life is our Priority</h3>
+                  <p data-tor-node="n182">Have questions about buying or need personal support? Connect with The Orozco Realty team.</p>
+                  <a data-tor-buyers-brief="open" data-tor-node="n183" href="#" class="tl-link w-inline-block"><span class="span">Open BuyersBrief</span><span data-tor-node="n184" aria-hidden="true">↗</span></a>
+                </aside>
+              </div>
+              <figure data-pcs-class="hero-photo" class="pcsplan-hero-photo">
+                <figcaption class="pcsplan-figcaption pcsplan-figcaption">Plan the move. Keep the essentials close.</figcaption>
+                <div id="pcs-base-visual" class="code-embed-129 w-embed w-script"><!--  PCSUnited Financial Guidance image-swap v1.4: hero image follows base map and Financial Guidance base selectors.  -->
+                  <style>
+/* Size the actual photo wrapper; the embed is nested inside it. */
+#pcs1-main > .pcs1-hero {
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(24px,3vw,48px);
+  width:100%;
+  max-width:1440px;
+  height:auto;
+  margin:0 auto 3px;
+  padding:104px clamp(20px,2.5vw,40px) 40px;
+}
+#pcs1-main > .pcs1-hero > .pcs1-hero-copy {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:none;
+  margin:0;
+  padding:0;
+}
+#pcs1-main > .pcs1-hero > .pcs1-photo-wrap {
+  box-sizing:border-box;
+  position:relative;
+  width:100%;
+  min-width:0;
+  max-width:640px;
+  height:auto;
+  min-height:0;
+  margin:0;
+  justify-self:center;
+  border-radius:18px;
+  overflow:hidden;
+}
+#pcs1-main > .pcs1-hero #pcs-base-visual {
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  height:auto;
+  margin:0;
+}
+#pcs1-main > .pcs1-hero #pcs-base-image {
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  object-position:center;
+  border-radius:inherit;
+}
+#pcs1-main > .pcs1-hero .pcs1-lead {
+  width:100%;
+  max-width:650px;
+  padding:0;
+  margin-bottom:0;
+}
+#pcs1-main > .pcs1-hero .pcs1-h1 {
+  font-size:clamp(40px,4.1vw,58px);
+  line-height:1.08;
+  overflow-wrap:normal;
+}
+#pcs1-main > .pcs1-hero .pcs1-photo-caption {
+  box-sizing:border-box;
+  max-width:100%;
+  padding:40px 16px 12px;
+  line-height:1.5;
+  overflow-wrap:break-word;
+}
+@media(max-width:991px) {
+  #pcs1-main > .pcs1-hero {
+    grid-template-columns:minmax(0,1fr);
+    gap:28px;
+    padding:104px 24px 32px;
+  }
+  #pcs1-main > .pcs1-hero > .pcs1-hero-copy {
+    max-width:640px;
+    justify-self:center;
+  }
+}
+@media(max-width:479px) {
+  #pcs1-main > .pcs1-hero {
+    gap:24px;
+    padding:104px 20px 28px;
+  }
+  #pcs1-main > .pcs1-hero .pcs1-h1 {
+    font-size:clamp(34px,10vw,43px);
+    letter-spacing:-.045em;
+    margin-bottom:20px;
+  }
+  #pcs1-main > .pcs1-hero .pcs1-lead {
+    font-size:15px;
+    line-height:1.65;
+  }
+  #pcs1-main > .pcs1-hero .pcs1-photo-caption {
+    font-size:11px;
+    letter-spacing:1px;
+    padding:32px 12px 10px;
+  }
+}
+</style>
+                  <img id="pcs-base-image" src="https://cdn.prod.website-files.com/6acde39c80b636b344e4764b/6ad0e58e7347b522c81e6d01_Service%20Two%20hero%20Image.png" alt="Explore your next base" loading="eager" decoding="async" data-pcs-base-image-version="1.4">
+                  <script>
+(() => {
+  'use strict';
+  function initBaseImage() {
+    const image = document.getElementById('pcs-base-image');
+    const frame = document.getElementById('pcs1-map-frame');
+    if (!image || image.tagName !== 'IMG' || image.dataset.baseImageReady) return;
+    image.dataset.baseImageReady = 'true';
+    const MAP_ORIGIN = 'https://thewing.netlify.app';
+    // Public JSON source permits cross-origin requests from Webflow.
+    const JSON_ROOT = 'https://raw.githubusercontent.com/djoneorozco/TheWing.ai/main/netlify/functions/cities/';
+    const DEFAULT_IMAGE = 'https://cdn.prod.website-files.com/691facbe35fbba00c096f2b7/69daf1cf905d5517486a4ccd_Laredo.png';
+    const defaultAlt = image.alt || 'Explore your next base';
+    // Canonical image-data records. Unknown bases retain the default image.
+    const files = ["Andrews.json", "Barksdale.json", "Beale.json", "Cannon.json", "Charleston.json", "Davis-Monthan.json", "Dover.json", "Dyess.json", "Eglin.json", "Elmendorf.json", "F.E-Warren.json", "Fairchild.json", "Fort-Sam-Houston.json", "Holloman.json", "Hurlburt.json", "Keesler.json", "Kirtland.json", "Lackland.json", "Langley.json", "Laughlin.json", "Little-Rock.json", "Luke.json", "MacDill.json", "Malmstrom.json", "Maxwell.json", "McConnell.json", "McGuire.json", "Minot.json", "Moody.json", "Mountain-Home.json", "Nellis.json", "Offutt.json", "Peterson.json", "Randolph.json", "Robins.json", "Scott.json", "Seymour-Johnson.json", "Shaw.json", "Sheppard.json", "Tinker.json", "Travis.json", "Tyndall.json", "Whiteman.json", "Wright-Patterson.json"];
+    const key = value => String(value || '').replace(/\.json$/i, '')
+      .replace(/\s+(AFB|SFB|Field)$/i, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const fileByKey = new Map(files.map(file => [key(file), file]));
+    fileByKey.set('jbsarandolph', 'Randolph.json');
+    fileByKey.set('jbsafortsamhouston', 'Fort-Sam-Houston.json');
+    const selectorIds = ['pcst-new-base', 'fi-base', 'pcsbah-base'];
+    let selectionSource = '';
+    let activeFile = null;
+    let revision = 0;
+    let controller;
+    function display(url, alt) {
+      // Webflow's original responsive variants must not override the new src.
+      image.removeAttribute('srcset');
+      image.removeAttribute('sizes');
+      image.alt = alt;
+      image.src = url;
+    }
+    function reset() {
+      display(DEFAULT_IMAGE, defaultAlt);
+    }
+    image.addEventListener('error', () => {
+      if (image.getAttribute('src') !== DEFAULT_IMAGE) reset();
+    });
+    async function update(base) {
+      const file = fileByKey.get(key(base?.fileName)) || '';
+      // The map sends both state and selection messages for one selection.
+      if (file === activeFile) return;
+      activeFile = file;
+      const current = ++revision;
+      controller?.abort();
+      reset();
+      if (!file) return;
+      controller = new AbortController();
+      const pendingController = controller;
+      const timeout = setTimeout(() => pendingController.abort(), 12000);
+      try {
+        const response = await fetch(JSON_ROOT + encodeURIComponent(file), {
+          signal: pendingController.signal,
+          credentials: 'omit'
+        });
+        if (!response.ok) throw new Error('Base data HTTP ' + response.status);
+        const payload = await response.json();
+        if (current !== revision) return;
+        const data = payload?.data || payload;
+        if (typeof data?.image_url !== 'string' || !data.image_url.trim()) {
+          throw new Error('No image_url for this base');
+        }
+        const url = new URL(data.image_url);
+        if (url.protocol !== 'https:') throw new Error('Expected an HTTPS image URL');
+        // Swap only after the new image loads; ignore older selections.
+        const preload = new Image();
+        preload.onload = () => {
+          if (current !== revision) return;
+          display(url.href, (base.base || base.name || data.name || 'Selected base') + ' area');
+        };
+        preload.onerror = () => {
+          if (current !== revision) return;
+          activeFile = null;
+          reset();
+        };
+        preload.src = url.href;
+      } catch (error) {
+        if (current !== revision) return;
+        activeFile = null;
+        reset();
+        console.warn('[PCSUnited base image]', error.message);
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+    window.addEventListener('message', event => {
+      if (event.origin !== MAP_ORIGIN || event.source !== frame?.contentWindow) return;
+      const data = event.data;
+      if (!data || typeof data !== 'object' || Array.isArray(data) ||
+          data.source !== 'pcsunited-base-map') return;
+      if (!['pcsunited:base-selected', 'pcsunited:base-map-state',
+            'pcsunited:base-map-ready'].includes(data.type)) return;
+      // Ignore unrelated or malformed messages without a selection field.
+      if (!Object.prototype.hasOwnProperty.call(data, 'selectedBase') &&
+          !Object.prototype.hasOwnProperty.call(data, 'base')) return;
+      const base = Object.prototype.hasOwnProperty.call(data, 'selectedBase')
+        ? data.selectedBase : data.base;
+      // A hidden map's initial empty state must not erase a dropdown selection.
+      if (!base && selectionSource === 'local' && !document.getElementById('pcsmap-dialog')?.open) return;
+      selectionSource = 'map';
+      update(base);
+    });
+    function requestState() {
+      frame?.contentWindow?.postMessage({
+        type: 'pcsunited:base-map-request-state'
+      }, MAP_ORIGIN);
+    }
+    function readSelector(select) {
+      selectionSource = 'local';
+      update({
+        fileName: fileByKey.get(key(select.value)) || '',
+        name: select.selectedOptions[0]?.textContent || select.value
+      });
+    }
+    document.addEventListener('change', event => {
+      if (event.target.tagName === 'SELECT' && selectorIds.includes(event.target.id)) {
+        readSelector(event.target);
+      }
+    });
+    function restoreSelection() {
+      const selected = selectorIds.map(id => document.getElementById(id)).find(el => el?.value);
+      if (selected) readSelector(selected);
+    }
+    reset();
+    restoreSelection();
+    window.addEventListener('pageshow', restoreSelection);
+    frame?.addEventListener('load', requestState);
+    requestState();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBaseImage, { once: true });
+  } else {
+    initBaseImage();
+  }
+})();
+</script>
+                </div>
+              </figure>
+            </section>
+          </div>
+          <div class="w-embed"><!--  PCSUnited Financial Overview scoped styles v2.3.0  -->
+            <style>#pcsf-dialog,#pcsf-dialog *,#pcsf-launch,#pcsf-launch *{box-sizing:border-box}#pcsf-launch{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 30px;background:#fff;border:1px solid #dedbd5;border-radius:18px;font:14px/1.6 Arial,sans-serif;color:#17334d;margin:24px 0}#pcsf-launch h3{font-size:26px;line-height:1.2;margin:5px 0 10px;color:#17334d;letter-spacing:-.03em}#pcsf-launch p{font-size:14px;color:#51677d;margin:0;max-width:600px}#pcsf-launch .pf-kicker{font-size:10px;font-weight:700;letter-spacing:.14em;color:#a34111;text-transform:uppercase}#pcsf-launch button{background:#17334d;color:#fff;border:1px solid #17334d;border-radius:99px;min-height:46px;padding:12px 22px;font:600 13px Arial,sans-serif;cursor:pointer;flex-shrink:0}#pcsf-dialog{position:fixed;inset:0;margin:auto;padding:0;border:1px solid #e4e1dd;border-radius:22px;background:#fcfbf8;box-shadow:0 28px 90px #14252e35;width:min(1480px,calc(100% - 32px));height:min(960px,calc(100dvh - 32px));max-width:none;max-height:none;overflow:hidden;color:#17334d}#pcsf-dialog [hidden],#pcsf-dialog:not([open]){display:none!important}#pcsf-dialog::backdrop{background:#13232c55;backdrop-filter:blur(4px)}.pfi{--i:#17334d;--m:#526777;--l:#d9e0e1;--a:#b44720;height:100%;min-width:0;display:flex;flex-direction:column;font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--i);text-align:left}.pfi :is(h2,h3,p){margin:0}.pfi :is(button,input,select){font:inherit}.pfi button{cursor:pointer}.pfi button:disabled{opacity:.45;cursor:not-allowed}#pcsf-trigger:focus-visible,.pfi :is(button,input,select,summary,a):focus-visible{outline:#b95422 solid 3px;outline-offset:3px}.pfi .pf-head{display:grid;grid-template-columns:minmax(260px,1fr) minmax(360px,1.05fr) auto;gap:26px;align-items:center;padding:24px 32px;background:#fff;border-bottom:1px solid #e4e1dd;flex:none}.fi-eyebrow,.pfi .pf-kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--a)}.pfi #pcsf-title{font-size:clamp(20px,1.8vw,28px);line-height:1.2;letter-spacing:-.03em;margin-top:8px;font-weight:750}.fi-status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fi-status button{min-height:55px;border:1px solid #c8d2d7;background:#fff;color:var(--i);border-radius:13px;padding:12px 8px;font-size:15px;font-weight:750}.fi-status button[aria-pressed=true]{background:#17334d;color:#fff;border-color:#17334d;box-shadow:0 5px 12px #17334d14}.pfi .pf-close{min-height:46px;padding:10px 16px;border:1px solid #dddeda;background:#f8f7f4;color:#23333b;border-radius:99px;white-space:nowrap;font-size:13px}.pfi .pf-scroll{flex:1;min-height:0;min-width:0;overflow:auto;padding:30px 34px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.fi-step-nav{display:flex;gap:20px;align-items:center;margin:0 0 24px;font-size:13px;color:#75858e}.fi-step-nav button{border:0;padding:6px 0;background:0 0;font-size:13px;color:var(--m);min-height:36px}.fi-step-nav button[aria-current=step]{font-weight:750;color:#a34111;border-bottom:2px solid #a34111}.fi-welcome{padding:24px 0;min-height:100%;background:radial-gradient(ellipse at 100% 100%,#e5eee8 0,transparent 58%)}.fi-welcome h2{font-size:clamp(34px,4.5vw,68px);line-height:1.12;letter-spacing:-.045em;text-transform:uppercase;max-width:1050px;margin:26px 0 24px;font-weight:850}.fi-intro{font-size:clamp(16px,1.6vw,22px);color:var(--m);max-width:850px;line-height:1.65}.fi-start-note{margin-top:40px;padding-top:24px;border-top:1px solid #dce2df;font-size:14px;color:var(--m);max-width:680px}.fi-entry-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}.fi-form{margin:0;min-width:0}#fi-household,.fi-primary-column{min-width:0}.fi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}.fi-full{grid-column:1/-1}.fi-field{display:flex;flex-direction:column;gap:10px;min-width:0}.pfi label{font-size:14px;font-weight:700}.fi-field :is(input,select){display:block;width:100%;max-width:100%;min-width:0;min-height:54px;margin:0;padding:13px 14px;font-size:16px;line-height:1.4;border:1px solid #b8c8ce;border-radius:10px;color:var(--i);background:#fff}.pfi input::placeholder{color:#6e818a;opacity:1}.pfi input[aria-invalid=true]{border-color:#b32f24;background:#fff8f5}.fi-note,.fi-small{font-size:14px;color:var(--m);line-height:1.6}.fi-note{margin:14px 0 24px}.fi-section{padding-top:24px;margin-top:24px;border-top:1px solid var(--l)}#fi-household>.fi-section:first-child{margin-top:0;padding-top:0;border-top:0}.pfi h3{font-size:22px;font-weight:750;line-height:1.3;margin-bottom:10px;letter-spacing:-.02em}.fi-soft-btn{min-height:46px;padding:10px 16px;border:1px solid #bdccd1;border-radius:10px;background:#fff;color:var(--i);font-size:14px;font-weight:650;margin-top:15px}.fi-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--l);padding-top:20px;margin-top:30px;flex-wrap:wrap}.fi-checkbox{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:500}.fi-checkbox input{width:18px;height:18px;accent-color:#227d74}.fi-text-btn{border:0;border-bottom:1px solid currentColor;background:0 0;padding:7px 0;color:var(--m);font-size:13px}.fi-custom-deps{margin-top:20px}.fi-summary{background:#172f3b;border-radius:20px;color:#fff;padding:clamp(22px,3vw,42px);min-width:0}.fi-results-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:start}.fi-summary .fi-eyebrow{color:#efb588;margin-bottom:16px}.fi-summary .fi-small{color:#c7d8df}.fi-amount{display:block;font-size:clamp(36px,4.5vw,64px);line-height:1.15;font-weight:750;letter-spacing:-.04em;margin:12px 0 20px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.fi-tag{display:inline-block;font-size:12px;border:1px solid #6b8793;border-radius:30px;padding:7px 12px;margin:20px 0}.fi-bar{display:flex;height:12px;border-radius:10px;overflow:hidden;background:#ffffff14;margin:0 0 18px}.fi-bar span{height:100%;min-width:0}.fi-breakdown{list-style:none;padding:0;margin:0}.fi-breakdown li{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:10px;padding:14px 0;border-bottom:1px solid #ffffff1c;font-size:15px;align-items:baseline}.fi-dot{width:8px;height:8px;border-radius:50%;margin-top:7px;align-self:start}.fi-breakdown small{display:block;font-size:12px;color:#adc7d1;margin-top:3px}.fi-breakdown strong{font-size:16px;font-variant-numeric:tabular-nums}.fi-net{border:1px solid #ffffff26;border-radius:14px;padding:20px;background:#ffffff08;margin-top:24px}.fi-net-title{font-size:14px;color:#a9e2d5;font-weight:650}.fi-net-value{display:block;font-size:34px;font-weight:750;letter-spacing:-.035em;margin:4px 0 8px}.fi-message{font-size:12px;color:#cbdde5;margin-top:20px}.fi-message[data-error=true]{color:#ffc2aa}.fi-summary .fi-soft-btn{background:0 0;border-color:#698693;color:#fff}.fi-chart-column{padding-top:3px;min-width:0}.fi-chart-column h3{font-size:23px;margin-bottom:8px}.fi-donut{position:relative;width:min(100%,330px);margin:24px auto;aspect-ratio:1}.fi-donut svg{display:block;width:100%;height:100%}.fi-chart-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;pointer-events:none;font-size:13px;color:#c9dce4}#fi-chart-value{font-size:40px;color:#fff;font-weight:750;letter-spacing:-.04em;line-height:1.3}#fi-chart-detail{min-height:48px;text-align:center;font-size:13px;color:#dceaf0}.fi-chart-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.fi-chart-legend button{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:9px;text-align:left;border:1px solid #ffffff22;border-radius:10px;background:0 0;color:#deebee;padding:10px;font-size:12px;align-items:baseline;min-width:0}.fi-chart-legend button[aria-pressed=true]{border-color:#e9ad7a;background:#ffffff0c}.fi-chart-legend strong{font-weight:650}.fi-cash-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;border-top:1px solid #ffffff25;padding-top:22px;font-size:12px;color:#c7d8df}.fi-cash-metrics strong{display:block;font-size:23px;color:#fff;font-weight:700;margin-top:6px;overflow-wrap:anywhere}.pfi details{font-size:12px;color:#c9dce4;margin-top:22px}.pfi summary{cursor:pointer;color:#e8f2f5;font-weight:650;min-height:30px}.pfi details p{margin:8px 0}.pfi details a{color:#b4ddd9}.fi-version{overflow-wrap:anywhere}.fi-actions{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 32px;border-top:1px solid #e4e1dd;background:#fff;flex:none}#fi-entry-status{font-size:13px;color:var(--m)}#fi-entry-status[data-error=true]{color:#a53b21}.fi-primary-btn{background:#17334d;color:#fff;border:1px solid #17334d;border-radius:99px;padding:13px 22px;min-height:48px;font-size:14px;font-weight:700;white-space:nowrap}.fi-actions .fi-soft-btn{margin-top:0}.pfi .pf-foot{display:flex;justify-content:space-between;gap:12px;padding:10px 32px;border-top:1px solid #e4e1dd;font-size:10px;background:#fff;color:var(--m);flex:none}.fi-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:1150px){.pfi .pf-head{grid-template-columns:minmax(0,1fr) auto;gap:18px}.fi-status{grid-column:1/-1;grid-row:2}.pfi .pf-close{grid-column:2;grid-row:1}.fi-status button{min-height:48px}}@media(max-width:800px){.fi-entry-grid,.fi-results-grid{grid-template-columns:minmax(0,1fr);gap:30px}#fi-household{border-top:1px solid var(--l);padding-top:28px}.fi-chart-column{border-top:1px solid #ffffff25;padding-top:26px}#pcsf-launch{flex-direction:column;align-items:start}}@media(max-width:540px){#pcsf-dialog{width:calc(100% - 16px);height:calc(100dvh - 16px);border-radius:16px}.pfi .pf-head{padding:14px 16px;gap:13px}.pfi .pf-kicker{font-size:9px}.pfi #pcsf-title{font-size:20px}.pfi .pf-close{font-size:12px;padding:10px 12px}.fi-status{gap:7px}.fi-status button{font-size:13px;padding:10px 4px}.pfi .pf-scroll{padding:22px 16px}.fi-grid{grid-template-columns:minmax(0,1fr)}.fi-summary{padding:22px 16px;border-radius:14px}.fi-amount{font-size:clamp(30px,9vw,44px)}.fi-breakdown li{font-size:13px;gap:8px}.fi-breakdown strong{font-size:14px}.fi-chart-legend{grid-template-columns:minmax(0,1fr)}.fi-net-value{font-size:28px}.fi-actions{padding:12px 16px;gap:10px;flex-wrap:wrap}.fi-actions>p{flex-basis:100%}.fi-actions .fi-primary-btn{width:100%}.pfi .pf-foot{padding:8px 16px;font-size:9px}.fi-step-nav{gap:14px;margin-bottom:18px}.fi-step-nav button{font-size:12px}.fi-cash-metrics strong{font-size:20px}#pcsf-launch{padding:22px}#pcsf-trigger{max-width:100%;white-space:normal}}@media(prefers-reduced-motion:reduce){.pfi *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}.fi-active-only{display:none}.pfi[data-status=active] .fi-active-only{display:block}.pfi .fi-entry-grid{grid-template-columns:minmax(0,1fr);gap:30px}.pfi[data-status=active] #fi-ad-lookup{grid-template-columns:1fr 1.6fr 1.2fr 1fr;gap:18px}.pfi[data-status=active] #fi-active>.fi-note{margin:0 0 18px;font-size:13px}.pfi[data-status=active] #fi-prefill{display:none}.pfi #fi-household{border:0;padding:0}.pfi[data-status=active] .fi-detailed-extras{display:none}.pfi .fi-estimate{display:flex;justify-content:space-between;gap:20px;align-items:center;margin:16px 0 8px;color:var(--m);font-size:14px}.fi-estimate small{display:block;margin-top:4px;font-size:12px}.fi-estimate strong{font-size:26px;color:var(--i);white-space:nowrap}.pfi .fi-slider-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}.fi-slider-card{padding:22px;border:1px solid #e0dfd9;border-radius:17px;background:#fff;min-width:0}.fi-slider-card label{font-size:18px;color:#43565e}.fi-slider-card .fi-field{gap:8px}.fi-slider-card .fi-small{font-size:12px;line-height:1.5;margin-top:10px}.fi-range{display:block;width:100%;height:28px;margin:18px 0 4px;padding:0;accent-color:#348a7e;cursor:pointer}.fi-range-scale{display:flex;justify-content:space-between;color:var(--m);font-size:11px}#fi-options{color:var(--m);margin-top:0}#fi-options>summary{display:none;color:var(--m);font-size:12px}.pfi #fi-options{margin-top:18px}.pfi #fi-options>summary{display:list-item}.pfi[data-status=active] .fi-pay-options{padding-top:16px;max-width:650px}#fi-reserves-summary{grid-template-columns:1fr}@media(max-width:1050px){.pfi[data-status=active] #fi-ad-lookup{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.pfi .fi-slider-cards{grid-template-columns:minmax(0,1fr);gap:18px}.pfi[data-status=active] #fi-ad-lookup{grid-template-columns:minmax(0,1fr)}.fi-slider-card{padding:18px}.pfi .fi-estimate{align-items:start;flex-direction:column;gap:8px}.fi-slider-card label{font-size:16px}}#fi-vet-row{grid-template-columns:1fr 1.25fr 1.25fr 1.1fr;gap:18px}.fi-retire-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#fi-vet-row .fi-small,.fi-retire-grid .fi-small{font-size:12px}#fi-va-options{padding-top:18px;max-width:700px}.fi-quote{display:block;border:1px solid #b8c8ce;border-radius:10px;padding:13px 14px;min-height:54px;background:#fff;font-weight:700}#fi-retirement-estimate .fi-note{margin-top:0}.pfi select:disabled{opacity:.65}.fi-status button{white-space:normal}@media(max-width:1050px){#fi-vet-row,.fi-retire-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){#fi-vet-row,.fi-retire-grid{grid-template-columns:minmax(0,1fr)}}#fi-vet-row{grid-template-columns:1.05fr .95fr .95fr 1.1fr 1.3fr;gap:22px}.fi-benefits{display:grid;grid-template-columns:1.05fr .95fr .95fr 1.1fr 1.3fr;gap:22px;margin:12px 0 8px;text-align:right}.fi-benefits>div:first-child{grid-column:1/5}.fi-benefits span{display:block;font-size:11px;color:var(--m)}.fi-benefits output{display:block;font-size:29px;font-weight:750;color:#111;line-height:1.4;overflow-wrap:anywhere}#fi-retirement-note{font-size:11px}#fi-refine{padding-top:16px}#fi-retired{max-width:500px;margin-top:18px}.pfi[data-status=veteran] .fi-estimate{justify-content:flex-end;text-align:right;margin:24px 0 18px;flex-wrap:wrap}.pfi[data-status=veteran] .fi-estimate strong{font-size:42px;color:#111;max-width:100%;white-space:normal;overflow-wrap:anywhere}.pfi[data-status=veteran] .fi-entry-grid{gap:22px}@media(max-width:1100px){#fi-vet-row{grid-template-columns:repeat(2,minmax(0,1fr))}.fi-benefits{grid-template-columns:1fr 1fr}.fi-benefits>div:first-child{grid-column:auto}}@media(max-width:600px){#fi-vet-row{grid-template-columns:minmax(0,1fr);gap:18px}.fi-benefits{gap:10px;text-align:left}.fi-benefits output{font-size:24px}.pfi[data-status=veteran] .fi-estimate{align-items:flex-end}.pfi[data-status=veteran] .fi-estimate strong{font-size:36px}}</style>
+          </div>
+          <div id="pcs1-map-host" class="pcs1-map-host-7"></div>
         </div>
       </section>
       <section data-tor-node="n168" class="tl-bottom">
@@ -1397,153 +1854,9 @@
             <aside data-tor-node="n179" class="tl-military">
               <h3 data-tor-node="n181">Your goals. Our attention.</h3>
               <p data-tor-node="n182">Have questions about buying or need personal support? Connect with The Orozco Realty team.</p>
-              <a data-tor-node="n183" href="/utilities/contact-orozco-realty" class="tl-link w-inline-block"><span>Talk about your goals </span><span data-tor-node="n184" aria-hidden="true">↗</span></a>
+              <a data-tor-node="n183" href="/contact-orozco-realty" class="tl-link w-inline-block"><span>Talk about your goals </span><span data-tor-node="n184" aria-hidden="true">↗</span></a>
             </aside>
           </aside>
-        </div>
-        <div class="city-demographics city-demo">
-          <div data-delay="4000" data-animation="slide" class="locations-slider w-slider" data-autoplay="false" data-easing="ease" style="opacity:0" data-hide-arrows="false" data-disable-swipe="false" data-w-id="d9f4d7a3-2feb-9c11-ad4b-57722982f292" data-autoplay-limit="0" data-nav-spacing="3" data-duration="500" data-infinite="true">
-            <div class="locations-mask-2 w-slider-mask">
-              <div class="locations-slide-4 w-slide">
-                <a href="/properties#tor-laredo-zip-header" data-w-id="d9f4d7a3-2feb-9c11-ad4b-57722982f295" class="locations-card-6-copy-2 w-inline-block">
-                  <div class="image-locations-5">
-                    <div class="locations-overlay-half"><img width="524" sizes="(max-width: 767px) 240px, 320px" alt="Property Image" src="images/laredo.png" loading="lazy" srcset="images/863263bb333cd287c3ef3c02db3bf51f_Property-Image-1-p-500.png 500w, images/laredo.png 656w" class="image-131"></div><img style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" loading="lazy" alt="" src="" class="locations-image">
-                  </div>
-                  <div class="locations-title-wrapper">
-                    <div class="w-layout-hflex subheading-flex">
-                      <h6 class="color-white-5">01</h6>
-                      <div class="dash-line-2 longer background-white"></div>
-                      <h6 class="color-white-5">01</h6>
-                    </div>
-                    <div class="space-small"></div>
-                    <h6 class="locations-title-6">Laredo  Tx</h6>
-                    <div class="subheading-flex gap-7-5px">
-                      <h6 class="locations-amount-5">Britney</h6>
-                      <h6 class="locations-amount-5">Casares</h6>
-                    </div>
-                    <div class="space-text"></div>
-                    <div class="space-small"></div>
-                    <div class="w-layout-hflex subheading-flex">
-                      <div class="dash-line-2"></div>
-                      <h6>Summary</h6>
-                    </div>
-                  </div>
-                </a>
-              </div>
-              <div class="locations-slide-4 w-slide">
-                <a href="/properties?cityKey=SanAntonio#pcs-snapshot-shell" data-w-id="d9f4d7a3-2feb-9c11-ad4b-57722982f2b0" class="locations-card-7 w-inline-block">
-                  <div class="image-locations-5">
-                    <div class="locations-overlay-half"><img width="524" loading="lazy" alt="" src="images/SA.jpg" class="image-131"></div><img style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" loading="lazy" alt="" src="" class="locations-image">
-                  </div>
-                  <div class="locations-title-wrapper">
-                    <div class="w-layout-hflex subheading-flex">
-                      <h6 class="color-white-5">01</h6>
-                      <div class="dash-line-2 longer background-white"></div>
-                      <h6 class="color-white-5">02</h6>
-                    </div>
-                    <div class="space-small"></div>
-                    <h6 class="locations-title-6">San AnTonio</h6>
-                    <div class="subheading-flex gap-7-5px">
-                      <h6 class="locations-amount-5">Iziz</h6>
-                      <h6 class="locations-amount-5">De la Cruz</h6>
-                    </div>
-                    <div class="space-text"></div>
-                    <div class="space-small"></div>
-                    <div class="w-layout-hflex subheading-flex">
-                      <div class="dash-line-2"></div>
-                      <h6>Summary</h6>
-                    </div>
-                  </div>
-                </a>
-              </div>
-              <div class="locations-slide-4 w-slide">
-                <a href="#" data-w-id="d9f4d7a3-2feb-9c11-ad4b-57722982f2cb" class="locations-card-7 w-inline-block">
-                  <div class="image-locations-5">
-                    <div class="locations-overlay-half"><img width="524" sizes="(max-width: 767px) 240px, 320px" alt="" src="images/McAllen.png" loading="lazy" srcset="images/McAllen-p-500.png 500w, images/McAllen-p-800.png 800w, images/McAllen-p-1080.png 1080w, images/McAllen.png 1536w" class="image-131"></div><img style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" loading="lazy" alt="" src="" class="locations-image">
-                  </div>
-                  <div class="locations-title-wrapper">
-                    <div class="w-layout-hflex subheading-flex">
-                      <h6 class="color-white-5">01</h6>
-                      <div class="dash-line-2 longer background-white"></div>
-                      <h6 class="color-white-5">03</h6>
-                    </div>
-                    <div class="space-small"></div>
-                    <h6 class="locations-title-6">MCallen TX</h6>
-                    <div class="subheading-flex gap-7-5px">
-                      <h6 class="locations-amount-5">Kay</h6>
-                      <h6 class="locations-amount-5">Soumir</h6>
-                    </div>
-                    <div class="space-text"></div>
-                    <div class="space-small"></div>
-                    <div class="w-layout-hflex subheading-flex">
-                      <div class="dash-line-2"></div>
-                      <h6>City Summary</h6>
-                    </div>
-                  </div>
-                </a>
-              </div>
-              <div class="locations-slide-4 w-slide">
-                <a data-w-id="d9f4d7a3-2feb-9c11-ad4b-57722982f2e6" href="https://www.realtor.com/realestateagents/5b8ac95696c0a40010de0b91" target="_blank" class="locations-card-7 w-inline-block">
-                  <div class="image-locations-5">
-                    <div class="locations-overlay-half"><img width="524" sizes="(max-width: 767px) 240px, 320px" alt="" src="images/Dallas.png" loading="lazy" srcset="images/Dallas-p-500.png 500w, images/Dallas.png 600w" class="image-131"></div><img style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" loading="lazy" alt="" src="" class="locations-image">
-                  </div>
-                  <div class="locations-title-wrapper">
-                    <div class="w-layout-hflex subheading-flex">
-                      <h6 class="color-white-5">01</h6>
-                      <div class="dash-line-2 longer background-white"></div>
-                      <h6 class="color-white-5">04</h6>
-                    </div>
-                    <div class="space-small"></div>
-                    <h6 class="locations-title-6">DallAs Tx</h6>
-                    <div class="subheading-flex gap-7-5px">
-                      <h6 class="locations-amount-5">Rox</h6>
-                      <h6 class="locations-amount-5">Garcia</h6>
-                    </div>
-                    <div class="space-text"></div>
-                    <div class="space-small"></div>
-                    <div class="w-layout-hflex subheading-flex">
-                      <div class="dash-line-2"></div>
-                      <h6>City Summary</h6>
-                    </div>
-                  </div>
-                </a>
-              </div>
-              <div class="locations-slide-4 w-slide">
-                <a data-w-id="d9f4d7a3-2feb-9c11-ad4b-57722982f301" href="https://www.realtor.com/realestateagents/Nikki-Blue_PIGGOTT_AR_100592520_499619768" target="_blank" class="locations-card-7 w-inline-block">
-                  <div class="image-locations-5">
-                    <div class="locations-overlay-half"><img width="524" sizes="(max-width: 767px) 240px, 320px" alt="" src="images/Houston-p-1080.jpg" loading="lazy" srcset="images/Houston-p-1080-p-500.jpg 500w, images/Houston-p-1080-p-800.jpg 800w, images/Houston-p-1080.jpg 1080w" class="image-131"></div><img style="-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" loading="lazy" alt="" src="" class="locations-image">
-                  </div>
-                  <div class="locations-title-wrapper">
-                    <div class="w-layout-hflex subheading-flex">
-                      <h6 class="color-white-5">01</h6>
-                      <div class="dash-line-2 longer background-white"></div>
-                      <h6 class="color-white-5">05</h6>
-                    </div>
-                    <div class="space-small"></div>
-                    <h6 class="locations-title-6">Houston Tx</h6>
-                    <div class="subheading-flex gap-7-5px">
-                      <h6 class="locations-amount-5">Nikki:</h6>
-                      <h6 class="locations-amount-5">Blue </h6>
-                    </div>
-                    <div class="space-text"></div>
-                    <div class="space-small"></div>
-                    <div class="w-layout-hflex subheading-flex">
-                      <div class="dash-line-2"></div>
-                      <h6>City Summary</h6>
-                      <h4>Realtor Name</h4>
-                    </div>
-                  </div>
-                </a>
-              </div>
-            </div>
-            <div class="locations-left-arrow-7 w-slider-arrow-left">
-              <div class="icon-arrow-left-3 w-icon-slider-left"></div>
-            </div>
-            <div class="locations-right-arrow-6 w-slider-arrow-right">
-              <div class="icon-arrow-right-4 w-icon-slider-right"></div>
-            </div>
-            <div class="locations-nav w-slider-nav"></div>
-          </div>
         </div>
       </section>
       <div data-poster-url="https://uploads-ssl.webflow.com/6569b214e912016a672d14f6/6593e7e173954868b9c55f32_pexels-marros-11187237-1080p-poster-00001.jpg" data-video-urls="videos/pexels-marros-11187237-1080p-poster-00001.jpg,videos/pexels-marros-11187237-1080p-transcode.mp4,videos/pexels-marros-11187237-1080p-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="background-video-5 w-background-video w-background-video-atom"><video id="7b725442-cdd1-cd2c-dfc3-066a5bb57121-video" autoplay="" loop="" style="background-image:url(&quot;https://uploads-ssl.webflow.com/6569b214e912016a672d14f6/6593e7e173954868b9c55f32_pexels-marros-11187237-1080p-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
@@ -1551,13 +1864,7 @@
           <source src="videos/pexels-marros-11187237-1080p-transcode.mp4" data-wf-ignore="true">
           <source src="videos/pexels-marros-11187237-1080p-transcode.webm" data-wf-ignore="true">
         </video></div>
-      <section class="section-280">
-        <div class="w-layout-blockcontainer container-full-20 reviews-image no-max-width w-container">
-          <div class="cta-text-wrapper-6">
-            <div class="space-mid-2"></div>
-          </div>
-        </div>
-      </section>
+      <section class="section-280"></section>
       <div id="who-we-are" class="our-story">
         <div class="container-full no-max-width w-container"></div>
       </div>
@@ -1576,7 +1883,7 @@
                 <div class="line-bottom-02"></div>
                 <div class="trigger-4"></div>
               </div>
-              <div class="title-wrapper-16 fade-in-animation">
+              <div class="title-wrapper-16 fade-in-animation-copy">
                 <h4 class="centered-20">Guidance with Purpose</h4>
                 <p class="steps-paragraph-2">We bring education, planning tools, and real estate guidance together so you can ask better questions and make informed decisions.</p>
               </div>
@@ -1587,7 +1894,7 @@
                 <div class="line-bottom-02"></div>
                 <div class="trigger-4"></div>
               </div>
-              <div class="title-wrapper-16 fade-in-animation">
+              <div class="title-wrapper-16 fade-in-animation-copy">
                 <h4 class="centered-20">Veteran Owned &amp; Operated<br></h4>
                 <p class="steps-paragraph-2">Rooted in service and long-term relationships, TOR supports Texas homebuyers and connects military families with dedicated PCS resources.</p>
               </div>
@@ -1598,7 +1905,7 @@
                 <div class="line-bottom-02"></div>
                 <div class="trigger-4"></div>
               </div>
-              <div class="title-wrapper-16 fade-in-animation">
+              <div class="title-wrapper-16 fade-in-animation-copy">
                 <h4 class="centered-20">A.I Technology &amp; Support<br></h4>
                 <p class="steps-paragraph-2">Explore practical tools and ask Elena where to begin. Connect with our team when you’re ready for a personal conversation.<br><br></p>
               </div>
@@ -1651,7 +1958,7 @@
                 </div>
                 <div class="tl-milestone-foot">
                   <p>This is an educational overview. Your contract, location, and team determine the actual sequence and deadlines. A personal tracker with editable dates and guided assistance is planned.</p>
-                  <a class="tl-link" aria-disabled="true" tabindex="-1">Read the buying guide <span aria-hidden="true">↗</span></a>
+                  <a class="tl-link" href="/blogs/steps-to-home-buying">Read the buying guide <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
             </div>
@@ -2216,9 +2523,9 @@
                   <div id="ae-call-status" role="status"></div>
                 </div>
                 <div class="ae-links">
-                  <a class="ae-link-btn" href="/buy/financial-guidance" target="_blank">Buy</a>
-                  <a class="ae-link-btn" aria-disabled="true" tabindex="-1">Sell</a>
-                  <a class="ae-link-btn" href="/military/support" target="_blank">Military</a>
+                  <a class="ae-link-btn" href="https://orozcorealty.webflow.io/buy/home-page" target="_blank">Buy</a>
+                  <a class="ae-link-btn" href="https://orozcorealty.webflow.io/sell/home-page" target="_blank">Sell</a>
+                  <a class="ae-link-btn" href="https://orozcorealty.webflow.io/military/air-force" target="_blank">Military</a>
                   <a class="ae-link-btn" href="https://orozcorealty.webflow.io/about-us" target="_blank">About Us</a>
                 </div>
                 <div class="ae-badge">OrozcoRealty • A.I.-Powered Real Estate Intelligence</div>
@@ -2541,7 +2848,7 @@ close.before(elena);
 elena.addEventListener('click',()=>elenaLauncher.click());
 elenaPanel.addEventListener('close',()=>{if(dialog.open)requestAnimationFrame(()=>elena.focus({preventScroll:true}));});
 }
-root.querySelectorAll('[data-tl-tool]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tlTool==='pcsunited'){window.location.assign('/military/support');return;}const parent=stages.find(s=>s.panel.contains(b));if(parent){context=parent;toolOpener=b;stageScroll=stageView.scrollTop;}else{context=null;opener=b;selection(null);}showTool(b.dataset.tlTool);open();}));
+root.querySelectorAll('[data-tl-tool]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tlTool==='pcsunited'){window.location.assign('/military/air-force');return;}const parent=stages.find(s=>s.panel.contains(b));if(parent){context=parent;toolOpener=b;stageScroll=stageView.scrollTop;}else{context=null;opener=b;selection(null);}showTool(b.dataset.tlTool);open();}));
 nav.addEventListener('click',e=>{const b=e.target.closest('[data-tl-switch]');if(b)showTool(b.dataset.tlSwitch);});
 back.addEventListener('click',()=>{if(context)showStage(context,true);});close.addEventListener('click',dismiss);
 dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
@@ -2626,18 +2933,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         <div class="w-layout-grid tor-footer-links">
           <div class="tor-footer-link-column">
             <div class="tor-footer-link-title">Explore</div>
-            <a href="/utilities/contact-orozco-realty" class="tor-footer-link">Contact Us</a>
+            <a href="/contact-us/contact-us" class="tor-footer-link">Contact Us</a>
             <a href="resources-page.html" class="tor-footer-link">Resources</a>
             <a href="about-us.html" class="tor-footer-link">About Us</a>
-            <a href="/properties" class="tor-footer-link">Insights</a>
-            <a href="/military/support" class="tor-footer-link">Military support</a>
+            <a href="/blogs-and-more" class="tor-footer-link">Insights</a>
+            <a href="/military/air-force" class="tor-footer-link">Military support</a>
           </div>
           <div class="tor-footer-link-column">
             <div class="tor-footer-link-title">Tools</div>
-            <a href="/resources-page#Mortgage-Calculator" class="tor-footer-link">Mortgage calculator</a>
+            <a href="/mortgage-calculator" class="tor-footer-link">Mortgage calculator</a>
             <a href="military/financial-guidance.html" class="tor-footer-link">Financial guidance</a>
-            <a href="/military/pcs-support#pcs1-find" class="tor-footer-link">PCS Snapshot</a>
-            <a href="/military/pcs-support#pcs1-find" class="tor-footer-link">Base demographics</a>
+            <a href="/military/pcs-snapshot" class="tor-footer-link">PCS Snapshot</a>
+            <a href="/military/air-force-pcs-support#pcs1-find" class="tor-footer-link">Base demographics</a>
             <a href="military/va-homebuying-guide.html" class="tor-footer-link">VA homebuying guide</a>
           </div>
           <div class="tor-footer-link-column">
@@ -2655,8 +2962,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           <a href="#" class="social-link w-inline-block"><img loading="lazy" src="images/instagram.svg" alt="Instagram" class="social-link-image"></a>
           <a href="#" class="social-link w-inline-block"><img loading="lazy" src="https://cdn.prod.website-files.com/69b6b526f23748df9f189b16/69b6b528f23748df9f189ecc_twitter.svg" alt="" class="social-link-image"></a>
         </div>
-        <a aria-disabled="true" tabindex="-1" class="tor-footer-link">Privacy</a>
-        <a aria-disabled="true" tabindex="-1" class="tor-footer-link">Terms</a>
+        <a href="/privacy-policy" class="tor-footer-link">Privacy</a>
+        <a href="/terms-conditions" class="tor-footer-link">Terms</a>
       </div>
       <p class="tor-footer-note">Planning tools provide estimates and educational information. Confirm financing, taxes, and property details with the appropriate professionals.</p>
     </div>
@@ -2704,7 +3011,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
   <!--  tor-glass-overview-v3: styling only; the existing workspace controller owns the interaction.  -->
   <style>
-#tor-life #tl-journey{background:#111}
 #tor-life #tl-journey .tor-insight-shell{min-width:0;display:flex;flex-direction:column}
 #tor-life #tl-journey .tor-insight-shell+.tor-insight-shell{border-left:1px solid var(--line)}
 #tor-life #tl-journey .tor-insight-shell>.tl-stage-card{flex:1;min-width:0}
@@ -2720,5 +3026,682 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(max-width:767px){#tor-life #tl-journey .tor-insight-shell+.tor-insight-shell{border-left:0;border-top:1px solid var(--line)}#tor-life #tl-journey .tor-insight-toggle{margin-inline:24px}#tor-life #tl-tool-dialog .tor-insight-concierge{order:3}}
 @media(prefers-reduced-motion:reduce){#tor-life #tl-tool-dialog[data-glass-ready][open].tl-glass-closing{animation:none}#tor-life #tl-journey .tor-insight-toggle,#tor-life #tl-journey .tor-insight-chevron{transition:none}}
 </style>
+  <!--  TOR Buyer’s Brief / popup  -->
+  <dialog id="tor-buyers-brief" aria-labelledby="brief-title">
+    <section class="pfi" aria-label="Buyer’s Brief">
+      <header class="pf-head">
+        <div>
+          <p class="pf-kicker">The Orozco Realty / Your home budget</p>
+          <h2 id="brief-title">Buyer’s Brief</h2>
+        </div>
+        <div class="fi-status" role="group" aria-label="Choose an estimate">
+          <button type="button" data-view="power" aria-pressed="false">Buying power</button>
+          <button type="button" data-view="costs" aria-pressed="false">My costs</button>
+        </div>
+        <button type="button" class="pf-close" aria-label="Close Buyer’s Brief">Close ×</button>
+      </header>
+      <div class="pf-scroll">
+        <section class="fi-welcome">
+          <p class="fi-eyebrow">01 / Your buying power</p>
+          <h2>Know your budget.<br>See what fits.</h2>
+          <p class="fi-intro">Start with a monthly payment that feels comfortable. See which home prices fit your budget or check the cost of a home you’re considering.</p>
+          <p class="fi-start-note">Choose Buying power or My costs above to get started.</p>
+        </section>
+        <div id="tor-brief-workspace" hidden=""></div>
+      </div>
+      <footer class="pf-foot"><span>Planning estimates. Confirm rates and housing costs with your lender.</span><span>The Orozco Realty</span></footer>
+    </section>
+  </dialog>
+  <template id="tor-brief-template">
+    <style>:host{--ink:#182e27;--muted:#606d66;--green:#1a493b;--gold:#e2c48c;--line:#e1e3db;--warm:#f5f5ef;--serif:Georgia,"Times New Roman",serif;--red:#973d2c}*{box-sizing:border-box}:host{margin:0;color:var(--ink);background:var(--warm);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}[hidden]{display:none!important}h1,h2,h3,p,dl,dd{margin:0}h1,h2,.price{font-family:var(--serif);font-weight:400}button,input,select{font:inherit;color:inherit}button,summary,select,input[type=range]{cursor:pointer}button{background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:550;font-size:14px;transition:color .16s,background .16s}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #bd8e40;outline-offset:3px}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}.symbols{position:absolute;width:0;height:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.wrap{width:min(1140px,91%);margin-inline:auto}.toolbar,.brand,.actions,.row,.label,.field,.big,.tabs,.private,.items div,dt,summary,.dialog-actions,footer{display:flex;align-items:center}.row,.toolbar,.items div,footer{justify-content:space-between;gap:10px}.actions{gap:29px}#reset{color:#edece5;min-height:42px}#reset svg{width:16px}#reset:hover{color:var(--gold)}.gold,.primary{border-radius:8px;min-height:42px;padding:0 19px;background:var(--gold);color:#172a22;font-weight:600}.gold:hover{background:#f6dca7}.gold svg{width:17px}main.wrap{position:relative;margin-top:0;display:grid;grid-template-columns:minmax(0, .86fr) minmax(0,1.14fr);gap:24px;align-items:start}.card{background:#fffefa;border:1px solid #e3e3d9;box-shadow:0 4px 18px #28351909,0 1px 2px #23372105;border-radius:18px;min-width:0}.inputs{padding:28px 31px 22px}h2{font-size:30px;letter-spacing:-1px;line-height:1.25}.tag{font-size:11px;letter-spacing:.9px;text-transform:uppercase;font-weight:600;background:#f4efdf;color:#796031;border-radius:5px;padding:5px 9px}.budget{padding:24px 0 21px;border-bottom:1px solid var(--line)}label,.label{font-size:14px;font-weight:550;display:block;min-width:0}.label{display:flex;gap:4px}.big{font:43px/1.22 var(--serif);letter-spacing:-1px;margin:4px 0 9px;color:var(--green);gap:2px}.big input{font:inherit;letter-spacing:inherit;width:5ch;min-width:1.3ch;max-width:78%;padding:0;background:none;border:none;border-radius:3px}.unit{color:var(--muted);font:normal 15px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0}.big .unit{margin:12px 0 0 4px}#slider{height:6px;display:block;width:100%;padding:0;border:none;border-radius:10px;-webkit-appearance:none;appearance:none;margin:17px 0 12px;background:linear-gradient(to right,#b49255 var(--fill,33%),#e6e7de var(--fill,33%));touch-action:pan-y}#slider::-webkit-slider-thumb{appearance:none;background:#214b3e;border:3px solid #fffefa;box-shadow:0 0 0 1px #285140,0 2px 4px #14282030;border-radius:50%;width:20px;height:20px}#slider::-moz-range-thumb{background:#214b3e;border:3px solid #fffefa;box-shadow:0 0 0 1px #285140;border-radius:50%;width:15px;height:15px}.bounds,.hint,.explain,.caption,small{color:var(--muted);font-size:13px;font-weight:400}.bounds{font-size:12px}#phone-result{display:none}.numbers,.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 18px;margin-top:22px}.hint{display:block;font-size:12px;line-height:1.3;margin-top:2px}.field,.pairs input,select{border:1px solid #ced4cc;margin-top:7px;border-radius:8px;height:47px;padding:0 13px;width:100%;background:white;font-weight:500;font-size:17px}.field{gap:6px}.field span{color:#6f7e74;font-size:16px}.field input{background:none;outline:none;border:0;min-width:0;width:100%;height:100%;padding:0}.field:focus-within,.pairs input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #205e4615;outline:0}.field:has([aria-invalid=true]),.big:has([aria-invalid=true]){border-color:var(--red);color:var(--red)}.settings{width:100%;border-radius:9px;background:#f1f3ec;justify-content:start;text-align:left;margin:25px 0 19px;gap:13px;padding:13px 15px;line-height:1.45}.settings:hover,summary:hover,.icon:hover{background:#e9ede4}.settings>svg:first-child{color:#315747;width:23px;height:23px}.settings small{margin-top:2px;display:block}.settings>svg:last-child,summary svg{width:16px;margin-left:auto}.private{justify-content:center;color:var(--muted);gap:7px;font-size:12.5px}.private svg{width:15px;height:15px}.results{min-height:100%}.nav{height:71px;padding:0 31px;border-bottom:1px solid var(--line)}.icon{width:38px;height:38px;flex:none;border-radius:50%;color:#54655e}.body{padding:0 32px 26px}.summary{display:grid;grid-template-columns:1.04fr 1fr;padding:26px 0 25px;border-bottom:1px solid var(--line)}.summary>div{min-width:0}.summary>div+div{padding-left:clamp(18px,2.25vw,34px);border-left:1px solid var(--line)}.price{display:block;letter-spacing:-1.9px;font-size:clamp(31px,3.5vw,51px);line-height:1.23;margin:5px 0;color:var(--green);overflow-wrap:anywhere}#ceiling{color:#495851}.why svg{width:16px;height:16px}button.why{color:#617267}.label .why{padding:3px}button.why:hover,.text-link:hover{color:#966c28}#property .field{width:89%;height:54px;font-size:24px}#property .summary{border-bottom:0;padding-bottom:7px}#property{border-bottom:1px solid var(--line);padding-bottom:17px}#delta{font-size:36px}.monthly{margin-top:22px}.monthly strong{font-size:23px;font-weight:600;letter-spacing:-.6px}h3{font-size:17px;font-weight:600;letter-spacing:-.2px}.bar{display:flex;overflow:hidden;border-radius:6px;margin:14px 0 17px;height:13px;background:#e9e9df}.bar i{transition:width .22s ease}.bar i+i:not([hidden]){border-left:2px solid #fffefa}.pi{background:#255748}.tax{background:#c89f5f}.insurance{background:#7a9cae}.pmi{background:#93ab83}.hoa{background:#bc8371}.items div{min-height:32px;font-size:14px}.items dt{color:#42514a;gap:11px}.items dt i{width:10px;height:10px;border-radius:3px}.items dd{font-weight:550}details{border-top:1px solid var(--line);margin-top:17px;font-size:14px}summary{gap:10px;font-weight:550;list-style:none;min-height:46px}summary::-webkit-details-marker{display:none}details[open] summary svg{transform:rotate(90deg)}#cash summary{margin-top:12px;font-size:15px}#cash summary strong{margin-left:auto;font-size:17px;font-weight:600}#cash summary svg{margin-left:0}.cash-body,.supplemental{font-size:14px}.cash-body .row,.supplemental{padding:7px 0}.cash-body label{margin:7px 0;display:block}#additional{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}button:disabled{opacity:.5;cursor:default}#add-savings{display:flex;margin-bottom:5px;text-align:left}.text-link,.links a{font-size:13px;color:var(--green);text-decoration:underline;text-underline-offset:3px}#add-budget{margin-top:9px}footer{font-size:12.5px;color:var(--muted);padding:20px 3px 34px;flex-wrap:wrap}footer button{flex:none}.message,.error{background:#fbf2df;padding:10px 13px;border-radius:7px;color:#77511e;margin-top:15px;font-size:13px}.error{color:var(--red);background:#ffede9}.negative{color:var(--red)!important}#empty{text-align:center;color:var(--muted);padding:60px 6%}#empty svg{width:39px;height:39px;margin-bottom:12px;color:#937040}dialog{width:min(535px,94vw);max-height:92dvh;padding:29px;color:var(--ink);background:#fffefa;border:1px solid var(--line);border-radius:17px;box-shadow:0 15px 75px #07180830;overscroll-behavior:contain}dialog::backdrop{background:#1020199c;backdrop-filter:blur(3px)}body:has(dialog[open]){overflow:hidden}dialog p{margin:15px 0;color:#47544e;font-size:15px;line-height:1.55}.pairs{gap:15px}.pairs label{font-size:13px}.pairs input,select{font-size:15px;padding:0 9px;height:41px}dialog h3{padding-top:17px;border-top:1px solid var(--line)}.dialog-actions{margin-top:22px;justify-content:space-between;gap:15px}.primary{background:var(--green);color:#fff}.primary:hover{background:#266350}#action{width:min(420px,94vw)}@media (max-width:1000px){.wrap{width:94%}.inputs,.body,.nav{padding-inline:21px}.numbers{gap:16px 12px}.tabs{gap:18px}main.wrap{gap:15px}.mast{height:198px}.mast p{font-size:15px}.caption{font-size:12px}.summary .label{font-size:13px}.summary>div+div{padding-left:14px}.mast:before{left:41%}.price{letter-spacing:-1px}.private{font-size:12px}}@media (max-width:800px){.wrap{width:min(94%,620px)}main.wrap{grid-template-columns:1fr;margin-top:0}.mast{padding-top:27px;height:167px}.mast:before{left:45%;inset-block-end:14px;opacity:.68}.mast p{max-width:56%;line-height:1.4}h1{font-size:45px}.brand{font-size:14px;letter-spacing:1.5px;gap:7px}.brand svg{width:37px}.actions{gap:14px}#reset span{display:none}#reset{width:32px}.toolbar{height:65px}.gold{padding:0 13px;min-height:37px}#phone-result{display:flex;min-height:38px;padding:6px 10px;font-size:13px;border-radius:6px;background:#eef2e9;color:var(--green)}#phone-price{font-size:16px}.inputs{padding:19px 23px 15px}.budget{padding:14px 0 12px}.big{font-size:35px}.numbers{margin-top:14px;gap:12px 15px}.settings{margin:16px 0 11px;padding:10px 13px}.summary{padding:21px 0}.price{font-size:clamp(27px,6.8vw,43px)}.nav{height:60px}.tabs button{font-size:15px}.results{min-height:0}.body{padding-bottom:16px}.label .why{padding:1px}.field{height:44px}footer{flex-direction:column;align-items:start;line-height:1.6;padding:15px 5px 28px}}@media (max-width:510px){.brand span{line-height:1.3;font-size:13px;letter-spacing:1.4px}.brand b{display:block;font-size:11px;letter-spacing:3px}.mast{height:157px}.mast:before{left:41%;right:-3%;background-size:auto 100%;background-position:55% bottom;opacity:.52;mask-image:linear-gradient(90deg,transparent,#000 45%)}.mast p{max-width:61%;font-size:14px}.actions{gap:8px}h1{font-size:39px;letter-spacing:-1.5px}h2{font-size:26px}.gold{font-size:13px;gap:5px}.inputs,.body,.nav{padding-inline:17px}.nav{gap:4px}.tabs{gap:19px}.tabs button{gap:5px;font-size:14px}.nav .icon{width:29px}.tabs svg{width:16px}.summary .label{font-size:12px;gap:1px;line-height:1.25}.price{font-size:clamp(23px,7vw,34px)}.caption{font-size:11px}.summary>div+div{padding-left:11px}.numbers label,.settings small{font-size:13px}.big{font-size:34px}.field{padding:0 10px;font-size:16px}.monthly h3,.monthly strong{font-size:16px}.unit{font-size:13px}#cash summary,#cash summary strong{font-size:14px}.items div{font-size:13px}#property .field{font-size:16px;height:44px}#delta{font-size:26px}dialog{padding:20px 16px}.pairs{gap:12px 8px}.pairs input,select{font-size:16px}.pairs label{font-size:12px;display:flex;flex-direction:column;justify-content:end}.pairs select{padding-inline:5px}}@media (max-width:370px){.tabs svg{display:none}.price{font-size:22px}.label .why{display:none}.body{padding-inline:13px}.brand{gap:4px}.brand svg{width:30px}.settings small{font-size:11px}.big{font-size:30px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media print{body,header{color:#17271e;background:white}.wrap{width:100%}.brand b,.mast p,.brand svg{color:inherit}.toolbar{height:55px}#phone-result,.actions,.mast:before,.icon,.text-link,#slider,.bounds,.why,.private,.tabs [aria-pressed=false],dialog{display:none!important}.mast{height:105px;padding:10px 0}h1{font-size:34px}main.wrap{margin:0;display:block}.card{border:0;box-shadow:none;min-height:0}.inputs,.body,.nav{padding:5px 0}.budget{padding:5px 0}.big{font-size:26px}.numbers{grid-template-columns:repeat(4,1fr);margin-top:8px;align-items:end}.field{height:34px;padding:0;border:none}.settings{margin:6px 0;padding:5px}.nav{height:41px}.summary{padding:14px 0}.items div{min-height:24px}.price{font-size:32px}.bar,.items i{print-color-adjust:exact;-webkit-print-color-adjust:exact}footer{padding:10px 0}}:host{display:block;--green:#17334d;--ink:#17334d;--muted:#526777;--serif:"Gilda Display",Georgia,serif;font-family:Inter,system-ui,sans-serif;letter-spacing:normal;background:transparent}.wrap{width:100%}.card{background:white;border-radius:16px;box-shadow:none}#reset,.gold,.primary{color:white;background:#17334d;border-radius:99px}#reset{color:#17334d;background:transparent}.gold:hover,.primary:hover{background:#254c69}#reset:hover{color:#b44720}.actions{gap:18px}.settings{background:#edf2f6}.pi{background:#17334d}.price{font-weight:700;font-size:clamp(28px,3.1vw,49px)}.tag{background:#f8eee8;color:#99421e}@media(max-width:800px){.wrap{max-width:620px}.price{font-size:clamp(23px,6.5vw,38px)}}@media print{.actions{display:none}}</style><svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="reset-icon" viewbox="0 0 24 24">
+        <path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"></path>
+      </symbol>
+      <symbol id="save-icon" viewbox="0 0 24 24">
+        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.8L5 21V4a1 1 0 0 1 1-1Z"></path>
+      </symbol>
+      <symbol id="arrow" viewbox="0 0 24 24">
+        <path d="m9 5 7 7-7 7"></path>
+      </symbol>
+      <symbol id="print-icon" viewbox="0 0 24 24">
+        <path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"></path>
+      </symbol>
+      <symbol id="adjust" viewbox="0 0 24 24">
+        <path d="M4 7h4m5 0h7M4 17h9m5 0h2"></path>
+        <circle cx="10.5" cy="7" r="2.5"></circle>
+        <circle cx="15.5" cy="17" r="2.5"></circle>
+      </symbol>
+      <symbol id="info" viewbox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 11v5m0-9v.6"></path>
+      </symbol>
+      <symbol id="lock" viewbox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="11" rx="2"></rect>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"></path>
+      </symbol>
+      <symbol id="cross" viewbox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18"></path>
+      </symbol>
+      <symbol id="house" viewbox="0 0 24 24">
+        <path d="M2 11 12 3l10 8M5 9v12h14V9m-9 12v-7h4v7"></path>
+      </symbol>
+      <symbol id="chart" viewbox="0 0 24 24">
+        <path d="M3 20h18M6 16v-5m6 5V4m6 12V8"></path>
+      </symbol>
+    </svg>
+    <main class="wrap">
+      <section class="card inputs" aria-labelledby="finances">
+        <div class="row">
+          <h2 id="finances">Your finances</h2><span class="tag" id="mode">Example</span>
+        </div>
+        <div class="budget"><label for="budget">Monthly housing budget</label>
+          <div class="big"><span>$</span><input id="budget" inputmode="numeric" maxlength="12" autocomplete="off" aria-describedby="slider-help"><span class="unit">/mo</span></div><input id="slider" type="range" aria-label="Monthly housing budget slider" min="500" max="8000" step="50" value="3000">
+          <div class="row bounds" id="slider-help"><span>$500</span><span id="slider-end">$8,000</span></div>
+        </div>
+        <div id="phone-result" class="row"><span id="phone-label"></span><strong id="phone-price"></strong></div>
+        <div class="numbers"><label>Annual income<span class="hint">Before taxes</span><span class="field"><span>$</span><input id="income" inputmode="numeric" maxlength="12" autocomplete="off"></span></label><label>Monthly debts<span class="hint">Excluding rent</span><span class="field"><span>$</span><input id="debts" inputmode="numeric" maxlength="10" autocomplete="off"></span></label><label>Down payment<span class="field"><span>$</span><input id="down" inputmode="numeric" maxlength="12" autocomplete="off"></span></label><label>Credit score<span class="field"><input id="score" inputmode="numeric" maxlength="3" placeholder="300–850" autocomplete="off"></span></label></div>
+        <p id="profile-error" class="error" role="alert" hidden=""></p><button id="assumptions" class="settings"><svg>
+            <use href="#adjust"></use>
+          </svg><span>Loan settings<small id="loan-summary"></small></span><svg>
+            <use href="#arrow"></use>
+          </svg></button>
+        <div class="private"><svg>
+            <use href="#lock"></use>
+          </svg>Private to this browser. No credit check.</div>
+      </section>
+      <section class="card results" aria-label="Home estimates">
+        <div class="nav row">
+          <div class="actions"><button id="reset" title="Reset brief" aria-label="Reset brief"><svg>
+                <use href="#reset-icon"></use>
+              </svg><span>Reset</span></button><button id="save" class="gold"><svg>
+                <use href="#save-icon"></use>
+              </svg><span>Save brief</span></button></div><button class="icon" id="print" aria-label="Print this brief" title="Print or save as PDF"><svg>
+              <use href="#print-icon"></use>
+            </svg></button>
+        </div>
+        <div class="body">
+          <div class="summary" id="overview">
+            <div>
+              <div class="label">Target home price <button class="why" aria-label="About the target price"><svg>
+                    <use href="#info"></use>
+                  </svg></button></div><strong class="price" id="target">—</strong>
+              <div class="caption" id="target-note">Based on your budget</div>
+            </div>
+            <div>
+              <div class="label">Estimated upper limit <button class="why" aria-label="About the upper limit"><svg>
+                    <use href="#info"></use>
+                  </svg></button></div><strong class="price" id="ceiling">—</strong>
+              <div class="caption" id="limit-note"></div>
+            </div>
+          </div>
+          <div id="property" hidden="">
+            <div class="summary">
+              <div><label for="price">Home price</label>
+                <div class="field"><span>$</span><input id="price" inputmode="numeric" maxlength="13" autocomplete="off"></div>
+              </div>
+              <div>
+                <div class="label" id="delta-title">Budget difference</div><strong id="delta" class="price">—</strong>
+                <div class="caption" id="delta-note"></div>
+              </div>
+            </div><button class="text-link" id="match">Use target price</button>
+          </div>
+          <p class="message" id="notice" hidden=""></p>
+          <div id="breakdown">
+            <div class="row monthly">
+              <h3>Monthly payment</h3>
+              <div><strong id="total"></strong><span class="unit"> /mo</span></div>
+            </div>
+            <div class="bar" aria-hidden="true"><i class="pi"></i><i class="tax"></i><i class="insurance"></i><i class="pmi"></i><i class="hoa"></i></div>
+            <dl class="items">
+              <div><dt><i class="pi"></i>Principal &amp; interest</dt>
+                <dd id="pi"></dd>
+              </div>
+              <div><dt><i class="tax"></i>Property taxes</dt>
+                <dd id="tax-cost"></dd>
+              </div>
+              <div><dt><i class="insurance"></i>Homeowners insurance</dt>
+                <dd id="insurance-cost"></dd>
+              </div>
+              <div><dt><i class="pmi"></i>Mortgage insurance</dt>
+                <dd id="pmi"></dd>
+              </div>
+              <div><dt><i class="hoa"></i>HOA dues</dt>
+                <dd id="hoa-cost"></dd>
+              </div>
+            </dl>
+            <details id="cash">
+              <summary><span>Estimated cash to close</span><strong id="closing-total"></strong><svg>
+                  <use href="#arrow"></use>
+                </svg></summary>
+              <div class="cash-body">
+                <div class="row">Down payment <b id="cash-down"></b></div>
+                <div class="row">Closing costs &amp; prepaids <b id="fees"></b></div><label>Available savings <small>(optional)</small><span class="field"><span>$</span><input id="savings" placeholder="Enter savings" inputmode="numeric" maxlength="13" autocomplete="off"></span></label>
+                <p class="error" hidden="" id="savings-error" role="alert"></p>
+                <div class="row"><span id="balance-label">After closing</span><b id="balance"></b></div>
+              </div>
+            </details>
+            <div id="additional" hidden=""><button class="text-link" id="add-savings">Add savings to see what’s left after closing</button>
+              <div class="row supplemental"><span id="post-label">Savings after closing</span><b id="post"></b></div>
+              <div class="row supplemental" id="bah-row" hidden=""><span id="bah-label"></span><b id="bah-result"></b></div>
+              <div class="row supplemental" id="left-row" hidden=""><span>Monthly cash left</span><b id="left"></b></div><button class="text-link" id="add-budget">Edit monthly expenses &amp; BAH</button>
+            </div>
+          </div>
+          <div id="empty" hidden=""><svg>
+              <use href="#house"></use>
+            </svg>
+            <p id="reason"></p>
+          </div>
+        </div>
+        <div class="sr" id="announcement" role="status"></div>
+      </section>
+    </main>
+    <footer class="wrap"><span id="source"></span><button class="text-link why">How estimates work</button></footer>
+    <dialog id="settings" aria-labelledby="settings-title">
+      <form id="settings-form" novalidate="">
+        <div class="row">
+          <h2 id="settings-title">Loan settings</h2><button type="button" class="icon dismiss" aria-label="Close settings"><svg>
+              <use href="#cross"></use>
+            </svg></button>
+        </div>
+        <div class="pairs"><label>Loan scenario<select id="program">
+              <option value="conventional">Conventional</option>
+              <option value="first">VA · First use</option>
+              <option value="repeat">VA · Subsequent use</option>
+              <option value="exempt">VA · Fee exempt</option>
+            </select></label><label>Fixed term<select id="term">
+              <option value="30">30 years</option>
+              <option value="15">15 years</option>
+            </select></label><label>Rate override (%)<input id="rate" type="number" step="0.001" min="0" max="30" placeholder="Automatic"></label><label>Debt-to-income limit (%)<input id="limit" type="number" step=".1" min="1" max="100" required=""></label></div>
+        <p class="explain" id="rate-help"></p>
+        <h3>Property &amp; closing costs</h3>
+        <div class="pairs"><label>Yearly property tax (%)<input id="tax" type="number" min="0" max="20" step=".01" required=""></label><label>Yearly home insurance (%)<input id="insurance" type="number" min="0" max="20" step=".01" required=""></label><label>Monthly HOA dues ($)<input id="hoa" type="number" min="0" max="100000" step=".01" required=""></label><label>Costs &amp; prepaids (%)<input id="closing" type="number" min="0" max="50" step=".01" required=""></label></div>
+        <p class="explain">Percentages use the home price. Replace these examples with estimates for the property you’re considering.</p>
+        <details id="extras">
+          <summary>Monthly budget &amp; military allowance<svg>
+              <use href="#arrow"></use>
+            </svg></summary>
+          <div class="pairs"><label>Take-home pay ($)<input type="number" id="net" min="0" max="10000000" step=".01"></label><label>Other spending ($)<input type="number" id="spend" min="0" max="10000000" step=".01"></label><label>Monthly BAH ($)<input type="number" id="bah" min="0" max="100000" step=".01"></label></div>
+          <p class="explain">Optional. Include allowances in take-home pay. Exclude housing and debt payments from other spending. BAH is compared separately.</p>
+        </details>
+        <div class="dialog-actions"><button class="text-link" type="button" id="defaults">Use defaults</button><button class="primary">Apply settings</button></div>
+      </form>
+    </dialog>
+    <dialog id="about" aria-labelledby="about-title">
+      <div class="row">
+        <h2 id="about-title">How estimates work</h2><button class="icon dismiss" aria-label="Close details"><svg>
+            <use href="#cross"></use>
+          </svg></button>
+      </div>
+      <div class="copy">
+        <p><b>Target home price</b> is the highest whole-dollar price within both your monthly budget and the debt limit you set. Insurance and fee thresholds may leave a little room in the budget.</p>
+        <p><b>Estimated upper limit</b> uses gross income multiplied by your chosen debt-to-income ratio, less existing monthly debt. The default 40% is a planning choice. Lenders use their own criteria.</p>
+        <p id="about-rate"></p>
+        <p id="about-loan"></p>
+        <p><b>Cash to close</b> includes the down payment and an allowance for costs and prepaid expenses. Deposits, credits and moving costs are excluded. The payment excludes maintenance and utilities. Add these to other spending for a cash-flow estimate.</p>
+        <p>For planning only. A lender must verify pricing and eligibility. This brief does not check credit or prequalify you.</p>
+        <p class="links">
+          <a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener">Freddie Mac rates</a> · <a href="https://www.consumerfinance.gov/owning-a-home/prepare/figure-out-how-much-you-want-to-spend/" target="_blank" rel="noopener">CFPB budgeting guide</a> · <a href="https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/" target="_blank" rel="noopener">VA fees</a>
+        </p>
+      </div>
+    </dialog>
+    <dialog id="action" aria-labelledby="action-title">
+      <h2 id="action-title"></h2>
+      <p id="description"></p>
+      <div class="dialog-actions"><button class="text-link dismiss">Cancel</button><button class="primary" id="confirm"></button></div>
+    </dialog>
+  </template>
+  <script>
+(() => {
+'use strict';
+const trigger = document.querySelector('[data-tor-buyers-brief="open"]');
+const modal = document.getElementById('tor-buyers-brief');
+if (!trigger || !modal || modal.dataset.attached) return;
+modal.dataset.attached = 'true';
+document.body.append(modal);
+trigger.setAttribute('aria-controls',modal.id);
+trigger.setAttribute('aria-haspopup','dialog');
+trigger.setAttribute('aria-expanded','false');
+trigger.setAttribute('role','button');
+const close = modal.querySelector('.pf-close');
+const scroll = modal.querySelector('.pf-scroll');
+const host = modal.querySelector('#tor-brief-workspace');
+const intro = modal.querySelector('.fi-welcome');
+const choices = modal.querySelectorAll('[data-view]');
+let root, page, outside, setView;
+function activate(view) {
+intro.hidden=true;
+host.hidden=false;
+if (!root) {
+root=host.attachShadow({mode:'open'});
+root.append(document.getElementById('tor-brief-template').content.cloneNode(true));
+setView=initApp(root);
+}
+setView(view==='costs');
+scroll.scrollTop=0;
+if(view==='costs' && matchMedia('(max-width:800px)').matches) {
+root.querySelector('.results').scrollIntoView({block:'start',behavior:'instant'});
+}
+}
+choices.forEach(choice=>choice.addEventListener('click',()=>activate(choice.dataset.view)));
+function open(event) {
+event.preventDefault();
+event.stopPropagation();
+if(modal.open) return;
+page={body:document.body.style.overflow,html:document.documentElement.style.overflow};
+modal.showModal();
+document.body.style.overflow=document.documentElement.style.overflow='hidden';
+trigger.setAttribute('aria-expanded','true');
+close.focus({preventScroll:true});
+}
+function restore() {
+if(!page || modal.open) return;
+document.body.style.overflow=page.body;
+document.documentElement.style.overflow=page.html;
+page=null;
+trigger.setAttribute('aria-expanded','false');
+trigger.focus({preventScroll:true});
+}
+function dismiss() {modal.close();restore();}
+trigger.addEventListener('click',open,true);
+trigger.addEventListener('keydown',e=>{if(e.key===' ' || e.key==='Enter')open(e);});
+close.addEventListener('click',dismiss);
+modal.addEventListener('cancel',e=>{ if(e.target===modal){e.preventDefault();dismiss();} });
+modal.addEventListener('close',restore);
+function edge(e) {
+const r=modal.getBoundingClientRect();
+return e.target===modal && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);
+}
+modal.addEventListener('pointerdown',e=>outside=edge(e));
+modal.addEventListener('pointercancel',()=>outside=false);
+modal.addEventListener('click',e=>{if(outside && edge(e))dismiss();outside=false;});
+modal.addEventListener('keydown',e=>{
+if(e.key!=='Tab' || root?.querySelector('dialog[open]')) return;
+const all=[...choices,close,...(root?.querySelectorAll('button,a[href],input,select,summary,[tabindex]')||[])];
+const focusable=all.filter(el=>!el.disabled && el.tabIndex>=0 && el.getClientRects().length);
+const first=focusable[0],last=focusable.at(-1);
+const active=root?.activeElement||document.activeElement;
+if (e.shiftKey && active===first){e.preventDefault();last.focus();}
+if (!e.shiftKey && active===last){e.preventDefault();first.focus();}
+});
+function initApp(document) {
+const BriefMath = (() => {
+'use strict';
+const cents = n => Math.round((n + Number.EPSILON) * 100) / 100;
+const snapshot = {date: '2026-12-17', fixed30: 7.15, fixed15: 6.55};
+const tiers = [
+[780, 0,     .16, .28, .44, .60],
+[760, .125,  .20, .35, .55, .75],
+[740, .250,  .25, .45, .70, .90],
+[720, .375,  .30, .55, .85, 1.05],
+[700, .500,  .40, .65, 1.05, 1.25],
+[680, .750,  .50, .85, 1.30, 1.50],
+[660, 1,     .65, 1.10, 1.65, 1.85],
+[640, 1.250, .80, 1.30, 1.95, 2.15],
+[300, 1.500, .95, 1.50, 2.25, 2.45]
+];
+const tier = score => tiers.find(row => score >= row[0]);
+function interest(s, rates) {
+const base = rates['fixed' + s.term];
+const adjustment = s.program === 'conventional' ? tier(s.score)[1] : 0;
+return s.rate ?? roundRate(base + adjustment);
+}
+const roundRate = value => Math.round(value * 1000) / 1000;
+function payment(principal, rate, years) {
+const monthly = rate / 1200;
+const n = years * 12;
+return cents(monthly ? principal * monthly / -Math.expm1(-n * Math.log1p(monthly)) : principal / n);
+}
+function quote(s, price, rates = snapshot) {
+if (!Number.isFinite(price) || price <= 0 || s.down > price || s.down < 0) return null;
+const base = price - s.down;
+const va = s.program !== 'conventional';
+const feeRate = !va || s.program === 'exempt' ? 0
+: s.down * 100 >= price * 10 ? 1.25 : s.down * 100 >= price * 5 ? 1.5
+: s.program === 'first' ? 2.15 : 3.3;
+const fee = cents(base * feeRate / 100);
+const rate = interest(s, rates);
+const principal = base + fee;
+const pi = payment(principal, rate, s.term);
+const tax = cents(price * s.tax / 1200);
+const insurance = cents(price * s.insurance / 1200);
+const pmiRate = va || s.down * 100 >= price * 20 ? 0 :
+tier(s.score)[s.down * 100 >= price * 15 ? 2 : s.down * 100 >= price * 10 ? 3 : s.down * 100 >= price * 5 ? 4 : 5];
+const pmi = cents(base * pmiRate / 1200);
+const total = cents(pi + tax + insurance + s.hoa + pmi);
+const closing = cents(s.closing * price / 100);
+const cash = cents(s.down + closing);
+return {price, principal, fee, feeRate, rate, pi, tax, insurance, pmi, pmiRate, hoa:s.hoa,
+total, closing, cash, balance:s.savings == null ? null : cents(s.savings - cash),
+dti: (s.debts + total) * 1200 / s.income, gap:cents(s.budget - total)};
+}
+function priceAt(s, limit, rates = snapshot) {
+let lo = Math.max(1, Math.ceil(s.down)), hi = lo + 1;
+const fits = price => quote(s, price, rates).total <= limit;
+if (!Number.isFinite(limit) || limit <= 0 || !fits(lo)) return null;
+while (hi < 1e12 && fits(hi)) hi *= 2;
+while (hi - lo > 1) {
+const mid = Math.floor((lo + hi) / 2);
+if (fits(mid)) lo = mid;
+else hi = mid;
+}
+return lo;
+}
+function plan(s, rates = snapshot) {
+const room = Math.floor((s.income * s.limit / 1200 - s.debts) * 100 + 1e-7) / 100;
+const ceiling = priceAt(s, room, rates);
+const target = room <= s.budget ? ceiling : priceAt(s, s.budget, rates);
+return {room, target, ceiling, costs:quote(s, target, rates)};
+}
+function validRates(data, now = Date.now()) {
+if (!data || !/^\d{4}-\d{2}-\d{2}$/.test(data.date)) return false;
+const time = Date.parse(data.date + 'T00:00:00Z');
+return Number.isFinite(time) && new Date(time).toISOString().slice(0,10) === data.date &&
+time <= now && now - time < 15 * 86400000 &&
+[data.fixed15, data.fixed30].every(n => Number.isFinite(n) && n > 0 && n < 30);
+}
+return {snapshot, interest, payment, quote, priceAt, plan, validRates};
+})();
+return (() => {
+'use strict';
+const $ = id => id==='power' ? choices[0] : id==='costs' ? choices[1] : document.getElementById(id);
+const set = (id,value) => { $(id).textContent = value; };
+const dollars = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const small = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+const money = n => n == null ? '—' : n !== 0 && Math.abs(n) < .5 ? small.format(n) : dollars.format(n);
+const pct = n => Number(n.toFixed(3)) + '%';
+const format = n => n == null ? '' : n.toLocaleString('en-US');
+const read = id => {
+const raw = $(id).value.replace(/,/g,'').trim();
+return /^\d+$/.test(raw) ? Number(raw) : null;
+};
+const storeKey = 'tor.buyers-brief.v1';
+const profile = {budget:[1,1000000], income:[1,99999999], debts:[0,9999999], down:[0,99999999], score:[300,850]};
+const bounds = {...profile,price:[1,999999999],savings:[0,999999999]};
+const valid = (key,n) => Number.isInteger(n) && n >= bounds[key][0] && n <= bounds[key][1];
+const defaults = {term:30,program:'conventional',rate:null,limit:40,tax:1.2,insurance:.5,hoa:0,closing:3,net:null,spend:null,bah:null};
+const example = {budget:3000,income:120000,debts:550,down:50000,score:740,price:null,savings:null};
+let settings = {...defaults}, rates = BriefMath.snapshot;
+let showingCosts = false, exampleMode = true, current, saved = false, confirmed = null;
+let announcement, lastTarget, automaticPrice = true;
+const describe = () => set('mode',saved ? 'Saved' : exampleMode ? 'Example' : 'Your brief');
+function edited() {
+saved = exampleMode = false;
+describe();
+}
+function updateBudget() {
+const currentBudget = read('budget');
+$('budget').style.width = (Math.max(1.2,$('budget').value.length - ($('budget').value.match(/,/g)||[]).length * .5) + .15) + 'ch';
+const slider = $('slider');
+const n = Math.min(currentBudget ?? 0,profile.budget[1]);
+if (document.activeElement !== slider) slider.max = Math.max(8000,Math.ceil(n/2000)*2000);
+slider.min = n < 500 ? 0 : 500;
+slider.value = n;
+slider.style.setProperty('--fill',100*(+slider.value-slider.min)/(slider.max-slider.min)+'%');
+slider.setAttribute('aria-valuetext',money(n) + ' per month');
+$('slider-help').firstElementChild.textContent = money(+slider.min);
+set('slider-end',money(+slider.max));
+}
+function loadValues(values) {
+for (const key of Object.keys(bounds)) $(key).value = format(values[key]);
+automaticPrice = values.price == null;
+updateBudget();
+}
+function fillOptions(s) {
+for (const key in defaults) $(key).value = s[key] ?? '';
+rateHint();
+}
+function getOptions() {
+const data = {};
+for (const key in defaults) {
+const input = $(key);
+if (!input.checkValidity() || (input.tagName==='SELECT' && !input.value)) return null;
+data[key] = key==='program' ? input.value : input.value === '' ? null : Number(input.value);
+}
+return data;
+}
+function restore() {
+try {
+const raw = localStorage.getItem(storeKey);
+if (!raw) return false;
+const v = JSON.parse(raw);
+if (!v || !v.settings || !Object.keys(defaults).every(k => Object.hasOwn(v.settings,k)) ||
+!Object.keys(bounds).every(k => valid(k,v[k]) || (['savings','price'].includes(k) && v[k] === null))) return false;
+fillOptions(v.settings);
+const s = getOptions();
+if (!s || Object.keys(s).some(k=>s[k] !== v.settings[k])) return false;
+settings=s;
+loadValues(v);
+saved=true;
+exampleMode=!!v.example;
+if (v.view === 'costs' && v.price != null) switchView(true);
+return true;
+} catch { return false; }
+}
+function rateText() {
+const stale = !BriefMath.validRates(rates);
+const date = new Date(rates.date+'T00:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'});
+return 'Freddie Mac · ' + date + (stale ? ' · Older benchmark, check your rate' : '');
+}
+function rateHint() {
+const s = {program:$('program').value,term:Number($('term').value),score:read('score')};
+const validScore = valid('score',s.score);
+const note = s.program==='conventional' ? ' Includes an illustrative credit adjustment.' : ' Uses a conventional benchmark as a placeholder. Enter a VA quote if available. The funding fee is financed unless exempt.';
+set('rate-help', (validScore ? 'Automatic estimate ' + pct(BriefMath.interest(s,rates)) + '. ' : 'Enter your credit score to model a rate. ') + rateText() + '.' + note + ' Leave the override blank for automatic estimates.');
+}
+function profileData() {
+const data = {};
+let message = '';
+for(const k of Object.keys(profile)) {
+const n = read(k);
+const ok = valid(k,n);
+$(k).setAttribute('aria-invalid',String(!ok));
+if(!ok && !message) message = k==='score' ? 'Enter a credit score from 300 to 850.' :
+'Enter ' + ({budget:'a monthly housing budget',income:'annual income',debts:'monthly debts',down:'a down payment'})[k] +
+' from ' + money(bounds[k][0]) + ' to ' + money(bounds[k][1]) + '.';
+data[k]=n;
+}
+$('profile-error').hidden = !message;
+set('profile-error',message);
+return message ? null : data;
+}
+function render() {
+clearTimeout(announcement);
+const data = profileData();
+const savings = read('savings');
+const s = {...settings,...data,savings:valid('savings',savings) ? savings : null};
+const va = s.program!=='conventional';
+const rate = data ? BriefMath.interest(s,rates) : s.rate;
+const program = {conventional:'Conventional', first:'VA first use',repeat:'VA subsequent use',exempt:'VA fee exempt'}[s.program];
+set('loan-summary',program + ' · ' + s.term + '-year fixed' + (rate!=null ? ' · ' + pct(rate) : ''));
+set('source','Planning estimate only · ' + (s.rate!=null ? 'Your rate override' : (va ? 'Conventional reference · ' : 'Modeled rate · ') + rateText()));
+set('limit-note','At ' + pct(s.limit) + ' debt-to-income');
+const plan = data ? BriefMath.plan(s,rates) : null;
+lastTarget = plan?.target;
+const limited = plan && plan.room < s.budget;
+set('target',money(plan?.target));
+set('ceiling',money(plan?.ceiling));
+set('target-note',limited ? 'Capped by your debt limit' : 'Based on your budget');
+if(automaticPrice && document.activeElement !== $('price')) $('price').value = format(lastTarget);
+const price = read('price');
+const badPrice = showingCosts && (!valid('price',price) || price < s.down);
+$('price').setAttribute('aria-invalid',String(badPrice));
+$('match').disabled = lastTarget == null;
+const q = !plan || badPrice ? null : showingCosts ? BriefMath.quote(s,price,rates) : plan.costs;
+current = q;
+set('phone-label',showingCosts ? 'Monthly payment' : 'Target home price');
+set('phone-price',money(showingCosts ? q?.total : lastTarget));
+set('delta',money(q && Math.abs(q.gap)));
+$('delta').classList.toggle('negative',!!q && q.gap < 0);
+set('delta-title',!q ? 'Budget difference' : q.gap < 0 ? 'Over budget' : q.gap > 0 ? 'Under budget' : 'On budget');
+set('delta-note',q ? 'Per month · ' + q.dti.toFixed(1) + '% DTI' : 'Per month');
+set('about-rate',s.rate!=null ? 'Your rate override replaces the automatic estimate. Your credit score can still change mortgage insurance.' :
+rateText() + '. The ' + s.term + '-year national fixed rate is ' + pct(rates['fixed'+s.term]) + '. ' +
+(va ? 'This is a conventional reference. For a VA loan, enter a VA rate in Loan settings.' : 'A modeled credit adjustment' + (data ? ' of ' + pct(rate-rates['fixed'+s.term]) : '') + ' is added for planning. A quote overrides this adjustment.'));
+set('about-loan',va ? 'This scenario assumes VA eligibility and the fee status you chose. ' +
+(q ? 'The financed fee is '+money(q.fee)+' ('+pct(q.feeRate)+' of the base loan). ' : '') + 'No monthly mortgage insurance is included.' :
+'Below 20% down, monthly private mortgage insurance uses an illustrative premium based on credit and loan-to-value.' +
+(q?.pmiRate ? ' Annual premium assumed here is ' + pct(q.pmiRate) + ' of the starting loan.' : '') +
+' Confirm coverage, minimum down payment and credit requirements with your lender.');
+$('breakdown').hidden = !q;
+$('empty').hidden = !!q;
+$('notice').hidden = true;
+if(!q) {
+const reason = !data ? 'Complete the five financial inputs to see your estimate.' :
+badPrice ? 'Enter a home price greater than zero and at least as large as your down payment.' :
+plan.room<=0 ? 'Existing debts use your full debt limit. Review your debts or loan settings.' :
+'No price fits these assumptions. Check your down payment, monthly budget and property costs.';
+set('reason',reason);
+set('announcement',reason);
+return;
+}
+const warnings = [];
+if(showingCosts && q.total > plan.room) warnings.push('This payment exceeds your '+pct(s.limit)+' debt-to-income limit.');
+if(!va && (s.score<620 || s.down < q.price*.03)) warnings.push('Check minimum credit and down payment requirements with a lender.');
+if(va && s.rate==null) warnings.push('Using a conventional reference rate. Add your VA quote in Loan settings.');
+if(q.balance<0 && !$('cash').open) warnings.push('Available savings fall '+money(-q.balance)+' short of cash to close.');
+$('notice').hidden = !warnings.length;
+set('notice',warnings.join(' '));
+set('total', money(q.total));
+const bars = document.querySelectorAll('.bar i');
+['pi','tax','insurance','pmi','hoa'].forEach((k,i)=>{
+const id = ['tax','insurance','hoa'].includes(k) ? k+'-cost' : k;
+set(id,money(q[k]));
+bars[i].hidden = q[k]===0;
+bars[i].style.width = (q.total ? q[k]*100/q.total : 0)+'%';
+});
+set('closing-total',money(q.cash));
+set('cash-down',money(s.down));
+set('fees',money(q.closing));
+set('balance-label',q.balance < 0 ? 'Additional cash needed' : 'Savings after closing');
+set('balance',q.balance==null ? '—' : money(Math.abs(q.balance)));
+$('balance').classList.toggle('negative',q.balance<0);
+$('additional').hidden = !showingCosts;
+$('post').parentElement.hidden = $('cash').open || q.balance==null;
+$('add-savings').hidden = $('cash').open || q.balance != null;
+set('post-label',q.balance<0 ? 'Additional cash needed' : 'Savings after closing');
+set('post',q.balance == null ? '—' : money(Math.abs(q.balance)));
+$('post').classList.toggle('negative',q.balance<0);
+$('bah-row').hidden = s.bah==null;
+set('bah-label',q.total>s.bah ? 'Monthly cost above BAH' : 'BAH remaining');
+set('bah-result',money(Math.abs(s.bah-q.total)));
+$('left-row').hidden = s.net==null || s.spend==null;
+const left = s.net-s.spend-s.debts-q.total;
+set('left',money(left));
+$('left').classList.toggle('negative',left<0);
+announcement = setTimeout(()=>set('announcement', (showingCosts?'Home price ':'Target price ') +
+money(q.price) + ', estimated payment ' + money(q.total) + ' per month. ' + warnings.join(' ')),350);
+}
+function switchView(costs) {
+showingCosts = costs;
+$('power').setAttribute('aria-pressed', String(!costs));
+$('costs').setAttribute('aria-pressed',String(costs));
+$('overview').hidden=costs;
+$('property').hidden=!costs;
+if(costs && automaticPrice && lastTarget) {
+$('price').value=format(lastTarget);
+automaticPrice=false;
+}
+render();
+}
+for (const key of Object.keys(bounds)) {
+const input = $(key);
+input.addEventListener('focus',()=>input.select());
+input.addEventListener('input',()=>{
+const str = input.value;
+if (/^[\d,$\s]*$/.test(str)) {
+const digits = str.replace(/\D/g,'');
+const before = str.slice(0,input.selectionStart).replace(/\D/g,'').length;
+input.value=digits ? format(Number(digits)) : '';
+if (digits) {
+let at=0, seen=0;
+while(at<input.value.length && seen<before) {
+if(input.value[at++]!==',') seen++;
+}
+input.setSelectionRange(at,at);
+}
+}
+if(key==='price') automaticPrice=false;
+if(key==='budget') updateBudget();
+if(key==='savings') {
+const bad = !!input.value && !valid('savings',read('savings'));
+input.setCustomValidity(bad ? 'Enter savings in whole dollars up to $999,999,999.' : '');
+input.setAttribute('aria-invalid',String(bad));
+$('savings-error').hidden = !bad;
+set('savings-error',input.validationMessage);
+}
+edited();render();
+});
+}
+$('slider').addEventListener('input',()=>{
+$('budget').value=format(Math.max(1,+$('slider').value));
+updateBudget();edited();render();
+});
+$('match').onclick=()=>{ if(lastTarget){$('price').value=format(lastTarget);automaticPrice=false;edited();render();} };
+$('cash').ontoggle=render;
+$('add-savings').onclick=()=>{ $('cash').open=true; $('savings').focus(); };
+$('print').onclick=()=>window.print();
+document.querySelectorAll('.why').forEach(b=>b.onclick=()=>$('about').showModal());
+document.querySelectorAll('.dismiss').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+function openSettings(extras=false) {
+fillOptions(settings);
+$('extras').open=extras;
+$('settings').showModal();
+if(extras) $('net').focus();
+}
+$('assumptions').onclick=()=>openSettings();
+$('add-budget').onclick=()=>openSettings(true);
+$('defaults').onclick=()=>fillOptions(defaults);
+$('program').onchange=$('term').onchange=rateHint;
+$('settings-form').onsubmit=e=>{
+e.preventDefault();
+if(!$('settings-form').reportValidity()) return;
+settings=getOptions();
+$('settings').close();
+edited();render();
+};
+function promptAction(title,desc,button,action) {
+set('action-title',title);
+set('description',desc);
+set('confirm',button);
+confirmed=action;
+$('confirm').hidden=!action;
+$('action').showModal();
+}
+$('confirm').onclick=()=>{ $('action').close();confirmed?.(); };
+$('save').onclick=()=>{
+const data = profileData();
+if (!data) return document.querySelector('input[aria-invalid=true]')?.focus();
+if (!$('savings').checkValidity()) {
+$('cash').open=true;
+return $('savings').reportValidity();
+}
+if (showingCosts && !current) return $('price').focus();
+const price=read('price');
+const values={...data,settings,price:!automaticPrice && valid('price',price) && price>=data.down ? price : null,
+savings:read('savings'),view:showingCosts?'costs':'power',example:exampleMode};
+promptAction('Save on this device?', 'This saves financial details in this browser and replaces any previous brief. Anyone using this browser profile can reopen it. Reset removes this copy.', 'Save brief',()=>{
+try{
+localStorage.setItem(storeKey,JSON.stringify(values));
+saved=true;
+describe();
+}catch{ promptAction('Storage unavailable','Your figures are still open. Use Print to keep a copy.','',null); }
+});
+};
+$('reset').onclick=()=>promptAction('Reset your brief?', 'This removes the saved brief from this browser and restores the example numbers.', 'Reset brief',()=>{
+try { localStorage.removeItem(storeKey); }
+catch { promptAction('Storage unavailable','The example is restored, but this browser could not confirm removal of a saved brief.','',null); }
+settings={...defaults};saved=false;exampleMode=true;
+$('savings').setCustomValidity('');$('savings').removeAttribute('aria-invalid');$('savings-error').hidden=true;
+loadValues(example);$('cash').open=false;describe();switchView(false);
+});
+if (!restore()) loadValues(example);
+describe();
+render();
+return switchView;
+})();
+}
+})();
+</script>
+  <!--  TOR Buyer’s Brief / end  -->
 </body>
 </html>

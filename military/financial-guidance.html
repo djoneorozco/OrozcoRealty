@@ -1,4 +1,4 @@
-<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Tue Dec 15 2026 05:19:35 GMT+0000 (Coordinated Universal Time)  -->
+<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Fri Dec 18 2026 05:14:09 GMT+0000 (Coordinated Universal Time)  -->
 <html data-wf-page="6a226abb1ebd72967e751acf" data-wf-site="691facbe35fbba00c096f2b7" lang="en">
 <head>
   <meta charset="utf-8">
@@ -261,7 +261,7 @@ document.addEventListener("DOMContentLoaded",function(){const link=document.getE
                   <div class="navbar-two-arrow-wrapper overflow-hidden"><img src="../images/Arrow.svg" loading="lazy" width="32" height="22" alt="Icon" data-w-id="0edde9e3-bead-6241-9093-eeab406f3284" class="navbar-two-arrow blog-arrow"></div>
                 </div>
                 <div data-w-id="0edde9e3-bead-6241-9093-eeab406f3285" class="w-layout-hflex navbar-two-menu-items">
-                  <a href="/military/support" class="tor-main-menu-destination w-inline-block">
+                  <a href="/military/air-force" class="tor-main-menu-destination w-inline-block">
                     <div data-w-id="0edde9e3-bead-6241-9093-eeab406f3287" class="menu-big-text pages-text">Military</div>
                     <div class="navbar-two-arrow-wrapper overflow-hidden"><img src="../images/Arrow.svg" loading="lazy" width="32" height="22" alt="Icon" data-w-id="0edde9e3-bead-6241-9093-eeab406f328a" class="navbar-two-arrow pages-arrow"></div>
                   </a>
@@ -279,10 +279,10 @@ document.addEventListener("DOMContentLoaded",function(){const link=document.getE
                 <div data-w-id="0edde9e3-bead-6241-9093-eeab406f3296" class="w-layout-vflex sub-menu portfolio-sub-menu">
                   <a href="../about-us.html" class="sub-menu-text">About TheOrozcoRealty</a>
                   <a href="../resources-page.html" class="sub-menu-text">Information Center</a>
-                  <a href="/utilities/contact-orozco-realty" class="sub-menu-text">Contact Us</a>
+                  <a href="/contact-us/contact-us" class="sub-menu-text">Contact Us</a>
                 </div>
                 <div data-w-id="0edde9e3-bead-6241-9093-eeab406f329d" class="w-layout-vflex sub-menu blog-menu">
-                  <a href="/military/pcs-support#pcs1-find" class="sub-menu-text">BAH &amp; Base Pay</a>
+                  <a href="/military/air-force-pcs-support#pcs1-find" class="sub-menu-text">BAH &amp; Base Pay</a>
                   <a href="https://thewing.netlify.app/Retirement-Calculator/" class="sub-menu-text">Retirement Calculator</a>
                   <a href="https://thewing.netlify.app/VA-Calculator/?amy=tor" class="sub-menu-text">VA Calculator</a>
                 </div>
@@ -298,14 +298,14 @@ document.addEventListener("DOMContentLoaded",function(){const link=document.getE
                 <div data-w-id="0edde9e3-bead-6241-9093-eeab406f32b0" class="w-layout-hflex military">
                   <div class="w-layout-vflex sub-menu">
                     <a href="../military/pcs-support.html" class="sub-menu-text">PCS Support</a>
-                    <a href="/buy/financial-guidance" class="sub-menu-text">Mortgage Guidance</a>
+                    <a href="/buy/financial-support" class="sub-menu-text">Mortgage Guidance</a>
                     <a href="../military/va-homebuying-guide.html" class="sub-menu-text">VA Home Loan Overview</a>
                   </div>
                   <div class="w-layout-vflex sub-menu">
-                    <a href="/military/pcs-support#pcs1-find" class="sub-menu-text">BAH Calculator</a>
-                    <a href="/military/pcs-support#pcs1-find" class="sub-menu-text">PCS-Snapshot</a>
-                    <a href="/military/pcs-support#pcs1-move" class="sub-menu-text">PCS Calculator</a>
-                    <a href="/military/pcs-support#pcsmap-trigger" class="sub-menu-text">U.S. Base Map</a>
+                    <a href="/military/air-force-pcs-support#pcs1-find" class="sub-menu-text">BAH Calculator</a>
+                    <a href="/military/air-force-pcs-support#pcs1-find" class="sub-menu-text">PCS-Snapshot</a>
+                    <a href="/military/air-force-pcs-support#pcs1-move" class="sub-menu-text">PCS Calculator</a>
+                    <a href="/military/air-force-pcs-support#pcsmap-trigger" class="sub-menu-text">U.S. Base Map</a>
                     <a href="../military/va-homebuying-guide.html" class="sub-menu-text">VA Home Loan Education</a>
                   </div>
                 </div>
@@ -2199,7 +2199,7 @@ body:has(#pcsu-financial-header[data-menu-open="true"]) .badges,
   let h=a.getAttribute('href');
   if(h==='/military/air-force')a.setAttribute('href','/military/support');
   if(h.startsWith('/military/air-force-pcs-support'))a.setAttribute('href',h.replace('/military/air-force-pcs-support','/military/pcs-support'));
-  if(h==='/contact-us/contact-us')a.setAttribute('href','/utilities/contact-orozco-realty');
+  if(h==='/contact-us/contact-us')a.setAttribute('href','/contact-orozco-realty');
  });
  document.querySelectorAll('.pcsu26-primary-5').forEach(a=>a.href='https://pcs-united-com.webflow.io/air-force-pcs-planning');
  const bah=[...document.querySelectorAll('#pcsu-reveal-footer a')].find(a=>a.textContent.replace(/\s+/g,' ').trim()==='BAH Calculator');
