@@ -3,6 +3,11 @@
   "version": "1.0.0",
   "type": "commonjs",
   "main": "netlify/functions/summarize.js",
+  "scripts": {
+    "webflow:import": "python3 scripts/webflow.py import",
+    "webflow:prepare": "python3 scripts/webflow.py prepare",
+    "webflow:check": "python3 scripts/webflow.py check"
+  },
   "dependencies": {
     "@netlify/blobs": "^8.1.0",
     "@netlify/functions": "^2.7.0",

@@ -1,0 +1,7 @@
+#!/bin/sh
+# Inspect exactly what will be committed. Never add unstaged edits.
+set -eu
+if ! python3 scripts/webflow.py staged; then
+  echo "Check the errors above. After a manual Webflow copy, run npm run webflow:prepare, review the changes and stage the repaired files." >&2
+  exit 1
+fi
