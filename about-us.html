@@ -1,4 +1,4 @@
-<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Fri Dec 18 2026 05:14:09 GMT+0000 (Coordinated Universal Time)  -->
+<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Tue Dec 22 2026 04:38:27 GMT+0000 (Coordinated Universal Time)  -->
 <html data-wf-page="691facbf35fbba00c096f3f4" data-wf-site="691facbe35fbba00c096f2b7" lang="en">
 <head>
   <meta charset="utf-8">
@@ -57,7 +57,7 @@
    Clip each layer to its own scrolling region. Do not transform these wrappers. */
 @media screen and (max-width:991px) {
   html[data-wf-page="691facbf35fbba00c096f3f4"] .introbackdrop .orozcohistory.torhistory,
-  html[data-wf-page="691facbf35fbba00c096f3f4"] .about-half-wrapper {
+  html[data-wf-page="691facbf35fbba00c096f3f4"] body>.about-half-wrapper {
     position:relative;
     isolation:isolate;
     -webkit-clip-path:inset(0);
@@ -66,7 +66,7 @@
     background-attachment:scroll;
   }
   html[data-wf-page="691facbf35fbba00c096f3f4"] .introbackdrop .orozcohistory.torhistory::before,
-  html[data-wf-page="691facbf35fbba00c096f3f4"] .about-half-wrapper::before {
+  html[data-wf-page="691facbf35fbba00c096f3f4"] body>.about-half-wrapper::before {
     content:"";
     position:fixed;
     top:0;
@@ -83,6 +83,23 @@
   }
   html[data-wf-page="691facbf35fbba00c096f3f4"] .introbackdrop .orozcohistory.torhistory::before {
     background-image:linear-gradient(#1b1b1b99,#1b1b1b99),url("https://cdn.prod.website-files.com/691facbe35fbba00c096f2b7/691fadf299fcf3b7e42ae78f_cadde6b11c41871bcfcaa77aebe5fbb7_a-modern-living-room-with-a-large-window-p-800.png");
+  }
+}
+</style>
+  <style id="tor-about-animated-crests">
+/* Keep each Webflow background as the image source, including its gradient.
+   On mobile, paint it on a clipped viewport layer for the fixed backdrop. */
+@media screen and (max-width:991px) {
+  html[data-wf-page="691facbf35fbba00c096f3f4"] body>.tor-logo-backdrop>.logo-backdrop.torhistory, html[data-wf-page="691facbf35fbba00c096f3f4"] body>.our-story .about-half-wrapper {
+    position:relative;isolation:isolate;
+    -webkit-clip-path:inset(0);clip-path:inset(0);
+    background-size:0 0;background-attachment:scroll;
+  }
+  html[data-wf-page="691facbf35fbba00c096f3f4"] body>.tor-logo-backdrop>.logo-backdrop.torhistory::before, html[data-wf-page="691facbf35fbba00c096f3f4"] body>.our-story .about-half-wrapper::before {
+    content:"";position:fixed;top:0;left:0;right:0;
+    height:100vh;height:100lvh;z-index:-1;pointer-events:none;
+    background-image:inherit;background-position:50% 50%;
+    background-repeat:no-repeat;background-size:cover;
   }
 }
 </style>
@@ -168,6 +185,74 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('.realtor-bios .image-wrap.tabs > img[srcset]').forEach(function(img){
     img.sizes='auto, (max-width: 600px) 92vw, (max-width: 767px) 540px, (max-width: 1279px) 52vw, 700px';
   });
+});
+</script>
+  <script id="tor-about-profile-format">
+/* Preserve editable native heading text. Keep the background above the post grid. */
+document.addEventListener('DOMContentLoaded',function(){
+ const root=document.querySelector('.about-us-title');
+ if(!root||document.documentElement.classList.contains('wf-design-mode'))return;
+ function accent(selector,words){
+   const title=root.querySelector(selector);
+   if(!title||title.children.length)return;
+   const match=title.textContent.trim().match(words);
+   if(!match)return;
+   const em=document.createElement('em');em.textContent=match[2];
+   title.replaceChildren(document.createTextNode(match[1]+' '),em)
+ }
+ accent('.reviews-image .heading-62',/^(Our)\s+(History)$/i);
+ accent('.section-257 .centered-21',/^(Meet the)\s+(Orozco\s+Family)$/i);
+ const measure=()=>{
+   const bio=root.querySelector('.realtor-bios .w--tab-active .realtor-bio');
+   if(!bio||!bio.offsetHeight)return;
+   const end=bio.getBoundingClientRect().bottom-root.getBoundingClientRect().top;
+   root.style.setProperty('--tor-ab-end',Math.round(end)+'px');
+ };
+ measure();
+ if('ResizeObserver' in window){
+   const observer=new ResizeObserver(measure);
+   root.querySelectorAll('.realtor-bio,.section-257,.reviews-image,.tabs-menu-5,.title-wrapper-16').forEach(n=>observer.observe(n));
+   observer.observe(root)
+ }
+ window.addEventListener('resize',measure,{passive:true});
+ document.fonts.ready.then(measure)
+});
+</script>
+  <script id="tor-about-crest-entry">
+/* Start the existing seven-second SVG loop as each backdrop enters view.
+   Leave Webflow's original background in place if the asset changes or cannot be read. */
+document.addEventListener('DOMContentLoaded',function(){
+  if(!('IntersectionObserver' in window)||document.documentElement.classList.contains('wf-design-mode'))return;
+  const sections=document.querySelectorAll('body>.tor-logo-backdrop>.logo-backdrop.torhistory,body>.our-story .about-half-wrapper');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const files=new Map();
+  for(const section of sections){
+    const bg=getComputedStyle(section).backgroundImage;
+    const src=bg.match(/url\("(https:\/\/cdn\.prod\.website-files\.com\/691facbe35fbba00c096f2b7\/[^"]*_Logo\.svg(?:\?[^"]*)?)"\)/)?.[1];
+    if(!src)continue;
+    let active=false,previous=null,pass=0;
+    const observer=new IntersectionObserver(async entries=>{
+      const entry=entries[entries.length-1];
+      if(!entry.isIntersecting){active=false;pass++;return}
+      if(active||entry.intersectionRatio<0.18||reduced.matches)return;
+      active=true;
+      const serial=++pass;
+      if(!files.has(src))files.set(src,fetch(src,{cache:'force-cache'}).then(res=>res.ok?res.blob():null).catch(()=>null));
+      const file=await files.get(src);
+      if(!file||!file.type.startsWith('image/svg+xml')||serial!==pass||reduced.matches)return;
+      const next=URL.createObjectURL(file);
+      const preview=new Image();
+      preview.onload=()=>{
+        if(serial!==pass||reduced.matches){URL.revokeObjectURL(next);return}
+        section.style.backgroundImage=bg.replace(src,next);
+        if(previous)URL.revokeObjectURL(previous);
+        previous=next;
+      };
+      preview.onerror=()=>URL.revokeObjectURL(next);
+      preview.src=next;
+    },{threshold:[0,0.18]});
+    observer.observe(section);
+  }
 });
 </script>
 </head>
@@ -296,8 +381,208 @@ document.addEventListener('DOMContentLoaded',function(){
     </div>
   </header>
   <section id="tl-journey" data-tor-node="n42" class="about-us-title">
+    <div class="w-embed">
+      <style id="tor-about-history-family">
+/* About Us only. History and native family profiles. */
+@font-face{font-family:"TOR About Cormorant";font-style:normal;font-weight:400;font-display:swap;src:url("https://cdn.prod.website-files.com/691facbe35fbba00c096f2b7/fonts/6b2931ccf99cdc87d588741e-TOR-Cormorant-Regular.ttf") format("truetype")}
+@font-face{font-family:"TOR About Cormorant";font-style:italic;font-weight:400;font-display:swap;src:url("https://cdn.prod.website-files.com/691facbe35fbba00c096f2b7/fonts/6b2931cdb69d3b4cb217d2f9-TOR-Cormorant-Italic.ttf") format("truetype")}
+.w-embed:has(>style#tor-about-history-family){display:none!important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title>.title-wrapper-16{margin:auto !important;max-width:none !important;width:100% !important;height:auto !important;opacity:1!important;transform:none!important;padding:0 0 28px !important;background:transparent !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .heading-245{font:500 11px/1.5 var(--tor-ab-caps) !important;color:var(--tor-ab-gold) !important;letter-spacing:.32em !important;margin:0 !important;text-align:center !important;white-space:normal !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .seperator-wrapper-2{margin:12px auto 0 !important;width:438px !important;height:auto !important;padding:0 !important;gap:22px !important;justify-content:center !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .seperator-wrapper-2 img{height:52px !important;max-height:none !important;max-width:none !important;width:104px !important;object-fit:contain !important;filter:brightness(1.7) saturate(.63) !important;opacity:1!important;transform:none!important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .line-separator{opacity:1!important;transform:none!important;background:linear-gradient(90deg,#dca76300,#dca763a6) !important;width:120px !important;height:1px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .line-separator:last-child{background:linear-gradient(90deg,#dca763a6,#dca76300) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image{width:87% !important;max-width:1432px !important;min-height:0 !important;height:583px !important;margin:0 auto !important;position:relative !important;border-radius:19px !important;background-position:50% 50% !important;background-size:cover !important;isolation:isolate !important;display:grid !important;place-items:center !important;box-shadow:0 20px 55px #0008,0 0 0 1px #c99a5d5c !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image:before{content:"" !important;position:absolute !important;inset:0 !important;background:radial-gradient(ellipse 48% 74% at 50% 48%,#0d0906ed 0%,#100b07ca 42%,#08070520 92%),linear-gradient(#07060524,transparent 35%,#0907052e 65%,#090705ba) !important;z-index:-1 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image:after{content:"" !important;position:absolute !important;inset:12px !important;border-radius:11px !important;border:1px solid #f2cb873f !important;pointer-events:none !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .slider-testimonial{width:100% !important;max-width:none !important;margin:0 !important;height:auto!important;opacity:1!important;transform:none!important;display:flex !important;flex-direction:column !important;align-items:center !important;gap:30px !important;background:transparent !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image :is(.mask-testimonial,.slide,.testimonial-text-wrapper-2){width:100% !important;max-width:none !important;height:auto!important;padding:0 !important;margin:0 !important;overflow:visible !important;background:transparent !important;text-align:center !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .mask-testimonial{display:block !important;white-space:normal !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .slide{display:block !important;transform:none!important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .space-large-5,html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .testimonial-image-wrapper-3,html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .w-slider-nav,html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .w-slider-arrow-left,html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .w-slider-arrow-right{display:none !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .heading-62{font:400 93px/1 var(--tor-ab-title) !important;letter-spacing:-.055em !important;color:var(--tor-ab-paper) !important;margin:0 0 23px !important;text-transform:none !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title em{font-family:var(--tor-ab-title) !important;color:var(--tor-ab-gold) !important;font-weight:400 !important;font-style:italic !important;letter-spacing:-.046em !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .max-width-36rem-5{max-width:655px !important;padding:0 !important;margin:0 auto !important;position:static !important;letter-spacing:.002em !important;font:400 22px/1.55 var(--tor-ab-sans) !important;color:#f7eee0 !important;text-wrap:balance !important;text-shadow:0 1px 10px #0009 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .code-embed-101,html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image #tor-meet-elena-cta{width:auto!important;display:flex!important;margin:0!important;padding:0!important;background:none!important;justify-content:center !important;align-items:center !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image #tor-meet-elena-cta #tor-meet-elena-link{display:flex!important;align-items:center!important;justify-content:center!important;padding:5px 22px 5px 6px!important;gap:14px!important;width:auto!important;max-width:none!important;border-radius:50px!important;background:#100d0baa!important;border:1px solid #dbb578a1!important;height:60px!important;box-shadow:0 6px 28px #0004!important;color:#fff3dc!important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title #tor-meet-elena-link:before{display:none!important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image #tor-meet-elena-link .tor-meet-elena-icon{background:linear-gradient(120deg,#bd8840,#ffe1a3,#d8a45e)!important;border:0!important;display:grid!important;place-items:center!important;border-radius:50%!important;width:46px!important;height:46px!important;flex:0 0 46px!important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image #tor-meet-elena-link .tor-meet-elena-icon:before{content:'' !important;display:block !important;border-left:12px solid #2b1a0e !important;border-top:8px solid transparent !important;border-bottom:8px solid transparent !important;margin-left:3px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image #tor-meet-elena-link .tor-meet-elena-text{font:500 17px/1 var(--tor-ab-sans)!important;letter-spacing:0!important;color:#fff5e4!important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image #tor-meet-elena-link .tor-meet-elena-arrow{font:400 14px/1 var(--tor-ab-sans)!important;display:block!important;color:var(--tor-ab-gold)!important;padding-left:14px!important;border-left:1px solid #deb77466!important;opacity:1!important;transform:none!important;width:auto!important;height:auto!important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .section-257{background:transparent !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .section-257{padding:88px 0 0 !important;display:flex !important;flex-direction:column !important;gap:13px !important;align-items:center !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .section-257 .centered-21{font:400 79px/1.06 var(--tor-ab-title) !important;color:var(--tor-ab-paper) !important;margin:0 !important;letter-spacing:-.05em !important;text-transform:none !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .section-257 .description-max-width-25{max-width:720px !important;text-wrap:balance !important;margin:0 auto !important;font:400 20px/1.48 var(--tor-ab-sans) !important;letter-spacing:.004em !important;color:#ccc4ba !important;text-transform:none !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tabs-menu-5{position:static !important;margin:0 auto 43px !important;gap:12px !important;display:flex !important;justify-content:center !important;transform:none !important;align-items:center !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tabs-menu-5 .tab-link.h03{font:500 16px/1 var(--tor-ab-sans) !important;letter-spacing:.01em !important;background:#171512 !important;color:#f3e4cb !important;border:1px solid var(--tor-ab-line) !important;padding:15px 32px !important;border-radius:40px !important;height:auto !important;margin:0 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tabs-menu-5 .tab-link.h03.w--current{border-color:transparent !important;color:#221609 !important;background:linear-gradient(112deg,#cfa566,#f6da9f 55%,#d7ad6f) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tabs-menu-5 .tab-link div{font:inherit !important;color:inherit !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .realtor-bio{width:100% !important;grid-template-columns:47% 45% !important;gap:8% !important;align-items:center !important;margin:0 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .image-wrap.tabs{width:100% !important;height:555px !important;overflow:hidden !important;border-radius:10px !important;position:relative !important;background:#3b3530 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .image-wrap.tabs>img{width:100% !important;height:100% !important;object-fit:cover !important;object-position:50% 16% !important;filter:sepia(.18) saturate(.83) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .image-wrap.tabs:after{content:"" !important;position:absolute !important;inset:12px !important;border:1px solid #ffe5b677 !important;border-radius:4px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .image-content{opacity:0!important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tabs-wrap.h03,html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tabs-text-wrap.h03{padding:0 !important;margin:0 !important;width:100% !important;max-width:none !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio{margin:0 !important;width:100% !important;max-width:none !important;color:var(--tor-ab-paper) !important;font-family:var(--tor-ab-sans) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio h2{font:400 76px/1.08 var(--tor-ab-title) !important;margin:19px 0 24px !important;letter-spacing:-.05em !important;color:var(--tor-ab-paper) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio h2 span{color:var(--tor-ab-gold) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-kicker{font:600 11px/1.5 var(--tor-ab-caps) !important;color:var(--tor-ab-gold) !important;letter-spacing:.19em !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-tabs{gap:44px !important;justify-content:start !important;margin-bottom:21px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-tabs button{font:500 17px/1 var(--tor-ab-sans) !important;width:auto !important;flex:none !important;padding-bottom:16px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio p{font:400 20px/1.52 var(--tor-ab-sans) !important;color:#ddd4c7 !important;letter-spacing:.003em !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-sign{font-size:59px !important;line-height:1.15 !important;color:var(--tor-ab-gold) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-more{font-size:16px !important;color:var(--tor-ab-gold) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-cta{font:600 16px var(--tor-ab-sans) !important;background:linear-gradient(115deg,#ca9c57,#f7dca5 52%,#d4a766) !important}
+@media(max-width:600px){
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .heading-245{font-size:9px !important;letter-spacing:.19em !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .seperator-wrapper-2{width:84% !important;gap:14px !important;margin-top:10px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .seperator-wrapper-2 img{width:76px !important;height:38px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title>.title-wrapper-16{padding-bottom:24px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image{height:572px !important;width:91.5% !important;border-radius:14px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image:after{inset:7px !important;border-radius:9px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image:before{background:linear-gradient(#08050370,#0e0906d9 24%,#0c0806cf 75%,#100b06a3) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .slider-testimonial{gap:25px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .heading-62{font-size:55px !important;margin-bottom:18px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .max-width-36rem-5{max-width:85% !important;font-size:17.5px !important;line-height:1.52 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image #tor-meet-elena-cta #tor-meet-elena-link{height:53px!important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image #tor-meet-elena-link .tor-meet-elena-text{font-size:16px!important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image #tor-meet-elena-link .tor-meet-elena-icon{width:39px!important;height:39px!important;flex-basis:39px!important}
+}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image{display:flex !important;align-items:center !important;justify-content:center !important;outline:1px solid #d5ad7452 !important;outline-offset:-11px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image.w-container:before{display:block !important;z-index:0 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image.w-container:after{display:none !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .slider-testimonial{z-index:1 !important;position:relative !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .heading-245{position:static !important;top:auto !important;left:auto !important;width:100% !important;height:auto !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .title-wrapper-16 .seperator-wrapper-2{display:flex !important;opacity:1 !important;position:relative !important;top:auto !important;bottom:auto !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tabs-h03-2{gap:0 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .image-content.right-side-copy{opacity:1 !important;inset:auto 0 0 !important;width:100% !important;height:175px !important;padding:0 0 31px !important;display:flex !important;align-items:end !important;justify-content:center !important;background:linear-gradient(transparent,rgba(10,7,4,.93)) !important;backdrop-filter:none !important;transform:none !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .image-content .inside-image,html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .image-content .image-block{background:transparent !important;backdrop-filter:none !important;width:100% !important;padding:0 !important;text-align:center !important;margin:0 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .inside-image h3{font:400 34px/1.1 var(--tor-ab-title) !important;letter-spacing:-.02em !important;color:var(--tor-ab-paper) !important;margin:0 !important;text-align:center !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .inside-image h6{font:500 10px/1.3 var(--tor-ab-caps) !important;letter-spacing:.2em !important;margin:9px 0 0 !important;color:var(--tor-ab-gold) !important;text-align:center !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .tor-signature-bio h2 span{font:italic 400 76px/1.08 var(--tor-ab-title) !important}
+@media(max-width:600px){
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title>.title-wrapper-16{position:static !important;display:flex !important;flex-direction:column !important;align-items:center !important;gap:8px !important;min-height:0 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .heading-245{margin:0 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .title-wrapper-16 .seperator-wrapper-2{margin:0 auto !important;height:38px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image{max-width:91.5% !important;min-width:0 !important;margin:0 auto !important;align-self:center !important;left:auto !important;right:auto !important;top:auto !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .slider-testimonial{width:100% !important;padding:0 !important;align-self:center !important;top:auto !important;inset:auto !important;height:auto !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .testimonial-text-wrapper-2{position:static !important}
+}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image{transform:none !important;outline-offset:-10px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .slider-testimonial{min-height:0 !important;justify-content:center !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image.w-container:before{background:radial-gradient(ellipse 39% 68% at 50% 50%,#0d0906dc 0%,#100b07aa 58%,#08070508 98%),linear-gradient(#0706050d,transparent 35%,#0907050a 68%,#09070585) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .heading-62{margin-bottom:19px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .max-width-36rem-5{max-width:675px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .image-content .inside-image{border:0 !important;box-shadow:none !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tabs-h03-2{inset:auto !important;transform:none !important}
+@media(max-width:600px){
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image{height:584px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image.w-container:before{background:linear-gradient(#0805033d,#0e0906d9 25%,#0c0806cf 75%,#100b064b) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .slider-testimonial{min-height:0 !important;justify-content:center !important;gap:30px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .testimonial-text-wrapper-2{display:block !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .max-width-36rem-5{max-width:83% !important;font-size:17px !important;line-height:1.54 !important}
+}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title{
+ --tor-ab-title:"TOR About Cormorant",Georgia,serif !important;
+ --tor-ab-sans:Barlow,sans-serif !important;--tor-ab-caps:Montserrat,sans-serif !important;
+ --tor-ab-paper:#fff7e9 !important;--tor-ab-gold:#edc78b !important;--tor-ab-line:#b99a6a61 !important;
+ padding-top:135px !important;position:relative !important;isolation:isolate !important
+}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title::before{content:"" !important;position:absolute !important;inset:0 0 auto !important;z-index:-1 !important;pointer-events:none !important;height:var(--tor-ab-end,100%) !important;background:linear-gradient(to top,#0b0a09 0%,transparent 68%),radial-gradient(ellipse 75% 520px at 50% 300px,#282118 0%,#12100d 53%,#0b0a09 100%) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title>.title-wrapper-16 .heading-245{overflow-wrap:anywhere !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title>.reviews-image{width:min(87vw,1432px) !important;height:auto !important;min-height:583px !important;padding-block:62px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .slider-testimonial{height:auto !important;display:flex !important;overflow:visible !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .testimonial-text-wrapper-2{display:block !important;min-height:0 !important;padding:0 18px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .heading-62,html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .section-257 h2{color:var(--tor-ab-paper) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image #tor-meet-elena-cta{flex-direction:column !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image #tor-meet-elena-link.tor-story-chat .tor-meet-elena-arrow{display:none !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image #tor-meet-elena-link.tor-story-chat .tor-meet-elena-icon:before{border:0 !important;content:"✦" !important;color:#241c0d !important;margin:0 !important;font-size:23px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image #tor-meet-elena-cta #tor-meet-elena-link:hover{border-color:#f9ce8e !important;box-shadow:0 0 25px #b88c483d !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image #tor-meet-elena-link:focus-visible,html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tabs-menu-5 a:focus-visible{outline:2px solid #ffd797 !important;outline-offset:4px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .section-257{margin:0 auto !important;text-align:center !important;padding:88px 0 0 !important;height:auto !important;color:var(--tor-ab-paper) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .black-bg-wrap-2:has(>.realtor-bios){padding-top:28px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tabs-h03-2{margin-top:0 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tabs-menu-5{flex-wrap:wrap !important;row-gap:10px !important;max-width:100% !important;width:auto !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tabs-menu-5 .tab-link.h03:hover{border-color:var(--tor-ab-gold) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tabs-content-5{margin-top:0 !important;overflow:visible !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .realtor-bio{width:min(89vw,1280px) !important;position:relative !important;left:50% !important;transform:translateX(-50%) !important;display:grid !important;grid-template-columns:minmax(0,47fr) minmax(0,45fr) !important;column-gap:8% !important;row-gap:0 !important;padding:0 0 40px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio h2,html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio h2 span{font-size:clamp(48px,5.25vw,76px) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-tabs{gap:clamp(14px,3vw,44px) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-panels{display:block !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio [role=tabpanel][aria-hidden=true]{display:none !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-bottom{gap:12px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-direct{overflow-wrap:anywhere !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .image-wrap.tabs{height:auto !important;aspect-ratio:1.084/1 !important;align-self:center !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .image-content.right-side-copy{pointer-events:none !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .image-content .inside-image{border:0 !important;box-shadow:none !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-cta:hover{filter:brightness(1.1) !important}
+@media(max-width:1279px){
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title>.reviews-image{min-height:540px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .realtor-bio{column-gap:6% !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .image-wrap.tabs{aspect-ratio:1/1.09 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio p{font-size:18px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-sign{font-size:49px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-cta{gap:13px !important;padding:12px 16px !important}
+}
+@media(max-width:991px){
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title{padding-top:250px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .section-257 .centered-21{font-size:clamp(47px,7.3vw,70px) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .section-257 .description-max-width-25{font-size:18px !important;max-width:90% !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .heading-62{font-size:76px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .max-width-36rem-5{font-size:19px !important;max-width:min(570px,90%) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-tabs button{font-size:15px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .realtor-bio{column-gap:5% !important;width:92vw !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio p{font-size:17px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-cta{font-size:14px !important;padding:10px 12px !important;gap:8px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-location{font-size:12px !important}
+}
+@media(max-width:767px){
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .realtor-bio{grid-template-columns:minmax(0,1fr) !important;width:min(89vw,520px) !important;row-gap:35px !important;padding-bottom:35px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .image-wrap.tabs{aspect-ratio:1/1.04 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .section-257{padding-top:67px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .section-257 .centered-21{max-width:100% !important;text-wrap:balance !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .section-257 .description-max-width-25{max-width:100% !important;font-size:17px !important;line-height:1.48 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .black-bg-wrap-2:has(>.realtor-bios){padding-top:23px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tabs-menu-5{gap:6px !important;justify-content:center !important;width:100% !important;margin:0 auto 26px !important;flex-wrap:nowrap !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tabs-menu-5 .tab-link.h03{font-size:clamp(12px,3.45vw,16px) !important;padding:10px clamp(6px,2vw,16px) !important;min-width:0 !important;min-height:44px !important;white-space:nowrap !important;flex:1 1 auto !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-tabs{justify-content:space-between !important;gap:6px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-sign{font-size:46px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio .tr-kicker{font-size:10px !important;letter-spacing:.12em !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio h2,html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio h2 span{font-size:clamp(41px,12.3vw,62px) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tor-signature-bio h2{margin:14px 0 18px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .inside-image h3{font-size:29px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .image-content.right-side-copy{height:128px !important;padding-bottom:26px !important}
+}
+@media(max-width:600px){
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title{padding-top:246px !important;padding-inline:0 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .section-257{padding-inline:6% !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .title-wrapper-16 .heading-245{padding:0 6px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title>.reviews-image{min-height:584px !important;width:91.5vw !important;padding-block:62px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .testimonial-text-wrapper-2{padding:0 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .heading-62{font-size:clamp(44px,14.1vw,64px) !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .max-width-36rem-5{max-width:83% !important;font-size:17px !important;line-height:1.54 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image .slider-testimonial{gap:30px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .reviews-image #tor-meet-elena-link .tor-meet-elena-text{font-size:16px !important}
+}
+@media(max-width:479px){html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title{padding-top:145px !important;margin-top:0 !important}}
+@media(max-width:360px){html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tabs-menu-5 .tab-link.h03{font-size:12px !important;padding:8px 5px !important}}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .realtor-3 .tab-pane-bg-wrap-2{display:block !important;width:100% !important;padding:0 !important}
+@media(max-width:600px){
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title>.black-bg-wrap-2:has(>.realtor-bios){margin-inline:20px !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-bios .tabs-menu-5{width:calc(100% + 40px) !important;max-width:none !important;margin-inline:-20px !important}
+}
+/* Josue Orozco | Real estate ecosystem */
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title:has(.realtor-1.w--tab-active)::before{height:100%!important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-1>.platforms-link-copy{position:relative !important;width:min(89vw,1280px) !important;left:50% !important;transform:translateX(-50%) !important;margin:0 !important;max-width:none !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-1>.platforms-link-copy{padding:clamp(36px,4vw,62px) 0 12px !important;border-top:1px solid #a8895759 !important;text-align:center !important;color:#f8ddb0 !important;font:500 clamp(36px,4.3vw,69px)/1.06 var(--tor-ab-title) !important;letter-spacing:-.035em !important;text-wrap:balance !important;text-decoration:none !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-1>.platforms-link-copy:hover{color:#fff7e9 !important}
+html[data-wf-page="691facbf35fbba00c096f3f4"] .about-us-title .realtor-1>.platforms-link-copy+div:not(.blog-grid-block-2){width:min(89vw,740px) !important;position:relative !important;left:50% !important;transform:translateX(-50%) !important;margin:0 !important;padding:4px 0 clamp(24px,2.5vw,42px) !important;color:#efe5d6 !important;font:400 clamp(17px,1.36vw,21px)/1.5 var(--tor-ab-sans) !important;text-align:center !important;text-wrap:balance !important}
+</style>
+    </div>
     <div class="title-wrapper-16 fade-in-animation">
-      <h6 class="heading-245"> PROUD LEGACY &amp; MODERN TECHNOLLGY</h6>
+      <h6 class="heading-245">PROUD LEGACY &amp; MODERN TECHNOLOGY</h6>
       <div class="seperator-wrapper-2">
         <div data-w-id="83669f86-f541-c4d5-2323-2fc9a507d30f" style="opacity:0" class="line-separator"></div><img class="separator-icon-5" src="images/TOR.png" alt="" style="opacity:0" sizes="(max-width: 1279px) 100px, (max-width: 1439px) 4vw, 126px" data-w-id="83669f86-f541-c4d5-2323-2fc9a507d310" loading="lazy" srcset="images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-500.png 500w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-800.png 800w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1080.png 1080w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1600.png 1600w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2000.png 2000w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2600.png 2600w, images/TOR.png 2851w">
         <div data-w-id="83669f86-f541-c4d5-2323-2fc9a507d311" style="opacity:0" class="line-separator"></div>
@@ -308,7 +593,7 @@ document.addEventListener('DOMContentLoaded',function(){
         <div class="mask-testimonial w-slider-mask">
           <div class="slide w-slide">
             <div class="testimonial-text-wrapper-2">
-              <h3 class="heading-62">Our History</h3>
+              <h3 class="heading-62">Orozco&#x27;s  History</h3>
               <p class="max-width-36rem-5">Our story traces back to Mexico in the 1970s, when “Chabella” Rivera de Orozco began providing housing accommodations to people regardless of their financial circumstances. Her compassion and belief that everyone deserves a place to call home continue to inspire our approach.</p>
             </div>
             <div class="testimonial-image-wrapper-3"></div>
@@ -316,24 +601,12 @@ document.addEventListener('DOMContentLoaded',function(){
         </div>
         <div class="code-embed-101 w-embed w-script"><!--  About Us story. Uses the existing Ask Elena dialog and runtime.  -->
           <div id="tor-meet-elena-cta">
-            <button id="tor-meet-elena-link" class="tor-meet-elena-link" type="button" aria-expanded="false" aria-controls="ae-side-panel" aria-haspopup="dialog" aria-label="Click Here - About Orozco Video">
-              <span class="tor-meet-elena-icon" aria-hidden="true">
-                <svg viewbox="0 0 24 24">
-                  <path d="M5 19V11"></path>
-                  <path d="M10 19V7"></path>
-                  <path d="M15 19V13"></path>
-                  <path d="M20 19V4"></path>
-                </svg>
-              </span>
+            <button id="tor-meet-elena-link" class="tor-meet-elena-link" type="button" aria-expanded="false" aria-controls="ae-side-panel" aria-haspopup="dialog" aria-label="Watch our story">
+              <span class="tor-meet-elena-icon" aria-hidden="true"></span>
               <span class="tor-meet-elena-text">
-                Click Here - About Orozco Video
+                Watch our story
               </span>
-              <span class="tor-meet-elena-arrow" aria-hidden="true">
-                <svg viewbox="0 0 24 24">
-                  <path d="M5 12h13"></path>
-                  <path d="m14 7 5 5-5 5"></path>
-                </svg>
-              </span>
+              <span class="tor-meet-elena-arrow" aria-hidden="true">1:11</span>
             </button>
             <section id="tor-inline-story" hidden="" aria-label="The Orozco Realty — Our Story">
               <video id="tor-inline-story-video" controls="" playsinline="" preload="none" tabindex="0" aria-label="Our Story video">
@@ -651,6 +924,7 @@ document.addEventListener('DOMContentLoaded',function(){
       revealLauncher();
       cta.setAttribute('aria-expanded','false');
       if (!completed) {
+        cta.classList.remove('tor-story-chat');
         label.textContent = original;
         cta.setAttribute('aria-label', original);
         cta.focus({preventScroll:true});
@@ -681,6 +955,7 @@ document.addEventListener('DOMContentLoaded',function(){
     }
     window.clearTimeout(launcherTimer);
     cta.setAttribute('aria-expanded', 'true');
+    cta.classList.add('tor-story-chat');
     label.textContent = 'Open Ask Elena';
     cta.setAttribute('aria-label', label.textContent);
     panel.scrollTop = 0;
@@ -715,22 +990,127 @@ document.addEventListener('DOMContentLoaded',function(){
     </section>
     <div class="black-bg-wrap-2">
       <div class="realtor-bios">
-        <div data-current="CEO" data-easing="ease-in" data-duration-in="300" data-duration-out="100" class="tabs-h03-2 w-tabs">
+        <div data-current="Realtor #2" data-easing="ease-in" data-duration-in="300" data-duration-out="100" class="tabs-h03-2 w-tabs">
           <div data-w-id="54b9e902-290b-2a81-881d-0f18b2448a28" style="opacity:0;-webkit-transform:translate3d(0, 0, 0) scale3d(0.9, 0.9, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(0.9, 0.9, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(0.9, 0.9, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(0.9, 0.9, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="tabs-menu-5 w-tab-menu">
-            <a data-w-tab="CEO" class="tab-link h03 w-inline-block w-tab-link w--current">
-              <div>CEO | Creator</div>
+            <a data-w-tab="Realtor #2" class="tab-link h03 w-inline-block w-tab-link w--current">
+              <div>Our Eco-System</div>
+            </a>
+            <a data-w-tab="CEO" class="tab-link h03 w-inline-block w-tab-link">
+              <div>Josue Orozco</div>
             </a>
             <a data-w-tab="Realtor #1" class="tab-link h03 w-inline-block w-tab-link">
-              <div>Realtor #1</div>
-            </a>
-            <a data-w-tab="Realtor #2" class="tab-link h03 w-inline-block w-tab-link">
-              <div>Realtor #2</div>
+              <div>Leticia Reyes</div>
             </a>
           </div>
           <div class="tabs-content-5 w-tab-content">
-            <div data-w-tab="CEO" class="realtor-1 w-tab-pane w--tab-active">
+            <div data-w-tab="Realtor #2" class="realtor-3 w-tab-pane w--tab-active">
+              <div class="tab-pane-bg-wrap-2">
+                <a href="utilities/information-page.html" class="platforms-link-copy">Learn More about Our Eco-System on our Information Page.</a>
+                <div class="text-block-65">Josue Orozco created PCSUnited.com and TheWing.ai to help military families plan a move, compare housing costs, and understand their benefits.</div>
+                <div data-w-id="a81a0575-9263-b743-2baa-6595aab06742" style="opacity:0" class="blog-grid-block-2">
+                  <div id="w-node-a81a0575-9263-b743-2baa-6595aab06743-c096f3f4" data-w-id="a81a0575-9263-b743-2baa-6595aab06743" class="primary-glow-wrapper-27 blog-grid-child">
+                    <div class="button-overflow-hidden-13 for--blog">
+                      <div class="full-size-5">
+                        <div class="pedding-stroke-16 big--size full-size-5">
+                          <div class="inside-button-36 none-padding full-size-5 for--blog">
+                            <a href="https://josues-spectacular-site-95839f.webflow.io/post/20-must-follow-graphic-design-blogs" class="x-post-link-3 w-inline-block"><img sizes="(max-width: 479px) 92vw, (max-width: 1279px) 45vw, (max-width: 1439px) 560px, (max-width: 1919px) 39vw, 631px" srcset="images/a8b2c1b020b7332b38db930759c27466_Licencing-Image-p-500.png 500w, images/a8b2c1b020b7332b38db930759c27466_Licencing-Image-p-800.png 800w, images/a8b2c1b020b7332b38db930759c27466_Licencing-Image-p-1080.png 1080w, images/Licencing-Image.png 1341w" alt="Licencing image" src="images/Licencing-Image.png" loading="lazy" class="x-post-photo">
+                              <div class="x-post-overlay">
+                                <div class="x-post-date">July 3, 2024</div>
+                                <h3 class="x-post-title-1">20 Must-Follow Graphic Design Blogs</h3>
+                              </div>
+                            </a>
+                          </div>
+                        </div>
+                        <div class="glow-wrapper stroke for--boxes">
+                          <div class="glow-item left"></div>
+                          <div class="glow-item"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="w-node-a81a0575-9263-b743-2baa-6595aab06752-c096f3f4" data-w-id="a81a0575-9263-b743-2baa-6595aab06752" class="primary-glow-wrapper-27 blog-grid-child">
+                    <div class="button-overflow-hidden-13 for--blog">
+                      <div class="full-size-5">
+                        <div class="pedding-stroke-16 big--size full-size-5">
+                          <div class="inside-button-36 none-padding full-size-5 for--blog">
+                            <a href="https://josues-spectacular-site-95839f.webflow.io/post/designers-who-changed-the-web" class="x-post-link-1 w-inline-block"><img sizes="(max-width: 479px) 92vw, (max-width: 767px) 45vw, 100vw" srcset="images/x-designers-who-changed-the-web-p-500.webp 500w, images/x-designers-who-changed-the-web-p-800.webp 800w, images/x-designers-who-changed-the-web-p-1080.webp 1080w, images/x-designers-who-changed-the-web-p-1600.webp 1600w, images/x-designers-who-changed-the-web-p-2000.webp 2000w, images/x-designers-who-changed-the-web.webp 4096w" alt="" src="images/x-designers-who-changed-the-web.webp" loading="lazy" class="x-post-mobile-photo">
+                              <div class="tor"><img width="Auto" sizes="(max-width: 479px) 100vw, (max-width: 767px) 49vw, (max-width: 991px) 44vw, (max-width: 1439px) 209px, (max-width: 1919px) 15vw, 237px" alt="green plant on white ceramic pot" src="images/Call-to-Action.png" loading="lazy" srcset="images/06b3826d6946fe532fd296776e64137d_green-plant-on-white-ceramic-pot-Square-p-500.png 500w, images/06b3826d6946fe532fd296776e64137d_green-plant-on-white-ceramic-pot-Square-p-800.png 800w, images/06b3826d6946fe532fd296776e64137d_green-plant-on-white-ceramic-pot-Square-p-1080.png 1080w, images/Call-to-Action.png 1119w" class="image-274"></div>
+                            </a>
+                          </div>
+                        </div>
+                        <div class="glow-wrapper stroke for--boxes x-card-orbit">
+                          <div class="x-card-glow-teal"></div>
+                          <div class="x-card-glow-white"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="w-node-a81a0575-9263-b743-2baa-6595aab0675e-c096f3f4" data-w-id="a81a0575-9263-b743-2baa-6595aab0675e" class="primary-glow-wrapper-27 blog-grid-child">
+                    <div class="button-overflow-hidden-13 for--blog">
+                      <div class="full-size-5">
+                        <div class="pedding-stroke-16 big--size full-size-5">
+                          <div class="inside-button-36 none-padding full-size-5 for--blog">
+                            <a href="https://josues-spectacular-site-95839f.webflow.io/post/15-essential-web-development-blogs" class="x-post-link-2 w-inline-block"><img sizes="(max-width: 479px) 92vw, (max-width: 767px) 45vw, 100vw" srcset="images/x-15-essential-web-development-blogs-p-500.webp 500w, images/x-15-essential-web-development-blogs-p-800.webp 800w, images/x-15-essential-web-development-blogs-p-1080.webp 1080w, images/x-15-essential-web-development-blogs-p-1600.webp 1600w, images/x-15-essential-web-development-blogs-p-2000.webp 2000w, images/x-15-essential-web-development-blogs.webp 4096w" alt="" src="images/x-15-essential-web-development-blogs.webp" loading="lazy" class="x-post-mobile-photo">
+                              <div class="tor">
+                                <div class="x-post-date">July 10, 2024</div>
+                                <h3 class="x-post-large-title">15 Essential Web Development Blogs</h3>
+                              </div>
+                            </a>
+                          </div>
+                        </div>
+                        <div class="glow-wrapper stroke for--boxes x-card-orbit">
+                          <div class="x-card-glow-teal"></div>
+                          <div class="x-card-glow-white"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="w-node-a81a0575-9263-b743-2baa-6595aab0676d-c096f3f4" data-w-id="a81a0575-9263-b743-2baa-6595aab0676d" class="primary-glow-wrapper-27 blog-grid-child">
+                    <div class="button-overflow-hidden-13 for--blog">
+                      <div class="full-size-5">
+                        <div class="pedding-stroke-16 big--size full-size-5">
+                          <div class="inside-button-36 none-padding full-size-5 for--blog">
+                            <a href="https://josues-spectacular-site-95839f.webflow.io/post/12-key-digital-marketing-to-follow" class="x-post-link-3 w-inline-block"><img sizes="(max-width: 479px) 92vw, (max-width: 991px) 45vw, (max-width: 1279px) 30vw, (max-width: 1439px) 369px, (max-width: 1919px) 26vw, 416px" srcset="images/c2c3973a6b69384791f470573cd55bfa_VA-p-500.jpg 500w, images/c2c3973a6b69384791f470573cd55bfa_VA-p-800.jpg 800w, images/c2c3973a6b69384791f470573cd55bfa_VA-p-1080.jpg 1080w, images/c2c3973a6b69384791f470573cd55bfa_VA-p-1600.jpg 1600w, images/VA.jpg 1672w" alt="Air Force Disability Rating Calculator. " src="images/VA.jpg" loading="lazy" class="x-post-photo">
+                              <div class="x-post-overlay">
+                                <div class="x-post-date">July 13, 2024</div>
+                                <h3 class="x-post-title-1">12 Key Digital Marketing To Follow</h3>
+                              </div>
+                            </a>
+                          </div>
+                        </div>
+                        <div class="glow-wrapper stroke for--boxes x-card-orbit">
+                          <div class="x-card-glow-teal"></div>
+                          <div class="x-card-glow-white"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="w-node-a81a0575-9263-b743-2baa-6595aab0677c-c096f3f4" data-w-id="a81a0575-9263-b743-2baa-6595aab0677c" class="primary-glow-wrapper-27 blog-grid-child">
+                    <div class="button-overflow-hidden-13 for--blog">
+                      <div class="full-size-5">
+                        <div class="pedding-stroke-16 big--size full-size-5">
+                          <div class="inside-button-36 none-padding full-size-5 for--blog">
+                            <a href="https://josues-spectacular-site-95839f.webflow.io/post/a-guide-to-remote-work-best-practices-and-tools-you-need" class="x-post-link-4 w-inline-block"><img sizes="(max-width: 479px) 92vw, (max-width: 767px) 91vw, 100vw" srcset="images/x-a-guide-to-remote-work-best-practices-and-tools-you-need-p-500.webp 500w, images/x-a-guide-to-remote-work-best-practices-and-tools-you-need-p-800.webp 800w, images/x-a-guide-to-remote-work-best-practices-and-tools-you-need-p-1080.webp 1080w, images/x-a-guide-to-remote-work-best-practices-and-tools-you-need-p-1600.webp 1600w, images/x-a-guide-to-remote-work-best-practices-and-tools-you-need-p-2000.webp 2000w, images/x-a-guide-to-remote-work-best-practices-and-tools-you-need-p-2600.webp 2600w, images/x-a-guide-to-remote-work-best-practices-and-tools-you-need.webp 4096w" alt="" src="images/x-a-guide-to-remote-work-best-practices-and-tools-you-need.webp" loading="lazy" class="x-post-mobile-photo">
+                              <div class="tor">
+                                <div class="x-post-date">February 6, 2025</div>
+                                <h3 class="x-post-title-2">A Guide to Remote Work: Best Practices and Tools You Need</h3>
+                              </div>
+                            </a>
+                          </div>
+                        </div>
+                        <div class="glow-wrapper stroke for--boxes x-card-orbit">
+                          <div class="x-card-glow-teal"></div>
+                          <div class="x-card-glow-white"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div data-w-tab="CEO" class="realtor-1 w-tab-pane">
               <div class="realtor-bio">
-                <div class="image-wrap tabs"><img sizes="(max-width: 767px) 84vw, (max-width: 1279px) 49vw, (max-width: 1439px) 48vw, (max-width: 1919px) 43vw, 691px" srcset="images/4e30c77dd1b337442681af67602513ef_people1-p-500.png 500w, images/4e30c77dd1b337442681af67602513ef_people1-p-800.png 800w, images/4e30c77dd1b337442681af67602513ef_people1-p-1080.png 1080w, images/people1.png 1254w" alt="Schools Coaching Webflow template " src="images/people1.png" loading="lazy">
+                <div class="image-wrap tabs"><img sizes="(max-width: 767px) 92vw, (max-width: 1279px) 51vw, (max-width: 1439px) 616px, (max-width: 1919px) 43vw, 691px" srcset="images/4e30c77dd1b337442681af67602513ef_people1-p-500.png 500w, images/4e30c77dd1b337442681af67602513ef_people1-p-800.png 800w, images/4e30c77dd1b337442681af67602513ef_people1-p-1080.png 1080w, images/people1.png 1254w" alt="Schools Coaching Webflow template " src="images/people1.png" loading="lazy">
                   <div class="image-content right-side-copy">
                     <div class="image-block">
                       <div class="inside-image">
@@ -743,7 +1123,7 @@ document.addEventListener('DOMContentLoaded',function(){
                 <div class="tabs-wrap h03">
                   <div class="tabs-text-wrap h03">
                     <div class="tor-editor-card">
-                      <div class="tor-profile-role">CEO® / Orozco Realty</div>
+                      <div class="tor-profile-role">Founder &amp; CEO / Orozco Realty</div>
                       <h2 class="tor-profile-name">Josue  J. Orozco</h2>
                       <div class="tor-about-panel">
                         <div class="tor-panel-title">About Me</div>
@@ -765,110 +1145,10 @@ document.addEventListener('DOMContentLoaded',function(){
                   </div>
                 </div>
               </div>
-              <a href="utilities/information-page.html" class="platforms-link-copy"> A Real Estate Eco-System, Created by Josue Orozco. <br></a>
-              <div data-w-id="c4bd2c89-85ec-328e-cfb2-bd99c6d101d5" style="opacity:0" class="blog-grid-block-2">
-                <div id="w-node-c4bd2c89-85ec-328e-cfb2-bd99c6d101d6-c096f3f4" data-w-id="c4bd2c89-85ec-328e-cfb2-bd99c6d101d6" class="primary-glow-wrapper-27 blog-grid-child">
-                  <div class="button-overflow-hidden-13 for--blog">
-                    <div class="full-size-5">
-                      <div class="pedding-stroke-16 big--size full-size-5">
-                        <div class="inside-button-36 none-padding full-size-5 for--blog">
-                          <a href="https://josues-spectacular-site-95839f.webflow.io/post/20-must-follow-graphic-design-blogs" class="x-post-link-3 w-inline-block"><img src="images/Licencing-Image.png" loading="lazy" sizes="(max-width: 479px) 83vw, (max-width: 767px) 40vw, (max-width: 991px) 43vw, (max-width: 1439px) 44vw, (max-width: 1919px) 39vw, 631px" srcset="images/a8b2c1b020b7332b38db930759c27466_Licencing-Image-p-500.png 500w, images/a8b2c1b020b7332b38db930759c27466_Licencing-Image-p-800.png 800w, images/a8b2c1b020b7332b38db930759c27466_Licencing-Image-p-1080.png 1080w, images/Licencing-Image.png 1341w" alt="Licencing image" class="x-post-photo">
-                            <div class="x-post-overlay">
-                              <div class="x-post-date">July 3, 2024</div>
-                              <h3 class="x-post-title-1">20 Must-Follow Graphic Design Blogs</h3>
-                            </div>
-                          </a>
-                        </div>
-                      </div>
-                      <div class="glow-wrapper stroke for--boxes">
-                        <div class="glow-item left"></div>
-                        <div class="glow-item"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div id="w-node-c4bd2c89-85ec-328e-cfb2-bd99c6d101e5-c096f3f4" data-w-id="c4bd2c89-85ec-328e-cfb2-bd99c6d101e5" class="primary-glow-wrapper-27 blog-grid-child">
-                  <div class="button-overflow-hidden-13 for--blog">
-                    <div class="full-size-5">
-                      <div class="pedding-stroke-16 big--size full-size-5">
-                        <div class="inside-button-36 none-padding full-size-5 for--blog">
-                          <a href="https://josues-spectacular-site-95839f.webflow.io/post/designers-who-changed-the-web" class="x-post-link-1 w-inline-block"><img src="images/x-designers-who-changed-the-web.webp" loading="lazy" sizes="(max-width: 479px) 83vw, (max-width: 767px) 40vw, 100vw" srcset="images/x-designers-who-changed-the-web-p-500.webp 500w, images/x-designers-who-changed-the-web-p-800.webp 800w, images/x-designers-who-changed-the-web-p-1080.webp 1080w, images/x-designers-who-changed-the-web-p-1600.webp 1600w, images/x-designers-who-changed-the-web-p-2000.webp 2000w, images/x-designers-who-changed-the-web.webp 4096w" alt="" class="x-post-mobile-photo">
-                            <div class="tor"><img src="images/Call-to-Action.png" loading="lazy" width="Auto" sizes="(max-width: 479px) 82vw, (max-width: 767px) 43vw, (max-width: 991px) 36vw, (max-width: 1439px) 209px, (max-width: 1919px) 15vw, 237px" alt="green plant on white ceramic pot" srcset="images/06b3826d6946fe532fd296776e64137d_green-plant-on-white-ceramic-pot-Square-p-500.png 500w, images/06b3826d6946fe532fd296776e64137d_green-plant-on-white-ceramic-pot-Square-p-800.png 800w, images/06b3826d6946fe532fd296776e64137d_green-plant-on-white-ceramic-pot-Square-p-1080.png 1080w, images/Call-to-Action.png 1119w" class="image-274"></div>
-                          </a>
-                        </div>
-                      </div>
-                      <div class="glow-wrapper stroke for--boxes x-card-orbit">
-                        <div class="x-card-glow-teal"></div>
-                        <div class="x-card-glow-white"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div id="w-node-c4bd2c89-85ec-328e-cfb2-bd99c6d101f4-c096f3f4" data-w-id="c4bd2c89-85ec-328e-cfb2-bd99c6d101f4" class="primary-glow-wrapper-27 blog-grid-child">
-                  <div class="button-overflow-hidden-13 for--blog">
-                    <div class="full-size-5">
-                      <div class="pedding-stroke-16 big--size full-size-5">
-                        <div class="inside-button-36 none-padding full-size-5 for--blog">
-                          <a href="https://josues-spectacular-site-95839f.webflow.io/post/15-essential-web-development-blogs" class="x-post-link-2 w-inline-block"><img src="images/x-15-essential-web-development-blogs.webp" loading="lazy" sizes="(max-width: 479px) 83vw, (max-width: 767px) 40vw, 100vw" srcset="images/x-15-essential-web-development-blogs-p-500.webp 500w, images/x-15-essential-web-development-blogs-p-800.webp 800w, images/x-15-essential-web-development-blogs-p-1080.webp 1080w, images/x-15-essential-web-development-blogs-p-1600.webp 1600w, images/x-15-essential-web-development-blogs-p-2000.webp 2000w, images/x-15-essential-web-development-blogs.webp 4096w" alt="" class="x-post-mobile-photo">
-                            <div class="tor">
-                              <div class="x-post-date">July 10, 2024</div>
-                              <h3 class="x-post-large-title">15 Essential Web Development Blogs</h3>
-                            </div>
-                          </a>
-                        </div>
-                      </div>
-                      <div class="glow-wrapper stroke for--boxes x-card-orbit">
-                        <div class="x-card-glow-teal"></div>
-                        <div class="x-card-glow-white"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div id="w-node-c4bd2c89-85ec-328e-cfb2-bd99c6d10203-c096f3f4" data-w-id="c4bd2c89-85ec-328e-cfb2-bd99c6d10203" class="primary-glow-wrapper-27 blog-grid-child">
-                  <div class="button-overflow-hidden-13 for--blog">
-                    <div class="full-size-5">
-                      <div class="pedding-stroke-16 big--size full-size-5">
-                        <div class="inside-button-36 none-padding full-size-5 for--blog">
-                          <a href="https://josues-spectacular-site-95839f.webflow.io/post/12-key-digital-marketing-to-follow" class="x-post-link-3 w-inline-block"><img src="images/VA.jpg" loading="lazy" sizes="(max-width: 479px) 83vw, (max-width: 767px) 40vw, (max-width: 991px) 43vw, (max-width: 1439px) 29vw, (max-width: 1919px) 26vw, 416px" srcset="images/c2c3973a6b69384791f470573cd55bfa_VA-p-500.jpg 500w, images/c2c3973a6b69384791f470573cd55bfa_VA-p-800.jpg 800w, images/c2c3973a6b69384791f470573cd55bfa_VA-p-1080.jpg 1080w, images/c2c3973a6b69384791f470573cd55bfa_VA-p-1600.jpg 1600w, images/VA.jpg 1672w" alt="Air Force Disability Rating Calculator. " class="x-post-photo">
-                            <div class="x-post-overlay">
-                              <div class="x-post-date">July 13, 2024</div>
-                              <h3 class="x-post-title-1">12 Key Digital Marketing To Follow</h3>
-                            </div>
-                          </a>
-                        </div>
-                      </div>
-                      <div class="glow-wrapper stroke for--boxes x-card-orbit">
-                        <div class="x-card-glow-teal"></div>
-                        <div class="x-card-glow-white"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div id="w-node-c4bd2c89-85ec-328e-cfb2-bd99c6d10212-c096f3f4" data-w-id="c4bd2c89-85ec-328e-cfb2-bd99c6d10212" class="primary-glow-wrapper-27 blog-grid-child">
-                  <div class="button-overflow-hidden-13 for--blog">
-                    <div class="full-size-5">
-                      <div class="pedding-stroke-16 big--size full-size-5">
-                        <div class="inside-button-36 none-padding full-size-5 for--blog">
-                          <a href="https://josues-spectacular-site-95839f.webflow.io/post/a-guide-to-remote-work-best-practices-and-tools-you-need" class="x-post-link-4 w-inline-block"><img src="images/x-a-guide-to-remote-work-best-practices-and-tools-you-need.webp" loading="lazy" sizes="(max-width: 767px) 83vw, 100vw" srcset="images/x-a-guide-to-remote-work-best-practices-and-tools-you-need-p-500.webp 500w, images/x-a-guide-to-remote-work-best-practices-and-tools-you-need-p-800.webp 800w, images/x-a-guide-to-remote-work-best-practices-and-tools-you-need-p-1080.webp 1080w, images/x-a-guide-to-remote-work-best-practices-and-tools-you-need-p-1600.webp 1600w, images/x-a-guide-to-remote-work-best-practices-and-tools-you-need-p-2000.webp 2000w, images/x-a-guide-to-remote-work-best-practices-and-tools-you-need-p-2600.webp 2600w, images/x-a-guide-to-remote-work-best-practices-and-tools-you-need.webp 4096w" alt="" class="x-post-mobile-photo">
-                            <div class="tor">
-                              <div class="x-post-date">February 6, 2025</div>
-                              <h3 class="x-post-title-2">A Guide to Remote Work: Best Practices and Tools You Need</h3>
-                            </div>
-                          </a>
-                        </div>
-                      </div>
-                      <div class="glow-wrapper stroke for--boxes x-card-orbit">
-                        <div class="x-card-glow-teal"></div>
-                        <div class="x-card-glow-white"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
             <div data-w-tab="Realtor #1" class="realtor-2 w-tab-pane">
               <div class="realtor-bio">
-                <div class="image-wrap tabs"><img sizes="(max-width: 767px) 84vw, (max-width: 1279px) 49vw, (max-width: 1439px) 48vw, (max-width: 1919px) 43vw, 691px" srcset="images/584fe50bc60e43549bf0e125ee54d2e9_FullBody-p-500.jpg 500w, images/584fe50bc60e43549bf0e125ee54d2e9_FullBody-p-800.jpg 800w, images/584fe50bc60e43549bf0e125ee54d2e9_FullBody-p-1080.jpg 1080w, images/404-Elena-backgroudn.jpg 1254w" alt="Elena A.I Concierge" src="images/404-Elena-backgroudn.jpg" loading="lazy">
+                <div class="image-wrap tabs"><img sizes="(max-width: 767px) 92vw, (max-width: 1279px) 51vw, (max-width: 1439px) 616px, (max-width: 1919px) 43vw, 691px" srcset="images/584fe50bc60e43549bf0e125ee54d2e9_FullBody-p-500.jpg 500w, images/584fe50bc60e43549bf0e125ee54d2e9_FullBody-p-800.jpg 800w, images/584fe50bc60e43549bf0e125ee54d2e9_FullBody-p-1080.jpg 1080w, images/404-Elena-backgroudn.jpg 1254w" alt="Elena A.I Concierge" src="images/404-Elena-backgroudn.jpg" loading="lazy">
                   <div class="image-content right-side-copy">
                     <div class="image-block-copy">
                       <div class="inside-image-copy">
@@ -898,45 +1178,6 @@ document.addEventListener('DOMContentLoaded',function(){
                         <div class="tor-profile-phone">+1 (210) 555-0142</div>
                       </div>
                       <div class="tor-profile-location">San Antonio, TX</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div data-w-tab="Realtor #2" class="realtor-3 w-tab-pane">
-              <div class="tab-pane-bg-wrap-2">
-                <div class="realtor-bio">
-                  <div class="image-wrap tabs"><img src="images/Licencing-Image-1.png" loading="lazy" sizes="(max-width: 767px) 84vw, (max-width: 1279px) 49vw, (max-width: 1439px) 48vw, (max-width: 1919px) 43vw, 691px" srcset="images/5247c7e0829f26f074b88dba680ef001_Licencing-Image-1-p-500.png 500w, images/5247c7e0829f26f074b88dba680ef001_Licencing-Image-1-p-800.png 800w, images/5247c7e0829f26f074b88dba680ef001_Licencing-Image-1-p-1080.png 1080w, images/Licencing-Image-1.png 1254w" alt="Licencing image">
-                    <div class="image-content right-side-copy">
-                      <div class="image-block">
-                        <div class="inside-image">
-                          <div class="text-block-27">HONEST MATH &amp; FULL TRANSPARENCY <br><br>Finally Clear and Honest Answers<br>to your Financial Questions <br>‍<br></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="tabs-wrap h03">
-                    <div class="tabs-text-wrap h03">
-                      <div class="tor-editor-card">
-                        <div class="tor-profile-role">A.I Concierge® / Orozco Realty</div>
-                        <h2 class="tor-profile-name">Elena </h2>
-                        <div class="tor-about-panel">
-                          <div class="tor-panel-title">About Me</div>
-                          <p class="tor-intro-copy">Before we tour a single home, I’ll ask you to walk me through a typical Tuesday. Where do you drop the kids off? How long is the drive to work? Those little details tell me which homes are worth your time.</p>
-                          <p class="tor-full-copy">I grew up in San Antonio, and I love showing newcomers the city one neighborhood at a time. If you’re moving from out of town, I’ll take you along on a video walk so you can see the whole block.</p>
-                        </div>
-                        <div class="tor-expertise-panel">
-                          <div class="tor-panel-title">My Expertise</div>
-                          <p class="tor-expertise-copy">I help first-time buyers and military families moving to San Antonio. If you’re buying from a distance, I’ll tour homes with you by video, check the drive to your new duty station, and plan around your report date.</p>
-                        </div>
-                        <div class="tor-contact-panel">
-                          <div class="tor-panel-title">Contact Me</div>
-                          <p class="tor-contact-copy">Tell me where you’re moving and when you’d like to settle in. We’ll take it from there.</p>
-                          <div class="tor-profile-email">sofia@example.com</div>
-                          <div class="tor-profile-phone">+1 (210) 555-0142</div>
-                        </div>
-                        <div class="tor-profile-location">San Antonio, TX</div>
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -1106,11 +1347,6 @@ document.addEventListener('DOMContentLoaded',function(){
       </div>
     </div>
   </section>
-  <div data-poster-url="https://uploads-ssl.webflow.com/6569b214e912016a672d14f6/6593e7e173954868b9c55f32_pexels-marros-11187237-1080p-poster-00001.jpg" data-video-urls="videos/pexels-marros-11187237-1080p-poster-00001.jpg,videos/pexels-marros-11187237-1080p-transcode.mp4,videos/pexels-marros-11187237-1080p-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="background-video-5 w-background-video w-background-video-atom"><video id="5d96adb7-dad7-ff6a-d54c-bf3b988e92a8-video" autoplay="" loop="" style="background-image:url(&quot;https://uploads-ssl.webflow.com/6569b214e912016a672d14f6/6593e7e173954868b9c55f32_pexels-marros-11187237-1080p-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
-      <source src="videos/pexels-marros-11187237-1080p-poster-00001.jpg" data-wf-ignore="true">
-      <source src="videos/pexels-marros-11187237-1080p-transcode.mp4" data-wf-ignore="true">
-      <source src="videos/pexels-marros-11187237-1080p-transcode.webm" data-wf-ignore="true">
-    </video></div>
   <div class="w-layout-blockcontainer tor-logo-backdrop no-max-width w-container">
     <div class="logo-backdrop torhistory">
       <div data-w-id="443058ff-70c8-5bba-5a7c-104777f2cb27" style="opacity:0" class="about-one-hero-large-text-2-copy">Orozco<br> History</div>
@@ -1194,6 +1430,55 @@ div[data-tor-about-feature] {
       <div class="about-half-wrapper"></div>
     </div>
   </div>
+  <div data-poster-url="https://uploads-ssl.webflow.com/6569b214e912016a672d14f6/6593e7e173954868b9c55f32_pexels-marros-11187237-1080p-poster-00001.jpg" data-video-urls="videos/pexels-marros-11187237-1080p-poster-00001.jpg,videos/pexels-marros-11187237-1080p-transcode.mp4,videos/pexels-marros-11187237-1080p-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="background-video-5 w-background-video w-background-video-atom"><video id="5d96adb7-dad7-ff6a-d54c-bf3b988e92a8-video" autoplay="" loop="" style="background-image:url(&quot;https://uploads-ssl.webflow.com/6569b214e912016a672d14f6/6593e7e173954868b9c55f32_pexels-marros-11187237-1080p-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
+      <source src="videos/pexels-marros-11187237-1080p-poster-00001.jpg" data-wf-ignore="true">
+      <source src="videos/pexels-marros-11187237-1080p-transcode.mp4" data-wf-ignore="true">
+      <source src="videos/pexels-marros-11187237-1080p-transcode.webm" data-wf-ignore="true">
+    </video></div>
+  <div class="wrapper-block background-smoke-copy">
+    <div class="features-flex max-width-1440px">
+      <div class="w-embed">
+        <style>
+/* About Us — use the feature and frame attributes so photo class changes are safe. */
+.features-flex.max-width-1440px:has(> [data-tor-about-feature]) {
+  display:block; margin:0 auto; padding:0; max-width:1780px;
+}
+div[data-tor-about-feature] {
+  position:relative; z-index:1; left:auto; margin:0 auto; width:100%; max-width:none;
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.84fr);
+  align-items:center; gap:clamp(28px,5vw,96px);
+  padding:clamp(48px,5vw,84px) 6vw 0;
+}
+[data-tor-about-feature] > .features-text {
+  width:100%; min-width:0; padding:0; margin:0 0 28px; gap:14px;
+}
+[data-tor-about-feature] .features-text > .max-width-450px {
+  margin:0 auto; padding:0; max-width:100%;
+}
+[data-tor-about-feature] .features-text > .hpme-faded-line-02 {top:auto}
+[data-tor-about-feature] > [data-tor-photo-frame] {
+  display:block; position:relative; z-index:1; inset:auto; transform:none;
+  width:100%; min-width:0; max-width:none; height:auto; min-height:0; max-height:none;
+  margin:0 auto -56px; overflow:visible; border:0; box-shadow:none; background:transparent;
+}
+/* Vertical position belongs to Webflow's Photo Offset combo class. */
+:where([data-tor-photo-frame]) > img {
+  border-radius:12px; box-shadow:0 0 0 1px #a781468f, 0 2px 8px #0009;
+}
+@media (min-width:992px) {
+  .wrapper-block:has([data-tor-about-feature]) + .container-full > .orozcohistory.torhistory {
+    min-height:650px;
+  }
+}
+@media (max-width:991px) {
+  div[data-tor-about-feature] {grid-template-columns:minmax(0,1fr); padding:40px 5vw 0; gap:26px}
+  [data-tor-about-feature] > .features-text {display:flex; margin:0 auto; max-width:650px}
+  [data-tor-about-feature] > [data-tor-photo-frame] {max-width:570px; margin:0 auto}
+}
+</style>
+      </div>
+    </div>
+  </div>
   <div class="space-semi">
     <div class="w-layout-grid home1-2cols">
       <div reveal-content="true" class="home1-left-sticky">
@@ -1233,9 +1518,6 @@ div[data-tor-about-feature] {
           <p line-split="true" class="paragraph-19">Elena is designed to help you navigate the platform, find relevant resources and ask better questions. We aim to reduce bias and avoid sales-driven recommendations; AI can still make mistakes, so important information should be verified.<br><br><br><br>‍</p>
         </div>
       </div>
-    </div>
-    <div class="w-layout-blockcontainer container-64 w-container">
-      <div class="sg-divider"></div>
     </div>
     <section id="tw-about-cards" aria-label="About Elena — TOR A.I. Concierge" class="twa-section"></section>
     <div class="w-embed"><!--  About Elena: decorative glass animations only. Edit content and layout in the native elements below.  -->
@@ -1379,6 +1661,11 @@ div[data-tor-about-feature] {
     }
 </style>
     </div>
+    <div class="sg-divider"></div>
+  </div>
+  <a href="utilities/information-page.html" class="link-5">Visit our Information Page to learn about A.I Integration</a>
+  <div class="about-half-wrapper"></div>
+  <div class="w-layout-blockcontainer container-64 w-container">
     <div class="container-full-26 padding-144px w-container">
       <div class="blog-title-wrapper-3">
         <h2 data-w-id="0b5637e9-cbe2-69cd-54db-6f2c47daf396" style="opacity:0" class="heading-238">Final Message</h2>
@@ -1389,12 +1676,22 @@ div[data-tor-about-feature] {
     </div>
     <div class="sg-divider"></div>
   </div>
-  <a href="utilities/information-page.html" class="link-5">Visit our Information Page to learn about A.I Integration</a>
-  <div class="about-half-wrapper"></div>
   <div class="footer-wrapper-4">
     <section class="scroll-down section-scroll-down"></section>
   </div>
   <div class="w-layout-blockcontainer container-full no-max-width w-container"></div>
+  <section class="blog-three-latest-property-card-section">
+    <div class="w-layout-blockcontainer container-one-25 w-container">
+      <div class="w-dyn-list">
+        <div role="list" class="blog-three-latest-property-card-grid w-dyn-items">
+          <div role="listitem" class="w-dyn-item"></div>
+        </div>
+        <div class="w-dyn-empty">
+          <div>No items found.</div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="section-259">
     <div class="w-embed w-script"><!--  TOR founder's technology philosophy; existing video and concierge remain intact.  -->
       <style>

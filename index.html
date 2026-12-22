@@ -1,4 +1,4 @@
-<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Fri Dec 18 2026 05:14:09 GMT+0000 (Coordinated Universal Time)  -->
+<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Tue Dec 22 2026 04:38:27 GMT+0000 (Coordinated Universal Time)  -->
 <html data-wf-page="6ad60461c2e3315d81af3aa7" data-wf-site="691facbe35fbba00c096f2b7" lang="en">
 <head>
   <meta charset="utf-8">
@@ -234,6 +234,383 @@
  #tor-buyers-brief .pf-head{padding:5px;display:block}
  #tor-buyers-brief .pf-close,#tor-buyers-brief .fi-status{display:none}
 }
+</style>
+  <!--  TOR Home / native cinematic hero  -->
+  <script>
+(()=>{
+'use strict';
+function init(){
+const hero=document.querySelector('#tor-life #tl-main > .torfh-hero');
+if(!hero||hero.dataset.torReady||document.documentElement.classList.contains('wf-design-mode'))return;
+const page=hero,est=page.querySelector('.torfh-estate');
+if(!est)return;
+const steps=[...hero.querySelectorAll('[data-fh~="chapter"]')],panels=[...hero.querySelectorAll('[data-fh~="copy"]')];
+if(steps.length!==3||panels.length!==3)return;
+hero.dataset.torReady='1';
+est.dataset.fh='camera active estate';
+for(const n of page.querySelectorAll('[data-fh]'))for(const k of n.dataset.fh.split(' '))n.classList.add(k==='active'?k:'fhx-'+k);
+const $=s=>page.querySelector(s==='#counter'?'#torfh-counter':s.replace(/\.([a-z][\w-]*)/gi,'.fhx-$1')), all=s=>Array.from(page.querySelectorAll(s.replace(/\.([a-z][\w-]*)/gi,'.fhx-$1')));
+const chapters=steps,copies=panels,cameras=all('.camera');
+if(cameras.length!==3)return;
+for(const img of hero.querySelectorAll('img')){
+ img.loading='eager';
+ if(img.closest('.fhx-camera')){img.classList.add('fhx-scene');img.sizes='(max-width:900px) 150vh, 100vw'}
+ if(img.closest('.fhx-chapter'))img.sizes='(max-width:900px) 24vw, 8vw'
+}
+for(const panel of copies){const parts=Array.from(panel.querySelectorAll('h1>span'));if(parts.some(n=>n.textContent.trim().length>16)||parts[0]?.textContent.trim().length>12)panel.classList.add('torfh-long')}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(v,b)),ease='cubic-bezier(.19,1,.25,1)';
+const nav=document.querySelector('body>header'),set=(k,v)=>hero.style.setProperty('--'+k,v);
+let copy=copies[0],index=0,lock=0,last=0,paused=true,watch=false,origin=0;
+copies.forEach((el,i)=>el.hidden=i!==0);
+const icon="<svg class=\"arrow\" width=\"32\" height=\"22\" viewBox=\"0 0 32 22\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M31 10.6296H1.52632M31 10.6296L21.4211 1M31 10.6296L21.4211 21\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
+for(let e of page.querySelectorAll('.fhx-chevron')){e.innerHTML=icon;e.setAttribute('aria-hidden','true')}
+let poolLayer=document.createElement('canvas');poolLayer.setAttribute('aria-hidden','true');est.appendChild(poolLayer);
+page.querySelectorAll(".fhx-wave").forEach(n=>n.innerHTML=[6,14,23,13,19,9,4].map(h=>'<i style="height:'+h+'px"></i>').join(''));
+function action(el,cb,name){
+ if(!el)return;
+ if(el.tagName!=='BUTTON'){
+ el.tabIndex=0;el.setAttribute('role','button');
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}})}
+ if(name)el.setAttribute('aria-label',name);
+ el.addEventListener('click',cb)
+}
+function reveal(n,delay=0,y=28,ms=1150){
+ if(!n||reduce.matches)return;
+ n.animate([{opacity:0,transform:'translate3d(0,'+y+'px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:ms,delay,easing:ease,fill:'backwards'})
+}
+function showCopy(){
+ Array.from(copy.children).forEach((n,i)=>reveal(n,90+i*115,i===1?42:20,1300));
+ if(!reduce.matches)copy.querySelector('h1')?.animate([{clipPath:'inset(-20% -15% 105% -15%)'},{clipPath:'inset(-20% -15% -25% -15%)'}],{duration:1600,easing:ease})
+}
+function brief(ev){
+ const source=document.querySelector('[data-tor-buyers-brief="open"]'),panel=document.querySelector('#tor-buyers-brief');
+ const back=ev.currentTarget;
+ if(!source||!panel?.dataset.attached){location.assign('/buy/financial-guidance');return}
+ source.click();
+ if(panel.open)panel.addEventListener('close',()=>back.focus({preventScroll:true}),{once:true})
+}
+function meet(){
+ const link=document.getElementById('tor-meet-elena-link');
+ if(link&&link.getClientRects().length){link.scrollIntoView({block:'center',behavior:reduce.matches?'instant':'smooth'});link.focus({preventScroll:true})}
+ else document.querySelector('.introduction-section')?.scrollIntoView({block:'start'})
+}
+function route(n,url){
+ if(!n)return;n.setAttribute('role','link');n.tabIndex=0;
+ n.addEventListener('click',()=>location.assign(url));
+ n.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();n.click()}})
+}
+route(copies[0].querySelector('.fhx-btn'),'/military/home-search');
+route(copies[2].querySelector('.fhx-btn'),'/military/support');
+for(const n of [copies[0].querySelector('.fhx-link'),copies[1].querySelector('.fhx-btn')]){
+ action(n,brief);n.setAttribute('aria-haspopup','dialog');n.setAttribute('aria-controls','tor-buyers-brief')
+}
+for(const n of [$('.elena'),copies[1].querySelector('.fhx-link'),copies[2].querySelector('.fhx-link')])action(n,meet);
+all('.wave i').forEach((n,i)=>{n.style.animationDelay=-i*.35+'s';n.style.animationDuration=(.48+(i%4)*.126)+'s'});
+function change(next){
+ next=(next+3)%3;
+ if(next===index)return;
+ index=next;
+ chapters.forEach((n,i)=>{n.classList.toggle('active',i===index);n.setAttribute('aria-pressed',i===index);cameras[i].classList.toggle('active',i===index)});
+ $('#counter').textContent='0'+(index+1);
+ $('.rail div').style.transform='translateX('+(index*100)+'%)';
+ copy.getAnimations().forEach(a=>a.cancel());
+ const swap=()=>{copies.forEach((el,i)=>el.hidden=i!==index);copy=copies[index];showCopy()};
+ if(reduce.matches)swap();
+ else copy.animate([{opacity:1},{opacity:0,transform:'translateY(-12px)'}],{duration:220,easing:'ease-in'}).onfinish=swap;
+}
+chapters.forEach((n,i)=>{action(n,()=>change(i));n.setAttribute('aria-pressed',i===0)});
+all('.round').forEach((n,i)=>action(n,()=>change(index+(i?1:-1)),i?'Next chapter':'Previous chapter'));
+let start;
+hero.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+hero.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=start.clientX-t.clientX;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(start.clientY-t.clientY)*1.5)change(index+Math.sign(dx));start=null},{passive:true});
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey||e.target.closest('input,textarea,select,[contenteditable="true"],dialog,header')||document.querySelector('dialog[open]')||scrollY>innerHeight*.5)return;
+ if(e.target!==document.body&&!hero.contains(e.target))return;
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();change(index+(e.key==='ArrowRight'?1:-1))}
+});
+function position(){
+ watch=false;
+ const amt=clamp((scrollY-lock)/Math.min(innerHeight,hero.offsetHeight||innerHeight));
+ set('fade',reduce.matches?0:clamp(amt*1.12));set('shift',reduce.matches?'0px':(-amt*92)+'px');
+ paused=amt>=.99||reduce.matches||document.hidden||!!document.querySelector('dialog[open]');
+ hero.classList.toggle('tor-away',amt>=.99);
+ document.documentElement.classList.toggle('tor-on-hero',amt<.96);
+}
+function resize(){
+ const ratio=document.documentElement.clientWidth/1600, hh=clamp(innerHeight,754*ratio,1040*ratio);
+ set('torfh-nav',(nav?.offsetHeight||0)+'px');set('hh',hh+'px');set('tight',(1040*ratio-hh)+'px');
+ lock=Math.max(0,hero.offsetHeight-innerHeight);set('pin',-lock+'px');position()
+}
+addEventListener('scroll',()=>{if(!watch){watch=true;requestAnimationFrame(position)}},{passive:true});
+addEventListener('resize',resize);addEventListener('pageshow',resize);document.addEventListener('visibilitychange',position);
+reduce.addEventListener('change',resize);
+resize();
+// The glints are new light on the pool surface. Project wavelets across each reflection.
+const canvas=$('canvas'),ctx=canvas.getContext('2d');
+canvas.width=1200;canvas.height=375;
+const pi=Math.PI;
+const columns=[[.235,.057],[.414,.044],[.542,.016],[.655,.024],[.713,.015],[.821,.032],[.945,.036]];
+const streaks=Array.from({length:620},(_,i)=>{
+ const [x,s]=columns[i%columns.length],z=Math.random();
+ return [x+s*(Math.random()+Math.random()-1)*(1+z),z,Math.random()*pi*2,Math.random(),.8+Math.random()*1.45]
+});
+function pool(now){
+ if(!paused&&!index&&now-last>42){
+ last=now;
+ const t=now/1000;
+ ctx.clearRect(0,0,1200,375);
+ ctx.fillStyle='#ffc26c';
+ for(const [x,y,phase,m,speed] of streaks){
+ let d=.1+y*.9,phi=phase+speed*t;
+ let intensity=Math.max(0,Math.sin(phi)*.67+Math.sin(phi*1.7+y*18)*.33);
+ if(intensity<.05)continue;
+ ctx.globalAlpha=.34*intensity*(1-y)*(.5+m);
+ const dx=x*1200+Math.sin(t*1.4+y*24)*d*6,dy=375*(.12*y+.88*y*y)+d*3*Math.sin(phi*.6);
+ ctx.fillRect(dx,dy,(3+32*m)*d*(1+intensity*.7),.75+2*d)
+ }
+ }
+ requestAnimationFrame(pool)
+}
+requestAnimationFrame(pool);
+function fitPool(){
+ const w=hero.offsetWidth,h=hero.offsetHeight,iw=Math.max(w,h*16/9),ih=iw*9/16;
+ Object.assign(canvas.style,{width:iw+'px',height:ih*.32+'px',left:(w-iw)*.66+'px',top:((h-ih)*.5+ih*.682)+'px',transformOrigin:((w*.7-(w-iw)*.66)/iw*100)+'% '+((h*.6-((h-ih)*.5+ih*.682))/(ih*.32)*100)+'%'})
+}
+fitPool();addEventListener('resize',fitPool);
+document.fonts.ready.then(()=>{resize();fitPool();showCopy();reveal($('.elena'),640);chapters.forEach((n,i)=>reveal(n,470+100*i));reveal($('.track'),770)});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()
+})();
+</script>
+  <style id="tor-home-cinematic">
+#tor-life #tl-main > .torfh-hero{isolation:isolate;--gold:#edc583;--paper:#fff8ed;--muted:#c2baad;--ink:#090908;color:#fff8ed;letter-spacing:normal;font:400 1.25vw/1.48 Barlow,sans-serif}
+#tor-life #tl-main > .torfh-hero :where(.torfh-scene){object-fit: cover;object-position: 66% 50%;width: 100%;height: 100%;display: block;position: absolute;inset: 0%}
+#tor-life #tl-main > .torfh-hero :where(.torfh-chapter-scene){z-index: 0;object-fit: cover;object-position: 66%center;width: 100%;height: 100%;position: absolute;inset: 0}
+#tor-life #tl-main > .torfh-hero :where(.torfh-headline){letter-spacing: -.3125vw;color: inherit;margin: 2.25vw 0 2.125vw 5vw;padding: 0;font-family: Cormorant Garamond, sans-serif;font-size: 8.6875vw;font-weight: 400;line-height: .91}
+#tor-life #tl-main > .torfh-hero :where(.torfh-hero-description){color: #efe8dd;letter-spacing: .1px;margin: 0;padding: 0 0 0 60px;font-family: Barlow, sans-serif;font-size: 1.375vw;font-weight: 400;line-height: 1.5}
+#tor-life #tl-main > .torfh-hero :where(.torfh-headshot){object-fit: cover;border: 1px solid #d9ae6b;border-radius: 50%;width: 3.25vw;height: 3.25vw}
+#tor-life #tl-main > .torfh-hero :where(.torfh-thumbnail){object-fit: cover;width: 7.25vw;height: 4.625vw;margin-left: .3125vw}
+#tor-life #tl-main > .torfh-hero :where(.torfh-h3){color: inherit;letter-spacing: 0 .4375vw;margin: 0;padding: 0;font-family: Cormorant Garamond, sans-serif;font-size: 1.875vw;font-weight: 400;line-height: 1.05}
+#tor-life #tl-main > .torfh-hero :where(.torfh-thumbnail-2){object-fit: cover;width: 7.25vw;height: 4.625vw}
+#tor-life #tl-main > .torfh-hero :is(h1,h3){white-space:normal;text-transform:none}
+#tor-life #tl-main > .torfh-hero .torfh-hero-description{position:static}
+#tor-life #tl-main > .torfh-hero{isolation:isolate}
+#tor-life #tl-main > .torfh-hero .torfh-estate{inset:0;position:absolute;z-index:-3;overflow:hidden}
+#tor-life #tl-main > .torfh-hero .fhx-camera,#tor-life #tl-main > .torfh-hero .fhx-veil{display:block}
+#tor-life #tl-main > .torfh-hero .fhx-veil{inset:0;position:absolute;pointer-events:none}
+#tor-life #tl-main > .torfh-hero .fhx-copy[hidden]{display:none!important}
+#tor-life #tl-main > .torfh-hero .fhx-copy:not([hidden]){display:block}
+#tor-life #tl-main > .torfh-hero img{vertical-align:middle}
+#tor-life #tl-main > .torfh-hero .fhx-chapter.active{opacity:1}
+#tor-life #tl-main > .torfh-hero .fhx-chapter.active img{outline:1px solid #e3b46c;outline-offset:4px}
+#tor-life #tl-main > .torfh-hero .fhx-chapter:not(.active) img{outline:0}
+#tor-life #tl-main > .torfh-hero .fhx-chevron{color:inherit;flex-shrink:0}
+#tor-life #tl-main > .torfh-hero .fhx-chevron svg{width:100%;height:auto}
+#tor-life #tl-main > .torfh-hero .fhx-wash{pointer-events:none}
+#tor-life #tl-main > .torfh-hero .fhx-chapter .fhx-micro{white-space:nowrap}
+#tor-life #tl-main > .torfh-hero .fhx-round .fhx-chevron{line-height:1}
+#tor-life #tl-main > .torfh-hero .fhx-scene{max-width:none}
+#tor-life #tl-main > .torfh-hero .arrow{width:1.375vw;display:inline-block;height:auto}
+#tor-life #tl-main > .torfh-hero .fhx-wave i{width:0.125vw;background:#eac47f;border-radius:0.3125vw}
+#tor-life #tl-main > .torfh-hero .tick{position:absolute;width:1px;background:#635744;transform-origin:center center}
+#tor-life #tl-main > .torfh-hero .indicator{position:absolute;background:#fff0cc;border:3px solid #e6be78;width:16px;height:16px;border-radius:50%;box-shadow:0 0 12px 5px #e1a74299,0 0 65px 20px #d89437a6}
+@media (max-width:900px){#tor-life #tl-main > .torfh-hero{height:1040px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-chevron){width:22px;height:17px;font-size:22px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-hero-introduction){margin-left:105px;margin-top:114px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-hero-eyebrow){font-size:12px;letter-spacing:3.1px;gap:18px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-dash){width:54px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-headline){margin:36px 0 34px -6px;font-size:139px;letter-spacing:-5px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-hero-description){font-size:22px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-hero-actions){gap:36px;margin-top:40px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-explore){height:63px;padding:0 32px;gap:32px;font-size:17px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-secondary){gap:19px;font-size:18px;padding:10px 0}
+#tor-life #tl-main > .torfh-hero :where(.torfh-hero-buying-power){margin-left:105px;margin-top:114px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-hero-military){margin-left:105px;margin-top:114px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-ask-elena){right:75px;bottom:216px;padding:7px 23px 7px 7px;border-radius:50px;gap:16px;font-size:18px;box-shadow:0 7px 28px #0005}
+#tor-life #tl-main > .torfh-hero :where(.torfh-headshot){width:52px;height:52px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-wave){gap:3px;height:26px;margin-left:3px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-chapter-navigation){left:72px;right:72px;height:165px;gap:50px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-chapters){gap:54px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-chapter){gap:21px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-thumbnail){height:74px;width:116px;margin-left:5px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-micro){font-size:10px;letter-spacing:2.6px;gap:18px;margin-bottom:7px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-h3){font-size:30px;letter-spacing:-.7px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-chapter-2){gap:21px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-thumbnail-2){height:74px;width:116px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-track){gap:18px;font-size:14px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-rail){width:116px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-progress){height:2px;width:40px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-controls){gap:12px;margin-left:5px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-round){height:54px;width:54px;margin-left:10px}
+#tor-life #tl-main > .torfh-hero :where(.torfh-round-2){height:54px;width:54px}
+}
+#tor-life #tl-main > .torfh-hero button,#tor-life #tl-main > .torfh-hero input{font:inherit;color:inherit;background:none;border:0;padding:0}
+#tor-life #tl-main > .torfh-hero button,#tor-life #tl-main > .torfh-hero [role=button]{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#tor-life #tl-main > .torfh-hero button:focus-visible,#tor-life #tl-main > .torfh-hero [role=button]:focus-visible{outline:0.125vw solid var(--gold);outline-offset:0.3125vw}
+#tor-life #tl-main > .torfh-hero{position:sticky;top:var(--pin,0px);height:var(--hh,65vw);overflow:hidden;touch-action:pan-y pinch-zoom}
+#tor-life #tl-main > .torfh-hero .fhx-camera,#tor-life #tl-main > .torfh-hero .fhx-veil{position:absolute;inset:0;z-index:-3;overflow:hidden;pointer-events:none}
+#tor-life #tl-main > .torfh-hero .fhx-camera{opacity:0;transition:opacity 1.35s ease;transform:translateZ(0)}
+#tor-life #tl-main > .torfh-hero .fhx-camera.active{opacity:1}
+#tor-life #tl-main > .torfh-hero .fhx-camera img,#tor-life #tl-main > .torfh-hero .fhx-camera canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:70% 60%;z-index:0;animation:torHome-drift 21s cubic-bezier(.4,0,.6,1) infinite alternate;animation-play-state:paused}
+#tor-life #tl-main > .torfh-hero .fhx-camera.active img,#tor-life #tl-main > .torfh-hero .fhx-camera.active canvas{animation-play-state:running}
+#tor-life #tl-main > .torfh-hero .fhx-camera canvas{pointer-events:none;mix-blend-mode:screen;z-index:1}
+#tor-life #tl-main > .torfh-hero .fhx-camera:not(:first-child) img{filter:brightness(.78) saturate(.83);object-position:50% 38%}
+#tor-life #tl-main > .torfh-hero .fhx-camera:nth-child(3) img{object-position:50% 28%}
+@keyframes torHome-drift{from{transform:scale(1)}to{transform:scale(1.078) translateX(-.45%)}}
+#tor-life #tl-main > .torfh-hero .fhx-veil{background:#080806;opacity:var(--fade,0);z-index:4}
+#tor-life #tl-main > .torfh-hero .fhx-btn:after{content:'';position:absolute;inset:-30% -45%;background:linear-gradient(102deg,transparent 38%,#fff4c94a 50%,transparent 62%);transform:translateX(-72%);pointer-events:none}
+@keyframes torHome-glint{0%{transform:translateX(-72%)}36%,100%{transform:translateX(72%)}}
+#tor-life #tl-main > .torfh-hero .fhx-btn{position:relative;overflow:hidden}
+#tor-life #tl-main > .torfh-hero .fhx-btn:hover:after{animation:torHome-glint 1.9s}
+#tor-life #tl-main > .torfh-hero .fhx-btn,#tor-life #tl-main > .torfh-hero .fhx-elena,#tor-life #tl-main > .torfh-hero .fhx-round,#tor-life #tl-main > .torfh-hero .fhx-chapter,#tor-life #tl-main > .torfh-hero .fhx-chapter img,#tor-life #tl-main > .torfh-hero .fhx-link,#tor-life #tl-main > .torfh-hero .arrow{transition:transform .45s,box-shadow .45s,background-color .4s,color .4s,opacity .55s,border-color .5s}
+#tor-life #tl-main > .torfh-hero .fhx-btn:hover,#tor-life #tl-main > .torfh-hero .fhx-elena:hover{transform:translateY(-0.1875vw);box-shadow:0 0.375vw 2vw #f9be5638}
+#tor-life #tl-main > .torfh-hero .fhx-round:hover{background:#fbd99420;border-color:var(--gold)}
+#tor-life #tl-main > .torfh-hero .fhx-link:hover{color:var(--gold)}
+#tor-life #tl-main > .torfh-hero .fhx-link:hover .arrow,#tor-life #tl-main > .torfh-hero .fhx-btn:hover .arrow{transform:translateX(0.3125vw)}
+#tor-life #tl-main > .torfh-hero .fhx-chapter:hover{opacity:1}
+#tor-life #tl-main > .torfh-hero .fhx-chapter:hover img{transform:scale(1.045)}
+#tor-life #tl-main > .torfh-hero .fhx-chapter img{margin-left:0.3125vw}
+#tor-life #tl-main > .torfh-hero .fhx-chapter:not(.active) img{margin-left:0}
+#tor-life #tl-main > .torfh-hero .fhx-track .fhx-count{font-weight:500}
+#tor-life #tl-main > .torfh-hero .fhx-rail div{transition:transform 1s cubic-bezier(.22,1,.36,1)}
+#tor-life #tl-main > .torfh-hero .fhx-wave i{animation:torHome-pulse 1.35s ease-in-out infinite alternate;transform-origin:center}
+@keyframes torHome-pulse{0%{transform:scaleY(.38)}35%{transform:scaleY(1.05)}80%{transform:scaleY(.43)}100%{transform:scaleY(.93)}}
+#tor-life #tl-main > .torfh-hero .fhx-copy{position:relative;top:var(--shift,0px);margin-top:calc(7.125vw - var(--tight,0px)*.31);width:fit-content}
+#tor-life #tl-main > .torfh-hero header{height:calc(8.0625vw - var(--tight,0px)*.11)}
+#tor-life #tl-main > .torfh-hero .fhx-strip{height:calc(10.3125vw - var(--tight,0px)*.16)}
+#tor-life #tl-main > .torfh-hero .fhx-elena{bottom:calc(13.5vw - var(--tight,0px)*.22)}
+#tor-life #tl-main > .torfh-hero h1{font-size:calc(8.6875vw - var(--tight,0px)*.105);margin-top:calc(2.25vw - var(--tight,0px)*.055);margin-bottom:calc(2.125vw - var(--tight,0px)*.04)}
+#tor-life #tl-main > .torfh-hero .fhx-flex{margin-top:calc(2.5vw - var(--tight,0px)*.05)}
+#tor-life #tl-main > .torfh-hero .fhx-copy p{font-size:calc(1.375vw - var(--tight,0px)*.008)}
+#tor-life #tl-main > .torfh-hero #torfh-menu{display:none}
+@media (prefers-reduced-motion:reduce){#tor-life #tl-main > .torfh-hero *,#tor-life #tl-main > .torfh-hero *:before,#tor-life #tl-main > .torfh-hero *:after{transition-duration:0s!important;animation:none!important}
+#tor-life #tl-main > .torfh-hero{position:relative;top:0}
+}
+@media (max-width:900px){#tor-life #tl-main > .torfh-hero{height:max(740px,100svh)}
+#tor-life #tl-main > .torfh-hero header{height:84px;margin:0 5%}
+#tor-life #tl-main > .torfh-hero #torfh-menu{width:42px;display:grid;gap:7px;padding:12px 4px;justify-items:end}
+#tor-life #tl-main > .torfh-hero .fhx-copy{margin:clamp(65px,11svh,145px) 6% 0}
+#tor-life #tl-main > .torfh-hero h1{font-size:clamp(62px,16.4vw,106px);margin:24px 0 24px -2px;letter-spacing:-.046em;line-height:.96}
+#tor-life #tl-main > .torfh-hero .fhx-copy p{font-size:clamp(16px,3.7vw,20px);max-width:440px;line-height:1.48}
+#tor-life #tl-main > .torfh-hero .fhx-copy p br{display:none}
+#tor-life #tl-main > .torfh-hero .fhx-eyebrow{font-size:10px;letter-spacing:2.3px;gap:12px}
+#tor-life #tl-main > .torfh-hero .fhx-dash{width:34px}
+#tor-life #tl-main > .torfh-hero .fhx-flex{gap:20px;margin-top:25px;flex-wrap:wrap}
+#tor-life #tl-main > .torfh-hero .fhx-btn{font-size:15px;height:51px;padding:0 19px;gap:14px}
+#tor-life #tl-main > .torfh-hero .fhx-link{font-size:15px;gap:8px}
+#tor-life #tl-main > .torfh-hero .arrow{width:17px}
+#tor-life #tl-main > .torfh-hero .fhx-elena{bottom:173px;right:6%;padding:4px 14px 4px 4px;gap:8px;font-size:14px}
+#tor-life #tl-main > .torfh-hero .fhx-elena img{width:38px;height:38px}
+#tor-life #tl-main > .torfh-hero .fhx-elena .fhx-wave{gap:2px;transform:scale(.8)}
+#tor-life #tl-main > .torfh-hero .fhx-strip{height:139px;left:5%;right:5%;gap:10px;justify-content:space-between}
+#tor-life #tl-main > .torfh-hero .fhx-chapters{gap:12px;flex:1}
+#tor-life #tl-main > .torfh-hero .fhx-chapter{flex-direction:column;align-items:start;gap:11px}
+#tor-life #tl-main > .torfh-hero .fhx-chapter h3{font-size:clamp(14px,3.8vw,22px);letter-spacing:-.4px;white-space:nowrap}
+#tor-life #tl-main > .torfh-hero .fhx-chapter .fhx-micro{display:none}
+#tor-life #tl-main > .torfh-hero .fhx-chapter img,#tor-life #tl-main > .torfh-hero .fhx-chapter.active img{width:min(24vw,140px);height:min(13vw,67px);margin:0;outline-offset:3px}
+#tor-life #tl-main > .torfh-hero .fhx-track{position:absolute;bottom:175px;left:0;gap:10px;font-size:11px}
+#tor-life #tl-main > .torfh-hero .fhx-track .fhx-rail{width:60px}
+#tor-life #tl-main > .torfh-hero .fhx-track .fhx-controls{gap:6px;margin:0}
+#tor-life #tl-main > .torfh-hero .fhx-track .fhx-round{height:40px;width:40px;margin:0}
+#tor-life #tl-main > .torfh-hero .fhx-track .fhx-rail div{width:33.33%}
+#tor-life #tl-main > .torfh-hero .fhx-camera .fhx-scene{object-position:66% 50%}
+#tor-life #tl-main > .torfh-hero .fhx-wash{background:linear-gradient(180deg,#060504bd,#07060340 38%,#05040155 63%,#090908 99%),linear-gradient(90deg,#080703bd,transparent 105%)}
+}
+@media (max-width:520px){#tor-life #tl-main > .torfh-hero .fhx-copy p{max-width:335px}
+#tor-life #tl-main > .torfh-hero .fhx-link .arrow{display:none}
+#tor-life #tl-main > .torfh-hero .fhx-flex{gap:15px}
+}
+@media (max-width:380px){#tor-life #tl-main > .torfh-hero .fhx-btn,#tor-life #tl-main > .torfh-hero .fhx-link{font-size:14px}
+#tor-life #tl-main > .torfh-hero .fhx-btn{padding:0 12px;gap:8px}
+#tor-life #tl-main > .torfh-hero .fhx-copy{margin-top:65px}
+#tor-life #tl-main > .torfh-hero .fhx-elena .fhx-wave{display:none}
+#tor-life #tl-main > .torfh-hero .fhx-track .fhx-rail{display:none}
+#tor-life #tl-main > .torfh-hero .fhx-track .fhx-outof{display:none}
+#tor-life #tl-main > .torfh-hero h1{font-size:16vw}
+}
+@media (max-width:900px){#tor-life #tl-main > .torfh-hero .fhx-copy p br{display:inline;content:" "}
+#tor-life #tl-main > .torfh-hero .fhx-copy p br:after{content:" "}
+#tor-life #tl-main > .torfh-hero .fhx-copy p br{display:none}
+}
+@media (max-width:465px){#tor-life #tl-main > .torfh-hero .fhx-track .fhx-rail,#tor-life #tl-main > .torfh-hero .fhx-track .fhx-outof{display:none}
+#tor-life #tl-main > .torfh-hero .fhx-track .fhx-controls{margin:0}
+#tor-life #tl-main > .torfh-hero .fhx-track .fhx-round:first-of-type{margin:0}
+}
+@media (max-width:380px){#tor-life #tl-main > .torfh-hero .fhx-link{padding:2px 0;font-size:13px}
+#tor-life #tl-main > .torfh-hero .fhx-flex{gap:9px}
+#tor-life #tl-main > .torfh-hero .fhx-copy{margin-top:52px}
+}
+@media (min-width:550px) and (max-width:900px) and (max-height:860px){#tor-life #tl-main > .torfh-hero .fhx-copy{margin-top:48px}
+#tor-life #tl-main > .torfh-hero h1{font-size:85px}
+#tor-life #tl-main > .torfh-hero .fhx-copy p{font-size:18px}
+}
+@media (max-width:549px) and (max-height:800px){#tor-life #tl-main > .torfh-hero .fhx-copy{margin-top:48px}
+}
+@media (min-width:901px){#tor-life #tl-main > .torfh-hero .fhx-track .fhx-round:first-child{margin-left:10px}
+}
+@media (max-width:900px){#tor-life #tl-main > .torfh-hero .fhx-sentence{display:inline}
+#tor-life #tl-main > .torfh-hero .fhx-copy .fhx-sentence+.fhx-sentence:before{content:' '}
+#tor-life #tl-main > .torfh-hero .fhx-elena .fhx-wave{margin:0}
+#tor-life #tl-main > .torfh-hero .fhx-chapter.active img{outline-offset:3px}
+}
+@media (max-width:900px){#tor-life #tl-main > .torfh-hero .fhx-chapter img{height:min(13vw,67px)}
+}
+#tor-life #tl-main > .torfh-hero p{position:static;letter-spacing:normal}
+#tor-life #tl-main > .torfh-hero .torfh-hero-description{letter-spacing:.1px}
+#tor-life #tl-main > .torfh-hero .fhx-chapter h3{letter-spacing:-.7px}
+@media (min-width:901px){#tor-life #tl-main > .torfh-hero .fhx-wash{background:linear-gradient(180deg,rgba(5,5,4,.91),rgba(5,5,4,.16) 25%,transparent 52%,rgba(7,7,6,.35) 71%,#090908 99%),linear-gradient(90deg,rgba(6,6,5,.91),rgba(6,6,5,.76) 28%,rgba(9,8,6,.1) 57%,transparent 76%)}
+}
+@media (max-width:900px){#tor-life #tl-main > .torfh-hero .fhx-chevron{width:17px}
+}
+@media (max-width:520px){#tor-life #tl-main > .torfh-hero .fhx-link .fhx-chevron{display:none}
+}
+@media (max-width:900px){#tor-life #tl-main > .torfh-hero .fhx-strip{padding-bottom:36px}
+#tor-life #tl-main > .torfh-hero .fhx-chapter h3{letter-spacing:normal}
+}
+@media (min-width:901px) and (max-width:1280px){#tor-life #tl-main > .torfh-hero .fhx-track{position:relative;bottom:10px}
+}
+#tor-life #tl-main > .torfh-hero:not(:has(header)) .fhx-copy{padding-top:var(--torfh-nav,90px)}
+#tor-life #tl-main > .torfh-hero .fhx-copy:has(.title-wrapper-16){margin-top:clamp(16px,4.5vw - var(--tight,0px)*.29,90px)}
+#tor-life #tl-main > .torfh-hero .fhx-eyebrow .title-wrapper-16{max-width:100%;width:100%;margin:0;padding:0}
+#tor-life #tl-main > .torfh-hero .fhx-eyebrow .seperator-wrapper-2{max-width:100%;margin:6px 0 0}
+#tor-life #tl-main > .torfh-hero .fhx-eyebrow .separator-icon-5{max-height:3.15vw;object-fit:contain}
+#tor-life #tl-main > .torfh-hero .fhx-eyebrow .heading-245{font-size:clamp(10px,1vw,17px);letter-spacing:.24em}
+@media (max-width:900px){#tor-life #tl-main > .torfh-hero .fhx-eyebrow .heading-245{font-size:clamp(9px,2.95vw,14px);letter-spacing:.2em}
+#tor-life #tl-main > .torfh-hero .fhx-eyebrow .separator-icon-5{max-height:40px;width:auto}
+#tor-life #tl-main > .torfh-hero .fhx-eyebrow .title-wrapper-16{max-width:86vw}
+#tor-life #tl-main > .torfh-hero .fhx-copy:has(.title-wrapper-16){margin-top:clamp(18px,100svh - 790px,70px)}
+}
+#tor-life #tl-main > .torfh-hero .fhx-eyebrow .title-wrapper-16{gap:4px}
+#tor-life #tl-main > .torfh-hero .fhx-eyebrow .seperator-wrapper-2{height:auto;min-height:0}
+@media (min-width:901px) and (max-width:1150px){#tor-life #tl-main > .torfh-hero .fhx-eyebrow .separator-icon-5{max-height:22px}
+}
+@media (max-width:900px) and (max-height:790px){#tor-life #tl-main > .torfh-hero .fhx-eyebrow .separator-icon-5{max-height:22px}
+}
+@media (max-width:900px){#tor-life #tl-main > .torfh-hero .fhx-copy{max-width:88vw}
+#tor-life #tl-main > .torfh-hero .fhx-copy p,#tor-life #tl-main > .torfh-hero .fhx-copy .fhx-flex{margin-left:0;margin-right:0;padding-left:0;padding-right:0;left:auto}
+#tor-life #tl-main > .torfh-hero .torfh-long h1{font-size:min(12vw,79px);overflow-wrap:anywhere}
+#tor-life #tl-main > .torfh-hero .torfh-long .fhx-goldline{font-size:.97em;letter-spacing:-.055em}
+}
+@media (max-width:375px){#tor-life #tl-main > .torfh-hero .fhx-copy .fhx-btn{font-size:13px;padding:0 9px}
+#tor-life #tl-main > .torfh-hero .fhx-copy .fhx-btn .fhx-chevron{display:none}
+}
+html body.body{margin-top:0!important}
+#tor-life #tl-main{isolation:isolate;margin-top:0}
+#tor-life #tl-main>.torfh-hero{z-index:-1;position:sticky;top:var(--pin,0px);height:var(--hh,65vw);overflow:hidden;background:#090908}
+#tor-life #tl-main>.torfh-hero.tor-away{visibility:hidden}
+#tor-life #tl-main>.torfh-hero [role=link]{cursor:pointer}
+#tor-life #tl-main>.torfh-hero .torfh-hero-eyebrow :is(.line-separator,.separator-icon-5){opacity:1!important}
+#tor-life #tl-main>.torfh-hero .torfh-hero-eyebrow{opacity:1}
+#tor-life #tl-main>.torfh-hero .fhx-wash{z-index:-1}
+#tor-life #tl-main>.torfh-hero .fhx-copy[hidden]{display:none!important}
+#tor-life #tl-main>.torfh-hero .fhx-veil{pointer-events:none}
+#tor-life #tl-main>.torfh-hero .fhx-scene{height:100%;width:100%}
+#tor-life #tl-main>#tl-journey{margin-top:0}
+html.tor-on-hero #ae-floating-chat-button{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+@media(max-width:900px){#tor-life #tl-main>.torfh-hero{height:max(740px,100svh);font-size:20px}}
+@media(prefers-reduced-motion:reduce){#tor-life #tl-main>.torfh-hero{position:relative;top:0}}
+#tor-life #tl-main>.torfh-hero .fhx-track .fhx-round:first-child svg{transform:rotate(180deg)}
+@media(min-width:1280px) and (max-width:1439px){#tor-life #tl-main>.torfh-hero .fhx-eyebrow .separator-icon-5{max-width:4vw}}
 </style>
 </head>
 <body class="body">
@@ -592,158 +969,976 @@
   }
 }
 </style>
+    <style id="tor-home-parallax-gold">
+/* Our Core Values: use the same animated crest on both fixed background layers. */
+@media (min-width:992px) {
+  #tor-life .section-280 > .container-full-20.reviews-image.no-max-width {
+    background-image:linear-gradient(transparent,transparent),url("https://cdn.prod.website-files.com/691facbe35fbba00c096f2b7/6a50edd16e606bc174f8ee34_29612f0a373042f809180167be75faa3_Tabs%20Icon%202.svg");
+    background-size:auto,cover;
+    background-attachment:scroll,fixed;
+  }
+}
+@media (max-width:991px) {
+  #tor-life .section-280:has(> .container-full-20.reviews-image.no-max-width)::before {
+    background-image:url("https://cdn.prod.website-files.com/691facbe35fbba00c096f2b7/6a50edd16e606bc174f8ee34_29612f0a373042f809180167be75faa3_Tabs%20Icon%202.svg");
+  }
+}
+</style>
+  </div>
+  <div class="w-embed">
+    <style id="tor-home-edit-hero">
+/* Home | Designer canvas only. Each image and its matching copy share a row. */
+.w-embed:has(>style#tor-home-edit-hero){display:none!important}
+.wf-design-mode body:has(#tor-life #tl-main){margin-top:0!important}
+.wf-design-mode #tor-life #tl-main{--ed-gold:#dbb67a;--ed-line:#a78a534d;letter-spacing:normal}
+.wf-design-mode #tor-life #tl-main .torfh-hero{position:relative!important;inset:auto!important;height:auto!important;max-height:none!important;min-height:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(3,auto) auto auto;grid-template-areas:"copy1 photo1" "copy2 photo2" "copy3 photo3" "elena elena" "nav nav";align-items:stretch;overflow:visible!important;gap:1px 0;padding:clamp(106px,8.5vw,180px) 0 0;margin:0;background:#0b0a08;isolation:isolate}
+.wf-design-mode #tor-life #tl-main .torfh-hero > :is(.torfh-veil,.torfh-wash){display:none!important}
+.wf-design-mode #tor-life #tl-main .torfh-hero > :is(.torfh-estate,.torfh-kitchen,.torfh-family,.torfh-hero-introduction,.torfh-hero-buying-power,.torfh-hero-military){position:relative!important;display:block!important;inset:auto!important;z-index:auto!important;width:auto!important;height:auto!important;margin:0!important;min-width:0;align-self:stretch;opacity:1!important;visibility:visible!important;transform:none!important;overflow:visible!important;border-top:1px solid var(--ed-line);pointer-events:auto!important}
+.wf-design-mode #tor-life #tl-main .torfh-hero > :is(.torfh-hero-introduction,.torfh-hero-buying-power,.torfh-hero-military){background:linear-gradient(115deg,#15120e,#090908 77%);padding:clamp(24px,3.5vw,75px) clamp(20px,4vw,88px)!important}
+.wf-design-mode #tor-life #tl-main .torfh-hero > :is(.torfh-estate,.torfh-kitchen,.torfh-family){min-height:28vw;background:#0b0a08}
+.wf-design-mode #tor-life #tl-main .torfh-hero > :is(.torfh-estate,.torfh-kitchen,.torfh-family) > img{display:block!important;position:absolute!important;inset:0!important;object-fit:cover;width:100%!important;height:100%!important;max-width:none;opacity:1!important;z-index:1!important;pointer-events:auto!important;transform:none!important;animation:none!important}
+.wf-design-mode #tor-life #tl-main .torfh-hero > :is(.torfh-estate,.torfh-kitchen,.torfh-family)::after{position:absolute;z-index:2;top:0;bottom:0;left:0;width:12%;content:"";pointer-events:none;background:linear-gradient(90deg,#09090899,transparent)}
+.wf-design-mode #tor-life #tl-main .torfh-hero > :is(.torfh-hero-introduction,.torfh-hero-buying-power,.torfh-hero-military)::before{display:block;color:var(--ed-gold);font:600 clamp(10px,.78vw,15px)/1.3 Montserrat,sans-serif;letter-spacing:.23em;margin:0 0 clamp(18px,1.9vw,36px);pointer-events:none}
+.wf-design-mode #tor-life #tl-main .torfh-hero > .torfh-estate{grid-area:photo1!important}
+.wf-design-mode #tor-life #tl-main .torfh-hero > .torfh-hero-introduction{grid-area:copy1!important}
+.wf-design-mode #tor-life #tl-main .torfh-hero > .torfh-hero-introduction::before{content:"SLIDE  01  /  03"}
+.wf-design-mode #tor-life #tl-main .torfh-hero > .torfh-kitchen{grid-area:photo2!important}
+.wf-design-mode #tor-life #tl-main .torfh-hero > .torfh-hero-buying-power{grid-area:copy2!important}
+.wf-design-mode #tor-life #tl-main .torfh-hero > .torfh-hero-buying-power::before{content:"SLIDE  02  /  03"}
+.wf-design-mode #tor-life #tl-main .torfh-hero > .torfh-family{grid-area:photo3!important}
+.wf-design-mode #tor-life #tl-main .torfh-hero > .torfh-hero-military{grid-area:copy3!important}
+.wf-design-mode #tor-life #tl-main .torfh-hero > .torfh-hero-military::before{content:"SLIDE  03  /  03"}
+.wf-design-mode #tor-life #tl-main .torfh-hero .torfh-hero-eyebrow{font-size:clamp(10px,.8vw,18px);letter-spacing:.16em;width:100%;min-width:0}
+.wf-design-mode #tor-life #tl-main .torfh-hero .title-wrapper-16{margin:0;max-width:100%;align-items:flex-start;gap:3px;opacity:1!important}
+.wf-design-mode #tor-life #tl-main .torfh-hero .heading-245{font-size:clamp(9px,1.08vw,20px);letter-spacing:.19em;margin:0;line-height:1.4;white-space:normal;overflow-wrap:anywhere;color:#edc483}
+.wf-design-mode #tor-life #tl-main .torfh-hero .seperator-wrapper-2{padding:0;margin:0;width:100%;gap:8px}
+.wf-design-mode #tor-life #tl-main .torfh-hero .separator-icon-5{height:clamp(26px,2.75vw,55px);width:auto;max-width:100%;object-fit:contain}
+.wf-design-mode #tor-life #tl-main .torfh-hero .torfh-headline{font-size:clamp(30px,5.25vw,115px)!important;line-height:1.01;letter-spacing:-.045em;margin:1.3vw 0 1.7vw!important;text-transform:none;overflow-wrap:anywhere}
+.wf-design-mode #tor-life #tl-main .torfh-hero .torfh-hero-description{position:static;margin:0!important;padding:0!important;font-size:clamp(14px,1.36vw,28px);line-height:1.5;overflow-wrap:anywhere}
+.wf-design-mode #tor-life #tl-main .torfh-hero .torfh-hero-actions{margin:clamp(20px,2.2vw,40px) 0 0!important;padding:0!important;flex-wrap:wrap;gap:clamp(12px,2.1vw,45px)}
+.wf-design-mode #tor-life #tl-main .torfh-hero :is(.torfh-explore,.torfh-secondary){font-size:clamp(13px,1.1vw,24px);gap:clamp(8px,1vw,20px);height:auto;min-height:40px;padding-top:.9em;padding-bottom:.9em}
+.wf-design-mode #tor-life #tl-main .torfh-hero .torfh-chevron{width:1em;height:1em;font-size:1.12em}
+.wf-design-mode #tor-life #tl-main .torfh-hero > .torfh-ask-elena{grid-area:elena;position:relative!important;inset:auto!important;margin:1.5vw 4vw;justify-self:end}
+.wf-design-mode #tor-life #tl-main .torfh-hero > .torfh-chapter-navigation{grid-area:nav;position:relative!important;inset:auto!important;height:auto!important;margin:0 4vw;padding:2.6vw 0}
+.wf-design-mode #tor-life #tl-main .torfh-hero .torfh-chapter-2{opacity:1}
+@media(max-width:800px){
+.wf-design-mode #tor-life #tl-main .torfh-hero{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(8,auto);grid-template-areas:"photo1" "copy1" "photo2" "copy2" "photo3" "copy3" "elena" "nav";padding-top:94px}
+.wf-design-mode #tor-life #tl-main .torfh-hero > :is(.torfh-estate,.torfh-kitchen,.torfh-family){min-height:52vw}
+.wf-design-mode #tor-life #tl-main .torfh-hero .torfh-headline{font-size:10vw!important;margin:16px 0!important}
+.wf-design-mode #tor-life #tl-main .torfh-hero .heading-245{font-size:clamp(9px,2.5vw,15px)}
+.wf-design-mode #tor-life #tl-main .torfh-hero .torfh-explore{padding-left:14px;padding-right:14px}
+.wf-design-mode #tor-life #tl-main .torfh-hero .torfh-ask-elena{font-size:14px;margin:16px 6%;gap:10px;padding:6px 14px;border-radius:35px}
+.wf-design-mode #tor-life #tl-main .torfh-hero .torfh-headshot{width:32px;height:32px}
+.wf-design-mode #tor-life #tl-main .torfh-hero .torfh-chapter-navigation{flex-direction:column;gap:18px}
+.wf-design-mode #tor-life #tl-main .torfh-hero .torfh-chapters{width:100%;justify-content:space-between}
+.wf-design-mode #tor-life #tl-main .torfh-hero :is(.torfh-chapter,.torfh-chapter-2){flex-direction:column;align-items:flex-start;gap:6px}
+.wf-design-mode #tor-life #tl-main .torfh-hero :is(.torfh-thumbnail,.torfh-thumbnail-2){width:24vw;height:14vw;margin:0}
+.wf-design-mode #tor-life #tl-main .torfh-hero .torfh-h3{font-size:clamp(13px,3.6vw,23px)}
+.wf-design-mode #tor-life #tl-main .torfh-hero .torfh-micro{font-size:clamp(8px,1.6vw,11px)}
+}
+.wf-design-mode #tor-life #tl-main > .torfh-hero{isolation:isolate;--gold:#edc583;--paper:#fff8ed;--muted:#c2baad;--ink:#090908;color:#fff8ed;letter-spacing:normal;font:400 1.25vw/1.48 Barlow,sans-serif}
+.wf-design-mode #tor-life #tl-main > .torfh-hero :where(.separator-icon-5){max-width: 100px;max-height: 58px}
+.wf-design-mode #tor-life #tl-main > .torfh-hero :where(.torfh-scene){object-fit: cover;object-position: 66% 50%;width: 100%;height: 100%;display: block;position: absolute;inset: 0%}
+.wf-design-mode #tor-life #tl-main > .torfh-hero :where(.torfh-chapter-scene){z-index: 0;object-fit: cover;object-position: 66%center;width: 100%;height: 100%;position: absolute;inset: 0}
+.wf-design-mode #tor-life #tl-main > .torfh-hero :where(.torfh-headline){letter-spacing: -.3125vw;color: inherit;margin: 2.25vw 0 2.125vw 5vw;padding: 0;font-family: Cormorant Garamond, sans-serif;font-size: 8.6875vw;font-weight: 400;line-height: .91}
+.wf-design-mode #tor-life #tl-main > .torfh-hero :where(.torfh-hero-description){color: #efe8dd;letter-spacing: .1px;margin: 0;padding: 0 0 0 60px;font-family: Barlow, sans-serif;font-size: 1.375vw;font-weight: 400;line-height: 1.5}
+.wf-design-mode #tor-life #tl-main > .torfh-hero :where(.torfh-headshot){object-fit: cover;border: 1px solid #d9ae6b;border-radius: 50%;width: 3.25vw;height: 3.25vw}
+.wf-design-mode #tor-life #tl-main > .torfh-hero :where(.torfh-thumbnail){object-fit: cover;width: 7.25vw;height: 4.625vw;margin-left: .3125vw}
+.wf-design-mode #tor-life #tl-main > .torfh-hero :where(.torfh-h3){color: inherit;letter-spacing: 0 .4375vw;margin: 0;padding: 0;font-family: Cormorant Garamond, sans-serif;font-size: 1.875vw;font-weight: 400;line-height: 1.05}
+.wf-design-mode #tor-life #tl-main > .torfh-hero :where(.torfh-thumbnail-2){object-fit: cover;width: 7.25vw;height: 4.625vw}
+.wf-design-mode #tor-life #tl-main > .torfh-hero :is(h1,h3){white-space:normal;text-transform:none}
+.wf-design-mode #tor-life #tl-main > .torfh-hero .torfh-hero-description{position:static}
+.wf-design-mode #tor-life #tl-main{margin-top:0}
+.wf-design-mode #tor-life #tl-main>.torfh-hero :is(.torfh-wave,.torfh-progress,.torfh-dash,.line-separator){min-width:0!important;min-height:0!important;padding:0!important;outline:none!important}
+.wf-design-mode #tor-life #tl-main>.torfh-hero .torfh-wave{width:2.5vw!important;height:1.4vw!important;background:repeating-linear-gradient(90deg,#e8c088 0 1px,transparent 1px 4px)}
+.wf-design-mode #tor-life #tl-main>.torfh-hero .torfh-h3{white-space:nowrap;font-size:clamp(13px,1.75vw,38px)}
+.wf-design-mode #tor-life #tl-main>.torfh-hero .torfh-progress{width:33%!important;height:2px!important}
+.wf-design-mode #tor-life #tl-main>.torfh-hero .torfh-dash{height:1px!important}
+.wf-design-mode #tor-life #tl-main>.torfh-hero :is(.torfh-headline,.torfh-hero-description,.torfh-hero-actions){padding-left:0!important;margin-left:0!important}
+.wf-design-mode #tor-life #tl-main>.torfh-hero .torfh-headline{font-size:clamp(30px,5.25vw,115px)!important}
+.wf-design-mode #tor-life #tl-main>.torfh-hero .torfh-hero-description{font-size:clamp(14px,1.36vw,28px)}
+@media(max-width:800px){.wf-design-mode #tor-life #tl-main>.torfh-hero .torfh-headline{font-size:10vw!important}}
+</style>
+  </div>
+  <div class="w-embed w-script">
+    <style id="tor-home-buyerbrief">
+.w-embed:has(>style#tor-home-buyerbrief){display:none!important}
+#tor-life #tl-main>.torfh-buyerbrief,#tor-example{--gold:#edc583;--paper:#fff8ed;letter-spacing:normal;color:var(--paper);font:400 1.25vw/1.48 Barlow,sans-serif}
+#tor-life #tl-main>.torfh-buyerbrief{isolation:isolate;box-shadow:0 -1vw 2.5vw #09090870;background:radial-gradient(ellipse 410px 340px at 73% 46%,#67472035,transparent),linear-gradient(#090908,#10100f)}
+#tor-life #tl-main>.torfh-buyerbrief h2{font:400 5.125vw/1 'Cormorant Garamond',serif;color:inherit;letter-spacing:-.1875vw;margin:1.625vw 0 1.625vw -.1875vw;white-space:normal}
+#tor-life #tl-main>.torfh-buyerbrief p{font:400 1.375vw/1.54 Barlow,sans-serif;letter-spacing:normal;color:#d0cbc3;position:static;max-width:31.5625vw}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-instrument{flex:none}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-amount{font-variant-numeric:normal}
+#tor-life #tl-main>.torfh-buyerbrief [role=button],#tor-example button{cursor:pointer}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-chevron{color:inherit;flex-shrink:0}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-chevron svg{width:100%;height:auto}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-link,#tor-life #tl-main>.torfh-buyerbrief .arrow{transition:transform .45s,color .4s}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-link:hover{color:var(--gold)}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-link:hover .arrow{transform:translateX(.3125vw)}
+#tor-life #tl-main>.torfh-buyerbrief .tick,#tor-life #tl-main>.torfh-buyerbrief .indicator{position:absolute;pointer-events:none;transform-origin:center center}
+#tor-life #tl-main>.torfh-buyerbrief .tick.off{background:#504b43!important}
+#tor-life #tl-main>.torfh-buyerbrief .tick.hot{box-shadow:0 0 10px #ffc159}
+#tor-life #tl-main>.torfh-buyerbrief .indicator{background:#fff0cc;border:3px solid #e6be78;border-radius:50%;box-shadow:0 0 12px 5px #e1a74299,0 0 65px 20px #d89437a6}
+#tor-life #tl-main>.torfh-buyerbrief [role=button]:focus-visible,#tor-example :focus-visible{outline:2px solid #edc583;outline-offset:5px}
+@media(max-width:900px){
+#tor-life #tl-main>.torfh-buyerbrief :where(.torfh-chevron){width:22px;height:17px;font-size:22px}
+#tor-life #tl-main>.torfh-buyerbrief :where(.torfh-dash){width:54px}
+#tor-life #tl-main>.torfh-buyerbrief{height:742px;padding:0 105px;background:radial-gradient(ellipse 410px 340px at 73% 46%,#67472035,transparent),linear-gradient(#090908,#10100f)}
+#tor-life #tl-main>.torfh-buyerbrief :where(.torfh-buyerbrief-story){width:650px}
+#tor-life #tl-main>.torfh-buyerbrief :where(.torfh-eyebrow){font-size:12px;letter-spacing:3.1px;gap:18px}
+#tor-life #tl-main>.torfh-buyerbrief :where(.torfh-h2){margin:26px 0 26px -3px;font-size:82px;letter-spacing:-3px}
+#tor-life #tl-main>.torfh-buyerbrief :where(.torfh-p){max-width:505px;font-size:22px}
+#tor-life #tl-main>.torfh-buyerbrief :where(.torfh-link){gap:19px;font-size:18px;padding:10px 0;margin-top:32px}
+#tor-life #tl-main>.torfh-buyerbrief :where(.torfh-instrument){width:650px;height:590px}
+#tor-life #tl-main>.torfh-buyerbrief :where(.torfh-dial){width:650px;height:590px}
+#tor-life #tl-main>.torfh-buyerbrief :where(.torfh-micro-2){font-size:11px;letter-spacing:2.2px;gap:18px;margin-top:188px}
+#tor-life #tl-main>.torfh-buyerbrief :where(.torfh-amount){font-size:105px;letter-spacing:-4px;margin:12px 0 8px}
+#tor-life #tl-main>.torfh-buyerbrief :where(.torfh-sub){gap:5px;font-size:19px}
+#tor-life #tl-main>.torfh-buyerbrief :where(.torfh-balance){bottom:64px;width:620px}
+#tor-life #tl-main>.torfh-buyerbrief :where(.torfh-value){font-size:41px;margin:4px 0 13px}
+#tor-life #tl-main>.torfh-buyerbrief :where(.torfh-micro-3){font-size:11px;letter-spacing:1.8px;gap:18px}
+#tor-life #tl-main>.torfh-buyerbrief :where(.torfh-remaining){font-size:41px;margin:4px 0 13px}
+#tor-life #tl-main>.torfh-buyerbrief :where(.torfh-note){font-size:15px}
+#tor-life #tl-main>.torfh-buyerbrief{font-size:20px;height:auto;padding:80px 7% 66px;display:flex;flex-direction:column;align-items:flex-start;overflow:clip}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-eyebrow{font-size:10px;letter-spacing:2.3px;gap:12px}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-dash{width:34px}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-chevron{width:17px}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-buyerbrief-story{width:100%;max-width:580px;margin:auto}
+#tor-life #tl-main>.torfh-buyerbrief h2{font-size:clamp(54px,12vw,74px);letter-spacing:-2px;margin:26px 0 26px -3px}
+#tor-life #tl-main>.torfh-buyerbrief p{font-size:18px;max-width:505px}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-link{margin-top:17px}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-instrument{margin:33px auto 0;width:100%;height:calc(590px * var(--ds,1))}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-dial{transform-origin:top left;transform:scale(var(--ds,1));left:calc((100% - 650px * var(--ds,1))/2)}
+#tor-life #tl-main>.torfh-buyerbrief :is(.torfh-micro-2,.torfh-micro-3){font-size:clamp(12px,calc(9px / var(--ds,1)),21px);letter-spacing:1.4px}
+#tor-life #tl-main>.torfh-buyerbrief :is(.torfh-note,.torfh-sub){font-size:calc(14px / var(--ds,1))}
+}
+.wf-design-mode #tor-life #tl-main>.torfh-buyerbrief .torfh-dash{min-width:0!important;min-height:0!important;padding:0!important;outline:none!important}
+@media(max-width:900px){.wf-design-mode #tor-life #tl-main>.torfh-buyerbrief .torfh-instrument{height:min(78vw,590px)}.wf-design-mode #tor-life #tl-main>.torfh-buyerbrief .torfh-dial{width:100%;height:100%;left:auto;transform:none;justify-content:center}.wf-design-mode #tor-life #tl-main>.torfh-buyerbrief .torfh-micro-2{margin-top:0}.wf-design-mode #tor-life #tl-main>.torfh-buyerbrief .torfh-amount{font-size:min(14vw,105px)}.wf-design-mode #tor-life #tl-main>.torfh-buyerbrief .torfh-balance{width:100%;bottom:8vw}.wf-design-mode #tor-life #tl-main>.torfh-buyerbrief :is(.torfh-value,.torfh-remaining){font-size:5vw}}
+#tor-example{font-size:20px}
+#tor-example h2{text-transform:none}
+#tor-example p{position:static;letter-spacing:normal}
+html:has(#tor-example[open]),body:has(#tor-example[open]){overflow:hidden}
+@keyframes torExampleIn{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#tor-example[open]{animation:none!important}#tor-life #tl-main>.torfh-buyerbrief *{transition:none!important}}
+#tor-example,#tor-example *{box-sizing:border-box;margin:0}
+#tor-example button{background:none;border:0;color:inherit;cursor:pointer;padding:0;font:inherit}
+#tor-example h2{font:400 52px/1 'Cormorant Garamond',serif;color:inherit}
+#tor-example em{color:var(--gold)}
+#tor-example .btn{position:relative;overflow:hidden}
+#tor-example .flex,#tor-example .btn{display:flex;align-items:center}
+#tor-example input{background:transparent}
+#tor-example .arrow{width:22px;height:auto}
+#tor-example .flex,#tor-example .btn{display:flex;align-items:center}
+#tor-example .arrow{width:22px;display:inline-block;height:auto}
+#tor-example .micro{font:600 12px/1.4 Montserrat;letter-spacing:3.1px;text-transform:uppercase;color:var(--gold);gap:18px}
+#tor-example .flex{gap:36px;margin-top:40px}
+#tor-example .btn{height:63px;padding:0 32px;gap:32px;background:linear-gradient(110deg,#c99b53,#f7d99d 49%,#d5aa68);color:#171008;font:600 17px Barlow;justify-content:center}
+#tor-example .link{color:#f3dbaf;display:inline-flex;align-items:center;gap:19px;font:500 18px Barlow;border-bottom:1px solid #cca9738c;padding:10px 0}
+#tor-example{padding:0;width:min(575px,93vw);max-height:90dvh;margin:auto;background:linear-gradient(140deg,#211d16,#0f0e0c 55%);border:1px solid #b594605c;box-shadow:0 30px 80px #0008;color:var(--paper);overflow:auto;overscroll-behavior:contain}
+#tor-example[open]{animation:torExampleIn .45s cubic-bezier(.21,1,.3,1)}
+#tor-example::backdrop{background:#040403bf;backdrop-filter:blur(8px)}
+#tor-example .close{position:absolute;right:16px;top:15px;width:38px;height:38px;border-radius:50%;border:1px solid #cfaf7764;font:300 27px Barlow;background:#111b;z-index:3}
+#tor-example-body{padding:46px 40px 36px}
+#tor-example-body .micro{font-size:10px;letter-spacing:2.5px;padding-right:20px}
+#tor-example-body h2{font-size:clamp(38px,5vw,56px);letter-spacing:-1.8px;margin:18px 0 20px;line-height:1.02}
+#tor-example-body p{font-size:18px;color:#dbd4c8;line-height:1.5;margin:10px 0}
+#tor-example-body .btn{height:52px;padding:0 22px;font-size:16px;gap:16px}
+#tor-example-body .flex{gap:20px;margin-top:24px;flex-wrap:wrap}
+#tor-example-body label{display:flex;align-items:center;justify-content:space-between;font-size:16px;margin:19px 0 7px}
+#tor-example-body output,#tor-example-body .total{color:var(--gold);font-weight:500}
+#tor-example-body input[type=range]{width:100%;accent-color:var(--gold);cursor:pointer}
+#tor-example-body .total{padding:18px 0 0;border-top:1px solid #b49c7640;margin-top:17px;font-size:19px}
+#tor-example-body .fine{font-size:15px;color:#b8afa1}
+#tor-example-body .link{font-size:16px}
+@media (max-width:520px){#tor-example-body{padding:46px 22px 28px}
+#tor-example-body .flex{gap:14px}
+}
+#tor-example{letter-spacing:normal}
+#tor-example h2{text-transform:none}
+#tor-example p{position:static;letter-spacing:normal}
+#tor-example-body label{font:400 16px/1.48 Barlow,sans-serif;letter-spacing:normal;text-transform:none;color:inherit}
+#tor-example-body .micro{padding-right:32px}
+#tor-life #tl-main>.torfh-buyerbrief{min-height:100svh}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-link{cursor:pointer;border:0;border-bottom:1px solid #cca9738c;background:none}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-dial{cursor:pointer}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-dial:focus-visible,#tor-life #tl-main>.torfh-buyerbrief .torfh-link:focus-visible{outline:2px solid #edc583;outline-offset:4px}
+#tor-life #tl-main>.torfh-buyerbrief .band-title{position:absolute;bottom:10.2vw;font:600 .68vw/1.4 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.12vw;color:#edc583}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-note{width:100%;text-align:center}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-balance{bottom:3.7vw}
+#tor-example{color-scheme:dark;max-height:min(94dvh,1100px);scrollbar-width:thin;scrollbar-color:#735e3b #13110f}
+#tor-example-body input[type=range]{color-scheme:light}
+#tor-example-body .moneyrow{display:flex;justify-content:space-between;gap:4px;align-items:baseline;margin-bottom:4px}
+#tor-example-body .moneyrow.second{margin-top:16px}
+#tor-example-body .moneyrow label,#tor-example-body .twocol label{display:block;margin:0;font-size:16px}
+#tor-example-body label small,#tor-example-body .helper,#tor-example-body .fine{font:400 14px/1.45 Barlow,sans-serif;color:#bdb5a8}
+#tor-example-body .helper{margin:4px 0 0}
+#tor-example-body .editable{font:500 17px Barlow;color:var(--gold);white-space:nowrap;border-bottom:1px dotted #dfbc7a66}
+#tor-example-body .editable input{font:inherit;outline-offset:1px;min-width:1ch;max-width:9ch;border:none;padding:0;color:inherit;text-align:right;font-variant-numeric:tabular-nums}
+#tor-example-body .twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 22px;margin:17px 0 0}
+#tor-example-body .twocol label{font-size:15px;margin-bottom:6px}
+#tor-example-body .cashbox,#tor-example-body select,#tor-example-body input[type=number]{width:100%;border:1px solid #b594605c;color:var(--paper);background:#1a1713;font:400 16px Barlow;letter-spacing:0;padding:0 12px;display:flex;align-items:center;height:42px;border-radius:0;gap:4px}
+#tor-example-body .cashbox input{width:100%;min-width:0;padding:0;border:none;color:inherit;font:inherit;outline:0}
+#tor-example-body .cashbox:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+#tor-example-body summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;font:400 15px/1.45 Barlow;color:#c9c0b1}
+#tor-example-body summary::-webkit-details-marker{display:none}
+#tor-example-body summary .toggle{color:var(--gold);display:flex;align-items:center;gap:9px;font-weight:500}
+#tor-example-body summary i{width:8px;height:8px;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:translate(-2px,-2px) rotate(45deg)}
+#tor-example-body [open] summary i{transform:translate(-2px,2px) rotate(225deg)}
+#tor-example-body #tor-bb-adjust{margin-top:17px}
+#tor-example-body details .helper{margin-top:13px}
+#tor-example-body .total{padding-top:15px;margin:16px 0 3px;line-height:1.35;font-size:20px}
+#tor-example-body .range{font-size:17px;line-height:1.38;margin:0;color:#faf3e6}
+#tor-example-body .fine{margin:6px 0}
+#tor-example-body #tor-bb-explain{margin-top:8px}
+#tor-example-body #tor-bb-explain summary{color:#f3dbaf;font-size:14px;justify-content:start;gap:13px;width:max-content}
+#tor-example-body dl{color:#d8cdbc;margin-top:10px;font-size:15px}
+#tor-example-body dl div{display:flex;justify-content:space-between;padding-top:4px}
+#tor-example-body dd{font-variant-numeric:tabular-nums;color:var(--paper)}
+#tor-example button[disabled]{opacity:.45;cursor:default}
+#tor-example [hidden]{display:none!important}
+#tor-example-body .flex{margin-top:20px}
+#tor-example-body [aria-invalid=true]{outline:1px solid #e49d70}
+@media(max-width:900px){
+ #tor-life #tl-main>.torfh-buyerbrief .band-title{bottom:161px;font-size:clamp(12px,calc(9px / var(--ds,1)),21px);letter-spacing:1.5px}
+ #tor-life #tl-main>.torfh-buyerbrief .torfh-balance{bottom:60px}
+ #tor-life #tl-main>.torfh-buyerbrief .torfh-link{font-size:17px;gap:16px;padding:9px 0}
+ #tor-life #tl-main>.torfh-buyerbrief{justify-content:center;padding-top:50px;padding-bottom:36px}
+ #tor-life #tl-main>.torfh-buyerbrief .torfh-note{font-size:calc(12px / var(--ds,1))}
+ #tor-life #tl-main>.torfh-buyerbrief .torfh-sub{font-size:calc(14px / var(--ds,1))}
+}
+@media(max-width:520px){
+ #tor-example-body{padding:40px 18px 24px}
+ #tor-example-body h2{font-size:clamp(32px,9.4vw,43px);margin-top:15px}
+ #tor-example-body .micro{font-size:9px;letter-spacing:1.7px}
+ #tor-example-body .twocol{gap:12px}
+ #tor-example-body .twocol label{font-size:14px}
+ #tor-example-body .moneyrow label{font-size:15px}
+ #tor-example-body label small{display:block;font-size:12px}
+ #tor-example-body .fine,#tor-example-body .helper{font-size:13px}
+ #tor-example-body .range{font-size:15.5px}
+ #tor-example-body summary{font-size:14px}
+ #tor-example-body .btn{gap:10px;padding:0 14px}
+ #tor-example-body .link{gap:10px}
+ #tor-example-body .total{font-size:18px}
+ #tor-example-body .twocol>div{display:flex;flex-direction:column;justify-content:end}
+ #tor-example-body .cashbox,#tor-example-body input[type=number],#tor-example-body select{padding-inline:8px}
+}
+#tor-life #tl-main>.torfh-buyerbrief h2{text-transform:none}
+#tor-example{max-width:calc(100vw - 22px)}
+#tor-example-body .editable input{max-width:10ch}
+#tor-example-body .cashbox input::placeholder,#tor-example-body input[type=number]::placeholder{color:#ada394;opacity:1}
+@media(max-width:365px){
+ #tor-life #tl-main>.torfh-buyerbrief .torfh-micro-2{margin-top:160px}
+ #tor-life #tl-main>.torfh-buyerbrief .torfh-sub{font-size:calc(12px / var(--ds,1))}
+ #tor-life #tl-main>.torfh-buyerbrief .torfh-amount{margin:8px 0 3px}
+ #tor-example-body{padding:36px 15px 21px}
+ #tor-example-body .twocol label{font-size:13px}
+ #tor-example-body .moneyrow label{font-size:14px}
+ #tor-example-body .total{font-size:17px}
+ #tor-example-body .range,#tor-example-body summary{font-size:14px}
+ #tor-example-body h2{margin:12px 0 18px}
+ #tor-example-body .moneyrow.second{margin-top:10px}
+ #tor-example-body .micro{letter-spacing:1.25px}
+ #tor-example-body .twocol{margin-top:12px}
+ #tor-example-body .flex{margin-top:12px;gap:9px}
+ #tor-example-body .btn{height:44px}
+}
+/* Isolate the preview from the homepage's generic section and dialog defaults. */
+#tor-life #tl-main>.torfh-buyerbrief{border:0;border-radius:0;color-scheme:dark}
+#tor-life #tl-main>.torfh-buyerbrief .torfh-link{text-align:center}
+#tor-example{border-radius:0}
+#tor-example .close{display:block}
+#tor-example-body details{font:inherit}
+#tor-example-body summary{min-height:0}
+#tor-example-body input[type=range]{line-height:normal}
+#tor-example-body .flex{justify-content:space-between;padding:0}
+</style>
+    <template id="tor-bb-template">
+      <dialog id="tor-example" aria-labelledby="tor-example-title">
+        <button class="close" id="tor-bb-close" aria-label="Close">×</button>
+        <div id="tor-example-body">
+          <div class="micro">BuyerBrief / Affordability</div>
+          <h2 id="tor-example-title">Your monthly <em>budget.</em></h2>
+          <form id="tor-bb-entries" autocomplete="off" novalidate="">
+            <div class="moneyrow"><label for="tor-bb-gross">Monthly household income <small>before taxes</small></label><span class="editable">$<input id="tor-bb-gross" inputmode="numeric" value="11,800" maxlength="9"></span></div>
+            <input type="range" min="0" max="25000" step="1" id="tor-bb-grossRange" value="11800" aria-label="Monthly household income before taxes">
+            <div class="moneyrow second"><label for="tor-bb-living">Total monthly spending</label><span class="editable">$<input id="tor-bb-living" inputmode="numeric" value="3,345" maxlength="9" aria-describedby="tor-bb-spending-help"></span></div>
+            <input type="range" min="0" max="10000" step="1" id="tor-bb-livingRange" value="3345" aria-label="Total monthly spending" aria-describedby="tor-bb-spending-help">
+            <div class="helper" id="tor-bb-spending-help">Include debt payments. Exclude your current rent or mortgage.</div>
+            <div class="twocol">
+              <div><label for="tor-bb-debt">Monthly debt payments</label>
+                <div class="cashbox">$<input id="tor-bb-debt" inputmode="numeric" maxlength="9" value="0" aria-describedby="tor-bb-spending-help" aria-errormessage="tor-bb-warning"></div>
+              </div>
+              <div><label for="tor-bb-score">Credit score range</label><select id="tor-bb-score">
+                  <option value="780">780–850</option>
+                  <option value="760">760–779</option>
+                  <option value="740" selected="">740–759</option>
+                  <option value="720">720–739</option>
+                  <option value="700">700–719</option>
+                  <option value="680">680–699</option>
+                  <option value="660">660–679</option>
+                  <option value="640">640–659</option>
+                  <option value="620">620–639</option>
+                  <option value="600">Below 620</option>
+                </select></div>
+            </div>
+            <details id="tor-bb-adjust">
+              <summary><span id="tor-bb-summary">Loan assumptions</span><span class="toggle">Edit <i></i></span></summary>
+              <div class="twocol">
+                <div><label for="tor-bb-net">Take-home pay / mo</label>
+                  <div class="cashbox">$<input id="tor-bb-net" inputmode="numeric" placeholder="Optional" maxlength="9"></div>
+                </div>
+                <div><label for="tor-bb-down">Down payment</label>
+                  <div class="cashbox">$<input id="tor-bb-down" inputmode="numeric" maxlength="9" value="25,000"></div>
+                </div>
+                <div><label for="tor-bb-program">30-year fixed loan</label><select id="tor-bb-program">
+                    <option value="conventional">Conventional</option>
+                    <option value="first">VA · First use</option>
+                    <option value="subsequent">VA · Subsequent</option>
+                    <option value="exempt">VA · Fee exempt</option>
+                  </select></div>
+                <div><label for="tor-bb-rate">Rate override (%)</label><input type="number" inputmode="decimal" id="tor-bb-rate" min="0" max="30" step=".0001" placeholder="Automatic"></div>
+                <div><label for="tor-bb-tax">Annual property tax (%)</label><input type="number" inputmode="decimal" id="tor-bb-tax" value="1.2" min="0" max="10" step=".001" required=""></div>
+                <div><label for="tor-bb-insurance">Annual insurance (%)</label><input type="number" inputmode="decimal" id="tor-bb-insurance" value="0.5" min="0" max="10" step=".001" required=""></div>
+                <div><label for="tor-bb-hoa">Monthly HOA dues</label>
+                  <div class="cashbox">$<input id="tor-bb-hoa" inputmode="numeric" value="0" maxlength="7"></div>
+                </div>
+              </div>
+              <div class="helper">Add take-home pay after payroll deductions for a tighter estimate. Include planned savings and debt payments in total spending. Enter only the portion going to required loan and credit card payments in the debt field.</div>
+              <div class="helper">Rates and insurance are examples. VA options assume eligibility and finance any applicable funding fee. No credit check. Values stay in this tab.</div>
+            </details>
+            <div id="tor-bb-response" aria-live="polite">
+              <p class="total" id="tor-bb-total"></p>
+              <p class="range" id="tor-bb-range"></p>
+              <p class="fine" id="tor-bb-warning"></p>
+            </div>
+            <details id="tor-bb-explain">
+              <summary>How we estimated this <span class="toggle"><i></i></span></summary>
+              <div class="helper" id="tor-bb-calculation"></div>
+              <dl id="tor-bb-breakdown"></dl>
+              <div class="helper">We use the lowest of 28% of gross income, 36% of gross income less debt payments, and income left after total spending and a $500 cushion. Debt is already part of total spending. For the preferred price, we leave another $500 each month.</div>
+              <div class="helper">Credit helps estimate the interest rate and mortgage insurance. The target is the lower end of the range. Less expensive homes can fit too. Closing costs, cash reserves and lender approval require a separate review.</div>
+            </details>
+            <div class="flex"><button class="btn" id="tor-bb-view" type="submit">View the dial <svg class="arrow" width="32" height="22" viewbox="0 0 32 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M31 10.6296H1.52632M31 10.6296L21.4211 1M31 10.6296L21.4211 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg></button><button class="link" id="tor-bb-reset" type="button">Reset <svg class="arrow" width="32" height="22" viewbox="0 0 32 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M31 10.6296H1.52632M31 10.6296L21.4211 1M31 10.6296L21.4211 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg></button></div>
+          </form>
+        </div>
+      </dialog>
+    </template>
+    <script>
+(() => {
+"use strict";
+// The 30-year conventional and VA purchase paths used by the section 02 preview.
+// Planning data and cent-rounding rules from TheWing.ai 905235a416d11437690d8933042bf18149b475dc.
+// Rates are illustrative percentages, not live lender quotes.
+const BASE_RATE = 6.1;
+const VA_SPREAD_PCT = [0, 0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875];
+const CREDIT_MINIMUMS = [780, 760, 740, 720, 700, 680, 660, 640, 620];
+const LTV_MAXIMUMS = [30, 60, 70, 75, 80, 85, 90, 95, 97];
+const CONVENTIONAL_SPREAD_PCT = [
+  [0, 0, 0, 0, 0.125, 0.125, 0, 0, 0],
+  [0, 0, 0, 0.125, 0.25, 0.25, 0.125, 0.125, 0.125],
+  [0, 0, 0.125, 0.25, 0.375, 0.375, 0.25, 0.25, 0.25],
+  [0, 0, 0.25, 0.375, 0.5, 0.5, 0.375, 0.375, 0.375],
+  [0, 0, 0.375, 0.5, 0.625, 0.625, 0.5, 0.5, 0.5],
+  [0, 0, 0.5, 0.625, 0.875, 0.875, 0.75, 0.75, 0.75],
+  [0, 0, 0.625, 0.875, 1.125, 1.125, 1.0, 1.0, 1.0],
+  [0, 0, 0.875, 1.125, 1.375, 1.375, 1.25, 1.25, 1.25],
+  [0, 0.125, 1.125, 1.375, 1.5, 1.625, 1.5, 1.5, 1.5],
+];
+const PMI_ANNUAL_PCT = [
+  [0.16, 0.28, 0.44, 0.6],
+  [0.2, 0.35, 0.55, 0.75],
+  [0.25, 0.45, 0.7, 0.9],
+  [0.3, 0.55, 0.85, 1.05],
+  [0.4, 0.65, 1.05, 1.25],
+  [0.5, 0.85, 1.3, 1.5],
+  [0.65, 1.1, 1.65, 1.85],
+  [0.8, 1.3, 1.95, 2.15],
+  [0.95, 1.5, 2.25, 2.45],
+];
+function creditIndex(score) {
+  if (score === null || score === undefined) return null;
+  const i = CREDIT_MINIMUMS.findIndex((min) => score >= min);
+  return i < 0 ? 8 : i;
+}
+function ltvIndex(ltv) {
+  const i = LTV_MAXIMUMS.findIndex((max) => ltv <= max + 1e-10);
+  return i < 0 ? LTV_MAXIMUMS.length - 1 : i;
+}
+// Invert a canonical mortgage quote; callers own the loan/cost assumptions.
+function purchasePriceForPayment(target, quote, minimum = 100, maximum = 5000000) {
+  if (!(target > 0) || minimum > maximum) return null;
+  if (quote(minimum).monthlyHousing > target) return null;
+  let low = minimum,
+    high = maximum;
+  for (let i = 0; i < 32; i++) {
+    const middle = (low + high) / 2;
+    if (quote(middle).monthlyHousing <= target) low = middle;
+    else high = middle;
+  }
+  const price = Math.floor(low / 100) * 100;
+  if (price < minimum) return null;
+  const result = quote(price);
+  return { price, ...result, capped: low >= maximum - 1 };
+}
+// Match the distinct budget, mortgage and VA rounding steps in the preview.
+const cents = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+const mortgageRound = (n) => Math.round(n * 100) / 100;
+const vaRound = (n) => Number(n.toFixed(2));
+function principalInterest(loan, rate) {
+  if (!rate) return loan / 360;
+  const monthly = rate / 100 / 12;
+  const factor = Math.pow(1 + monthly, 360);
+  return (loan * monthly * factor) / (factor - 1);
+}
+function vaFeeRate(program, downPercent) {
+  if (program === 'exempt') return 0;
+  if (downPercent >= 10) return 0.0125;
+  if (downPercent >= 5 && downPercent <= 9.999999) return 0.015;
+  return program === 'subsequent' ? 0.033 : 0.0215;
+}
+function quoteAtPrice(price, { score, down, rate, program, tax, insurance, hoa }) {
+  const va = program !== 'conventional';
+  const round = va ? vaRound : mortgageRound;
+  const loan = round(price - down);
+  const row = creditIndex(score);
+  const col = ltvIndex(((price - down) / price) * 100);
+  const spread = va ? VA_SPREAD_PCT[row] : CONVENTIONAL_SPREAD_PCT[row][col];
+  const noteRate = Number((rate ?? (va && !loan ? 0 : BASE_RATE + spread)).toFixed(4));
+  const downPercent = (down / price) * 100;
+  const fee = va ? vaRound(loan * vaFeeRate(program, downPercent)) : 0;
+  const ltv = 100 - downPercent;
+  const bucket = ltv <= 85 + 1e-10 ? 0 : ltv <= 90 + 1e-10 ? 1 : ltv <= 95 + 1e-10 ? 2 : 3;
+  const items = {
+    principalInterest: round(principalInterest(round(loan + fee), noteRate)),
+    propertyTax: mortgageRound(cents((price * tax) / 100) / 12),
+    insurance: mortgageRound(cents((price * insurance) / 100) / 12),
+    hoa: mortgageRound(hoa),
+    mortgageInsurance:
+      va || downPercent >= 20 ? 0 : mortgageRound((loan * (PMI_ANNUAL_PCT[row][bucket] / 100)) / 12),
+    otherOwnership: 0,
+  };
+  const monthlyHousing = mortgageRound(Object.values(items).reduce((total, amount) => total + amount, 0));
+  items.mortgagePayment = items.totalHousing = monthlyHousing;
+  return { monthlyHousing, rate: noteRate, items, fee };
+}
+function estimate(s) {
+  const { gross, living: totalSpending, debt, score, down, rate, net, program, tax, insurance } = s;
+  if (!gross) throw Error('Enter your monthly income before taxes.');
+  if (net !== null && net > gross)
+    throw Error('Check your take-home pay. It exceeds the income before taxes.');
+  if (!Number.isFinite(totalSpending) || totalSpending < 0)
+    throw Error('Enter total monthly spending, including debt payments.');
+  if (!Number.isFinite(debt) || debt < 0)
+    throw Error('Enter the debt payments included in your monthly spending.');
+  if (debt > totalSpending)
+    throw Object.assign(
+      new Error('Monthly debt payments cannot exceed total monthly spending. Check both amounts.'),
+      { field: 'debt' },
+    );
+  // Spending already includes required debt. Debt affects the DTI limit
+  // separately, but must never be subtracted again from available cash.
+  const remainingBeforeHousing = cents((net ?? gross) - totalSpending);
+  const cash = cents(remainingBeforeHousing - 500);
+  const housing28 = cents(gross * 0.28);
+  const totalDebt36 = cents(gross * 0.36 - debt);
+  const upper = Math.max(0, Math.min(housing28, totalDebt36, cash));
+  const target = Math.max(0, cents(upper - 500));
+  if (upper <= 0)
+    throw Error('No housing payment fits after expenses, debt and the monthly cushion. Check your figures.');
+  const va = program !== 'conventional';
+  if (score < 620 && !va)
+    throw Error(
+      'This conventional example needs a score of 620 or more to model pricing. Ask a lender for a rate and mortgage insurance estimate.',
+    );
+  if (score < 620 && va && rate === null)
+    throw Error('Enter a VA rate in the assumptions to test this credit range.');
+  const priceFloor = Math.max(100, Math.ceil(down / 100) * 100);
+  const quote = (raw) => quoteAtPrice(cents(raw), s);
+  const ceiling = Math.min(
+    10000000,
+    ...[tax, insurance].filter((x) => x > 0).map((x) => Math.floor(1e8 / x)),
+  );
+  const hi = purchasePriceForPayment(upper, quote, priceFloor, ceiling);
+  const lo = purchasePriceForPayment(target, quote, priceFloor, ceiling);
+  if (!hi) throw Error('No price fits these costs. Check your down payment, taxes and monthly expenses.');
+  const limited = !va && down < hi.price * 0.03;
+  return {
+    target,
+    upper,
+    lo,
+    hi,
+    limited,
+    va,
+    remainingBeforeHousing,
+    source:
+      cash === upper
+        ? 'Cash after total spending and the cushion'
+        : totalDebt36 === upper
+          ? 'The debt-to-income guideline'
+          : 'The housing share of gross income',
+  };
+}
+// Keep the existing Designer story, CTA, dial and editable metrics in place.
+function mountBuyerBrief() {
+  const section = document.querySelector('#tor-life #tl-main > .torfh-buyerbrief');
+  if (!section || section.dataset.briefReady || document.documentElement.classList.contains('wf-design-mode'))
+    return;
+  const template = document.getElementById('tor-bb-template');
+  const dlg = template.content.querySelector('#tor-example');
+  const nodes = {
+    opener: 'link',
+    dial: 'dial',
+    heading: 'micro-2',
+    payment: 'amount',
+    limitline: 'sub',
+    limit: 'monthly',
+    preferred: 'value',
+    ceiling: 'remaining',
+    basis: 'note',
+    chevron: 'chevron',
+    balance: 'balance',
+  };
+  const parts = Object.fromEntries(
+    Object.entries(nodes).map(([id, name]) => [id, section.querySelector('.torfh-' + name)]),
+  );
+  if (!dlg || Object.values(parts).some((node) => !node)) return;
+  section.dataset.briefReady = '1';
+  document.body.append(dlg);
+  const el = (id) => parts[id] ?? dlg.querySelector('#tor-bb-' + id);
+  const set = (id, text) => (el(id).textContent = text),
+    form = el('entries');
+  el('chevron').replaceChildren(dlg.querySelector('.arrow').cloneNode(true));
+  const band = document.createElement('div');
+  band.className = 'band-title';
+  band.textContent = 'Provisional home-price range';
+  el('balance').before(band);
+  const money = (v, n = 0) =>
+    v == null
+      ? '—'
+      : v.toLocaleString('en-US', {
+          style: 'currency',
+          currency: 'USD',
+          maximumFractionDigits: n,
+          minimumFractionDigits: n,
+        });
+  const amount = (v) => Number(v.replace(/,/g, ''));
+  const compact = (n) =>
+    Number(n.toFixed(4)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 }) +
+    '%';
+  const d = el('dial'),
+    ticks = [],
+    dot = document.createElement('div');
+  for (let i = 0; i <= 120; i++) {
+    let deg = -114 + i * 1.9,
+      rad = (deg * Math.PI) / 180,
+      h = i % 10 === 0 ? 39 : i % 5 === 0 ? 27 : 16,
+      dist = 255 - h / 2;
+    let node = document.createElement('div');
+    node.className = 'tick';
+    Object.assign(node.style, {
+      left: (325 + Math.sin(rad) * dist) / 6.5 + '%',
+      top: (291 - Math.cos(rad) * dist - h / 2) / 5.9 + '%',
+      height: h / 5.9 + '%',
+      width: (i % 10 === 0 ? 2 : 1.4) / 6.5 + '%',
+      background: i % 5 === 0 ? '#f6d69e' : '#d0a15e',
+      transform: 'rotate(' + deg + 'deg)',
+    });
+    d.append(node);
+    ticks.push(node);
+  }
+  dot.className = 'indicator';
+  dot.style.width = '2.46154%';
+  dot.style.height = '2.71186%';
+  d.append(dot);
+  function fit() {
+    d.closest('section').style.setProperty(
+      '--ds',
+      Math.min(1, (document.documentElement.clientWidth * 0.86) / 650),
+    );
+  }
+  fit();
+  addEventListener('resize', fit);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let swept = false;
+  let data = null,
+    frame,
+    isExample = true;
+  function paint(t = 1) {
+    const low = data?.lo,
+      v = low?.monthlyHousing;
+    const f = low ? Math.min(1, (v / data.upper) * t) : 0,
+      a = ((f * 228 - 114) * Math.PI) / 180;
+    for (let [i, k] of ticks.entries()) {
+      k.classList.toggle('off', !low || i > Math.floor(f * 120));
+      k.classList.toggle('hot', !!low && i === Math.floor(f * 120));
+    }
+    dot.hidden = !low;
+    dot.style.left = (317 + Math.sin(a) * 245) / 6.5 + '%';
+    dot.style.top = (283 - Math.cos(a) * 245) / 5.9 + '%';
+    set('payment', low ? money(v * t) : '—');
+    set('preferred', low ? money(low.price * t) : '—');
+    set('ceiling', data?.hi ? money(data.hi.price * t) : '—');
+  }
+  function animate() {
+    swept = true;
+    cancelAnimationFrame(frame);
+    if (!data?.lo || reducedMotion.matches) {
+      paint();
+      return;
+    }
+    paint(0);
+    const start = performance.now();
+    function draw(now) {
+      let t = Math.min(1, Math.max(0, (now - start) / 1850));
+      paint(1 - Math.pow(1 - t, 3));
+      if (t < 1) frame = requestAnimationFrame(draw);
+    }
+    frame = requestAnimationFrame(draw);
+  }
+  function refresh() {
+    cancelAnimationFrame(frame);
+    let v = { program: el('program').value },
+      err = '';
+    for (const key of [
+      'gross',
+      'living',
+      'debt',
+      'score',
+      'net',
+      'down',
+      'rate',
+      'tax',
+      'insurance',
+      'hoa',
+    ]) {
+      const field = el(key),
+        s = field.value;
+      if (key === 'gross' || key === 'living') {
+        field.style.width =
+          Math.max(1, s.replace(/,/g, '').length + (s.split(',').length - 1) * 0.48 + 0.12) + 'ch';
+        const slider = el(key + 'Range');
+        if (s !== '' && isFinite(amount(s))) {
+          slider.max = Math.max(key === 'gross' ? 25000 : 10000, Math.ceil(amount(s) / 5000) * 5000);
+          slider.value = amount(s);
+          slider.setAttribute('aria-valuetext', money(amount(s)));
+        }
+      }
+      const empty = s === '',
+        optional = ['net', 'rate'].includes(key);
+      const valid =
+        field.checkValidity() &&
+        ((empty && optional) ||
+          (!empty &&
+            Number.isFinite(amount(s)) &&
+            amount(s) >= 0 &&
+            amount(s) <= (key === 'hoa' ? 100000 : 1000000)));
+      field.setAttribute('aria-invalid', String(!valid));
+      if (!valid && !err)
+        err = 'Check ' + (field.labels?.[0]?.innerText || key).toLowerCase() + ' and enter a valid amount.';
+      v[key] = empty ? null : amount(s);
+    }
+    const pre = v.net === null;
+    const label = pre ? 'Before payroll deductions' : 'Based on take-home pay';
+    try {
+      if (err) throw Error(err);
+      data = estimate(v);
+      let { lo, hi, source, limited } = data;
+      const r = lo ?? hi;
+      set(
+        'summary',
+        money(v.down) +
+          ' down · 30-year ' +
+          (data.va ? 'VA' : 'fixed') +
+          ' · ' +
+          compact(r.rate) +
+          (v.rate === null ? ' est.' : ' entered'),
+      );
+      set(
+        'total',
+        lo ? money(lo.monthlyHousing) + ' / month at your target price' : 'Only an upper limit fits',
+      );
+      set(
+        'range',
+        lo
+          ? 'Home price range  ' + money(lo.price) + ' – ' + money(hi.price)
+          : 'Up to ' + money(hi.price) + ' at ' + money(hi.monthlyHousing) + ' / month',
+      );
+      set(
+        'warning',
+        (pre
+          ? 'Before tax · Use Edit to add take-home pay.'
+          : 'Based on take-home pay. Planning estimate only.') +
+          (limited ? ' The upper price has less than 3% down and needs lender review.' : '') +
+          (!lo ? ' No price leaves the extra $500 cushion.' : ''),
+      );
+      set('basis', (isExample ? 'Example · ' : '') + label + (limited ? ' · Review down payment' : ''));
+      set('limit', money(data.upper));
+      const split =
+        v.debt > 0
+          ? 'Your ' + money(v.living) + ' in total spending includes ' + money(v.debt) + ' in debt payments. '
+          : '';
+      set(
+        'calculation',
+        split +
+          money(data.remainingBeforeHousing) +
+          ' remains after total spending' +
+          (pre ? ', before payroll deductions. ' : '. ') +
+          source +
+          ' sets a monthly limit of ' +
+          money(data.upper) +
+          '. ' +
+          (lo ? 'The preferred target costs ' + money(lo.monthlyHousing, 2) + ' a month. ' : '') +
+          'The upper price costs ' +
+          money(hi.monthlyHousing, 2) +
+          ' a month. ' +
+          (data.va ? 'This example includes a financed VA fee of ' + money(r.fee, 2) + '. ' : '') +
+          (lo ? 'Preferred payment' : 'Upper payment'),
+      );
+      const dl = el('breakdown');
+      dl.replaceChildren();
+      for (let [title, key] of [
+        ['Principal & interest', 'principalInterest'],
+        ['Property taxes', 'propertyTax'],
+        ['Homeowners insurance', 'insurance'],
+        ['Mortgage insurance', 'mortgageInsurance'],
+        ['HOA dues', 'hoa'],
+      ]) {
+        let row = document.createElement('div'),
+          dt = document.createElement('dt'),
+          dd = document.createElement('dd');
+        dt.textContent = title;
+        dd.textContent = money(r.items[key], 2);
+        row.append(dt, dd);
+        dl.append(row);
+      }
+    } catch (e) {
+      if (e.field === 'debt') el('debt').setAttribute('aria-invalid', 'true');
+      data = null;
+      set('total', 'Check your estimate');
+      set('range', '');
+      set('warning', e.message);
+      set('summary', 'Down payment, take-home pay & loan settings');
+      set('limit', '—');
+      set('basis', 'Open BuyerBrief to review your numbers');
+    }
+    el('limitline').style.display = data?.lo ? 'flex' : 'none';
+    el('view').disabled = !data;
+    el('explain').hidden = !data;
+    set('heading', data && !data.lo ? 'Target unavailable' : 'Estimated monthly cost');
+    paint();
+  }
+  form.addEventListener('input', (e) => {
+    isExample = false;
+    let f = e.target;
+    if (f.type === 'range') {
+      el(f.id.slice('tor-bb-'.length).replace('Range', '')).value = Number(f.value).toLocaleString('en-US');
+    }
+    if (f.inputMode === 'numeric' && f.type === 'text') {
+      const orig = f.value,
+        k = f.selectionStart,
+        before = orig.slice(0, k).replace(/[^0-9]/g, '').length;
+      if (/^[\d,$\s]*$/.test(orig)) {
+        const digits = orig.replace(/\D/g, '');
+        f.value = digits ? Number(digits).toLocaleString('en-US') : '';
+        let n = 0,
+          seen = 0;
+        while (n < f.value.length && seen < before) if (/\d/.test(f.value[n++])) seen++;
+        f.setSelectionRange(n, n);
+      } else f.value = '';
+    }
+    refresh();
+  });
+  for (let input of form.querySelectorAll('input[inputmode=numeric]'))
+    input.addEventListener('focus', () => input.select());
+  el('reset').addEventListener('click', () => {
+    HTMLFormElement.prototype.reset.call(form);
+    isExample = true;
+    el('adjust').open = el('explain').open = false;
+    refresh();
+    dlg.scrollTop = 0;
+  });
+  const show = () => {
+    if (!dlg.open) {
+      dlg.showModal();
+      dlg.scrollTop = 0;
+      el('close').focus({ preventScroll: true });
+    }
+  };
+  for (const node of [el('opener'), d]) {
+    node.setAttribute('role', 'button');
+    node.tabIndex = 0;
+    node.setAttribute('aria-haspopup', 'dialog');
+    node.setAttribute('aria-controls', dlg.id);
+    node.addEventListener('click', show);
+    node.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        show();
+      }
+    });
+  }
+  d.setAttribute('aria-label', 'Open BuyerBrief to adjust this estimate');
+  el('close').onclick = () => dlg.close();
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg) {
+      let r = dlg.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+    }
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (data) {
+      dlg.close();
+      d.scrollIntoView({
+        block: 'center',
+        behavior: reducedMotion.matches ? 'instant' : 'smooth',
+      });
+      animate();
+    }
+  });
+  refresh();
+  // The original dial sweeps on entry and rearms when scrolling back above it.
+  // Share the same sweep with "View the dial" so its smooth scroll can't restart it.
+  if ('IntersectionObserver' in window) {
+    const appear = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            if (!swept && !dlg.open) animate();
+          } else if (swept && entry.boundingClientRect.top >= window.innerHeight - 1) {
+            swept = false;
+            cancelAnimationFrame(frame);
+            paint();
+          }
+        }
+      },
+      { threshold: [0, 0.15] },
+    );
+    appear.observe(d.closest('.torfh-instrument') ?? d);
+  }
+}
+if (document.readyState === 'loading')
+  document.addEventListener('DOMContentLoaded', mountBuyerBrief, { once: true });
+else mountBuyerBrief();
+})();
+</script>
   </div>
   <div id="tor-life" data-tor-node="n1">
     <a data-tor-node="n2" href="#tl-main" class="tl-skip w-inline-block">Skip to content</a>
     <main id="tl-main" data-tor-node="n17" class="main-3">
-      <section class="tor-hero-slider tor-hero">
-        <div class="home-one-hero-wrap position-relative">
-          <div class="slider-wrapper">
-            <div class="slider-subwrapper">
-              <div data-delay="5000" data-animation="cross" class="home-one-hero-slider w-slider" data-autoplay="true" data-easing="ease" data-hide-arrows="false" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="3" data-duration="700" data-infinite="true">
-                <div class="mask-5 w-slider-mask">
-                  <div data-w-id="d778500e-6399-0d6f-f8c5-aa6525f96393" class="slide-copy-copy buyting-copy w-slide">
-                    <div class="home-one-slider-text-wrap">
-                      <h6 class="main-headline-tor-copy">PROUD LEGACY &amp; MODERN TECHNOLOGY</h6><img src="images/TOR.png" loading="lazy" sizes="(max-width: 479px) 85vw, (max-width: 767px) 240px, (max-width: 1439px) 700px, 600px" srcset="images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-500.png 500w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-800.png 800w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1080.png 1080w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1600.png 1600w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2000.png 2000w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2600.png 2600w, images/TOR.png 2851w" alt="" class="image-256">
-                      <div class="glass-cabinet">
-                        <div class="home1_hero_info-2">
-                          <div class="text-block-29">The Orozco Realty brings financial planning tools, homebuying guidance, and property search together—helping you understand your budget, explore your options, and move toward a home that fits your life.</div>
-                          <div data-tor-node="n27" class="tl-actions">
-                            <a data-tor-node="n28" href="military/home-search.html" class="tl-btn w-inline-block"><span>Search Homes</span><span data-tor-node="n29" aria-hidden="true">↗</span></a>
-                            <a data-tor-node="n30" href="about-us.html" class="tl-link w-inline-block"><span>Contact Us</span><span data-tor-node="n31" aria-hidden="true">↗</span></a>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="home-one-slider-overlay"></div>
-                    <div data-poster-url="https://uploads-ssl.webflow.com/6688dd0add61af9d990077eb%2F6689267f28b96d8cf68fa753_5031099-uhd_3840_2160_30fps%20C-poster-00001.jpg" data-video-urls="videos/5031099-uhd_3840_2160_30fps-C-poster-00001.jpg,videos/5031099-uhd_3840_2160_30fps-C-transcode.mp4,videos/5031099-uhd_3840_2160_30fps-C-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="hero-background-video-2 w-background-video w-background-video-atom"><video id="56d2a6b9-b28a-46ed-c98d-d169fec915cd-video" autoplay="" loop="" style="background-image:url(&quot;https://uploads-ssl.webflow.com/6688dd0add61af9d990077eb%2F6689267f28b96d8cf68fa753_5031099-uhd_3840_2160_30fps%20C-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
-                        <source src="videos/5031099-uhd_3840_2160_30fps-C-poster-00001.jpg" data-wf-ignore="true">
-                        <source src="videos/5031099-uhd_3840_2160_30fps-C-transcode.mp4" data-wf-ignore="true">
-                        <source src="videos/5031099-uhd_3840_2160_30fps-C-transcode.webm" data-wf-ignore="true">
-                      </video></div>
-                  </div>
-                  <div data-w-id="704827df-fa29-d4fb-858c-0439b6fada64" class="slide-copy buyting-copy2 w-slide">
-                    <div class="home-one-slider-text-wrap">
-                      <div class="overflow-none">
-                        <h6>HOMEOWNERSHIP, THoughtfully guided</h6>
-                      </div>
-                      <h1 style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="text-white text-center margin-top-twenty-five home-one-hero-heading">Military Support</h1>
-                      <div class="glass-cabinet">
-                        <div class="home1_hero_info-2">
-                          <div class="text-block-29">PCSUnited helps service members, veterans and military families understand housing and financial choices that come with a PCS move.<br>Explore pay, housing estimates, compare options and plan around your family&#x27;s needs. The goal is financial readiness and quality of life, without pressure to buy a home. <br></div>
-                          <div data-tor-node="n27" class="tl-actions">
-                            <a data-tor-node="n28" href="#tl-journey" class="tl-btn w-inline-block"><span>Visit PCSUnited.com</span><span data-tor-node="n29" aria-hidden="true">↗</span></a>
-                            <a data-tor-node="n30" href="about-us.html" class="tl-link w-inline-block"><span>Meet Orozco Realty </span><span data-tor-node="n31" aria-hidden="true">↗</span></a>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="text-subwrapper">
-                        <a href="/listings/listings" role="button" data-w-id="704827df-fa29-d4fb-858c-0439b6fada7b" style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hero-button-3 margin-top-thirty home-one-hero-slider-button w-inline-block">
-                          <div class="button-mask">
-                            <div style="-webkit-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="link-text-wrp">
-                              <div>Explore properties</div>
-                              <div class="secondt-btn-text">Explore properties</div>
-                            </div>
-                          </div>
-                        </a>
-                      </div>
-                    </div>
-                    <div class="home-one-slider-overlay"></div>
-                  </div>
-                  <div data-w-id="d778500e-6399-0d6f-f8c5-aa6525f963a9" class="slide-copy loans w-slide">
-                    <div class="home-one-slider-text-wrap">
-                      <div class="overflow-none">
-                        <div style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="tag-text-one text-white">Supporting the Air FOrce Community</div>
-                      </div>
-                      <div class="text-subwrapper">
-                        <h1 style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="text-white text-center margin-top-twenty-five home-one-hero-heading">with VA home Loan</h1>
-                      </div>
-                      <div class="overflow-none">
-                        <div class="home1_hero_info-2">
-                          <div class="text-block-29">PCSUnited helps service members, veterans and military families understand the housing and financial choices that come with a PCS move.<br></div>
-                          <div data-tor-node="n27" class="tl-actions">
-                            <a data-tor-node="n28" href="#tl-journey" class="tl-btn w-inline-block"><span>Find your starting point </span><span data-tor-node="n29" aria-hidden="true">↗</span></a>
-                            <a data-tor-node="n30" href="about-us.html" class="tl-link w-inline-block"><span>Meet Orozco Realty </span><span data-tor-node="n31" aria-hidden="true">↗</span></a>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="text-subwrapper">
-                        <a href="/blogs/steps-to-home-buying" role="button" data-w-id="d778500e-6399-0d6f-f8c5-aa6525f963b7" style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hero-button-3 margin-top-thirty home-one-hero-slider-button w-inline-block">
-                          <div class="button-mask">
-                            <div style="-webkit-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="link-text-wrp">
-                              <div>Explore properties</div>
-                              <div class="secondt-btn-text">Explore properties</div>
-                            </div>
-                          </div>
-                        </a>
-                      </div>
-                    </div>
-                    <div class="home-one-slider-overlay"></div>
-                  </div>
-                  <div data-w-id="d778500e-6399-0d6f-f8c5-aa6525f963bf" class="slide-copy pcs w-slide">
-                    <div class="home-one-slider-text-wrap">
-                      <div class="overflow-none">
-                        <div style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="tag-text-one text-white">supporting the air force community</div>
-                      </div>
-                      <div class="text-subwrapper">
-                        <h1 style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="text-white text-center margin-top-twenty-five home-one-hero-heading">with pcs solutions</h1>
-                      </div>
-                      <div class="overflow-none">
-                        <div class="home1_hero_info-2">
-                          <div class="text-block-29">PCSUnited helps service members, veterans and military families understand the housing and financial choices that come with a PCS move.<br></div>
-                          <div data-tor-node="n27" class="tl-actions">
-                            <a data-tor-node="n28" href="#tl-journey" class="tl-btn w-inline-block"><span>Find your starting point </span><span data-tor-node="n29" aria-hidden="true">↗</span></a>
-                            <a data-tor-node="n30" href="about-us.html" class="tl-link w-inline-block"><span>Meet Orozco Realty </span><span data-tor-node="n31" aria-hidden="true">↗</span></a>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="text-subwrapper">
-                        <a href="/military/air-force-pcs-support" role="" data-w-id="d778500e-6399-0d6f-f8c5-aa6525f963cd" style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hero-button-3 margin-top-thirty home-one-hero-slider-button w-inline-block">
-                          <div class="button-mask">
-                            <div style="-webkit-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="link-text-wrp">
-                              <div>Explore properties</div>
-                              <div class="secondt-btn-text">Explore properties</div>
-                            </div>
-                          </div>
-                        </a>
-                      </div>
-                    </div>
-                    <div class="home-one-slider-overlay"></div>
-                  </div>
-                  <div data-w-id="d778500e-6399-0d6f-f8c5-aa6525f963d5" class="blgos blogs w-slide">
-                    <div class="home-one-slider-text-wrap">
-                      <div class="overflow-none">
-                        <div style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="tag-text-one text-white">supporting the air force community</div>
-                      </div>
-                      <div class="text-subwrapper">
-                        <h1 style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="text-white text-center margin-top-twenty-five home-one-hero-heading">blogs &amp; news</h1>
-                      </div>
-                      <div class="overflow-none">
-                        <div class="home1_hero_info-2">
-                          <div class="text-block-29">PCSUnited helps service members, veterans and military families understand the housing and financial choices that come with a PCS move.<br></div>
-                          <div data-tor-node="n27" class="tl-actions">
-                            <a data-tor-node="n28" href="#tl-journey" class="tl-btn w-inline-block"><span>Find your starting point </span><span data-tor-node="n29" aria-hidden="true">↗</span></a>
-                            <a data-tor-node="n30" href="about-us.html" class="tl-link w-inline-block"><span>Meet Orozco Realty </span><span data-tor-node="n31" aria-hidden="true">↗</span></a>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="text-subwrapper">
-                        <a href="/blogs-and-more" role="" data-w-id="d778500e-6399-0d6f-f8c5-aa6525f963e3" style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hero-button-3 margin-top-thirty home-one-hero-slider-button w-inline-block">
-                          <div class="button-mask">
-                            <div style="-webkit-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="link-text-wrp">
-                              <div>Explore properties</div>
-                              <div class="secondt-btn-text">Explore properties</div>
-                            </div>
-                          </div>
-                        </a>
-                      </div>
-                    </div>
-                    <div class="home-one-slider-overlay"></div>
-                  </div>
-                </div>
-                <div class="home-one-slider-left-arrow w-slider-arrow-left"><img src="images/Slider-Arrow-One.svg" loading="lazy" width="27" height="70" alt="Slider Button"></div>
-                <div class="home-one-slider-right-arrow w-slider-arrow-right"><img src="images/Slider-Arrow-two.svg" loading="lazy" width="27" height="70" alt="Slider Button"></div>
-                <div class="slide-nav-4 w-slider-nav w-round w-num"></div>
+      <section aria-label="Home search, buying power and military moves" class="torfh-hero">
+        <div class="torfh-estate"><img src="images/tor-hill-country-dusk.png" loading="lazy" sizes="100vw" srcset="images/tor-hill-country-dusk-p-500.png 500w, images/tor-hill-country-dusk-p-800.png 800w, images/tor-hill-country-dusk-p-1080.png 1080w, images/tor-hill-country-dusk.png 1536w" alt="Hill Country at dusk" class="torfh-scene"></div>
+        <div data-fh="camera kitchen" class="torfh-kitchen"><img src="images/Hero-Image-2_1.jpg" loading="lazy" sizes="100vw" srcset="images/Hero-Image-2_1-p-500.jpg 500w, images/Hero-Image-2_1-p-800.jpg 800w, images/Hero-Image-2_1-p-1080.jpg 1080w, images/Hero-Image-2_1-p-1600.jpg 1600w, images/Hero-Image-2_1.jpg 1672w" alt="A couple exploring their new kitchen" class="torfh-chapter-scene"></div>
+        <div data-fh="camera family" class="torfh-family"><img src="images/Military-New-Home.png" loading="lazy" sizes="100vw" srcset="images/bafab13b1bfb46db75565125747a8822_Property-Small-Image-7-p-500.png 500w, images/bafab13b1bfb46db75565125747a8822_Property-Small-Image-7-p-800.png 800w, images/bafab13b1bfb46db75565125747a8822_Property-Small-Image-7-p-1080.png 1080w, images/Military-New-Home.png 1568w" alt="A military family arriving home" class="torfh-chapter-scene"></div>
+        <div data-fh="wash" class="torfh-wash"></div>
+        <div data-fh="veil" class="torfh-veil"></div>
+        <div data-fh="copy" class="torfh-hero-introduction">
+          <div data-fh="eyebrow" class="torfh-hero-eyebrow">
+            <div class="title-wrapper-16 fade-in-animation">
+              <h6 class="heading-245"> PROUD LEGACY &amp; MODERN TECHNOLLGY</h6>
+              <div class="seperator-wrapper-2">
+                <div data-w-id="0fb5e879-3d49-932f-ca10-5aa5d43089a6" style="opacity:0" class="line-separator"></div><img class="separator-icon-5" src="images/TOR.png" alt="" style="opacity:0" sizes="(max-width: 1279px) 116px, (max-width: 1439px) 110px, 154px" data-w-id="0fb5e879-3d49-932f-ca10-5aa5d43089a7" loading="lazy" srcset="images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-500.png 500w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-800.png 800w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1080.png 1080w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-1600.png 1600w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2000.png 2000w, images/1394a00d76ce9dd861ade690dfb1a058_TOR-p-2600.png 2600w, images/TOR.png 2851w">
+                <div data-w-id="0fb5e879-3d49-932f-ca10-5aa5d43089a8" style="opacity:0" class="line-separator"></div>
+              </div>
+            </div>
+          </div>
+          <h1 class="torfh-headline"><span data-fh="firstline" class="torfh-firstline">HomeOwnership</span><span data-fh="goldline" class="torfh-headline-accent">Thoughtfully  Guided.</span></h1>
+          <p class="torfh-hero-description"><span data-fh="sentence" class="torfh-sentence">Find a home that fits your life and your budget.</span> <span data-fh="sentence" class="torfh-sentence">Guided by a veteran-owned team in San Antonio.</span></p>
+          <div data-fh="flex" class="torfh-hero-actions">
+            <a href="idx.html" class="w-inline-block">
+              <div data-fh="btn" class="torfh-explore">
+                <div data-fh="caption" class="torfh-caption">Explore Homes</div>
+                <div data-fh="chevron" class="torfh-chevron">→</div>
+              </div>
+            </a>
+            <div data-fh="link" class="torfh-secondary">
+              <div data-fh="caption" class="torfh-caption">Contact Us</div>
+              <div data-fh="chevron" class="torfh-chevron">→</div>
+            </div>
+          </div>
+        </div>
+        <div data-fh="copy plan" class="torfh-hero-buying-power">
+          <div data-fh="eyebrow" class="torfh-hero-eyebrow">
+            <div data-fh="dash" class="torfh-dash"></div>
+            <div data-fh="caption" class="torfh-caption">finances  &amp;  Data analytics</div>
+          </div>
+          <h1 class="torfh-headline"><span data-fh="firstline" class="torfh-firstline">Financial Guidance</span><span data-fh="goldline" class="torfh-headline-accent">know befor you buy.</span></h1>
+          <p class="torfh-hero-description"><span data-fh="sentence" class="torfh-sentence">Compare a home’s estimated monthly cost with your</span> <span data-fh="sentence" class="torfh-sentence">budget before deciding which homes to tour.</span></p>
+          <div data-fh="flex" class="torfh-hero-actions">
+            <a href="buy/financial-guidance.html" class="w-inline-block">
+              <div data-fh="btn" class="torfh-explore">
+                <div data-fh="caption" class="torfh-caption">Financial Guidance</div>
+                <div data-fh="chevron" class="torfh-chevron">→</div>
+              </div>
+            </a>
+            <div data-fh="link" class="torfh-secondary">
+              <div data-fh="caption" class="torfh-caption">Contact Us</div>
+              <div data-fh="chevron" class="torfh-chevron">→</div>
+            </div>
+          </div>
+        </div>
+        <div data-fh="copy move" class="torfh-hero-military">
+          <div data-fh="eyebrow" class="torfh-hero-eyebrow">
+            <div data-fh="dash" class="torfh-dash"></div>
+            <div data-fh="caption" class="torfh-caption">PCS &amp; Homebuying Specialist</div>
+          </div>
+          <h1 class="torfh-headline"><span data-fh="firstline" class="torfh-firstline">Military Support</span><span data-fh="goldline" class="torfh-headline-accent">Visit  PCSUnited.com</span></h1>
+          <p class="torfh-hero-description"><span data-fh="sentence" class="torfh-sentence">Moving to Joint Base San Antonio? Start planning</span> <span data-fh="sentence" class="torfh-sentence">your next move with a veteran-owned team.</span></p>
+          <div data-fh="flex" class="torfh-hero-actions">
+            <a href="military/support.html" class="w-inline-block">
+              <div data-fh="btn" class="torfh-explore">
+                <div data-fh="caption" class="torfh-caption">Plan my move</div>
+                <div data-fh="chevron" class="torfh-chevron">→</div>
+              </div>
+            </a>
+            <div data-fh="link" class="torfh-secondary">
+              <div data-fh="caption" class="torfh-caption">Ask Elena</div>
+              <div data-fh="chevron" class="torfh-chevron">→</div>
+            </div>
+          </div>
+        </div>
+        <div data-fh="elena" class="torfh-ask-elena"><img src="images/Elena-Professional.jpg" loading="lazy" sizes="3vw" srcset="images/Elena-Professional-p-500.jpg 500w, images/Elena-Professional-p-800.jpg 800w, images/Elena-Professional.jpg 800w" alt="Elena" class="torfh-headshot">
+          <div data-fh="caption" class="torfh-caption">Ask Elena</div>
+          <div data-fh="wave" class="torfh-wave"></div>
+        </div>
+        <div data-fh="strip" class="torfh-chapter-navigation">
+          <div data-fh="chapters" class="torfh-chapters">
+            <div data-fh="chapter active" class="torfh-chapter"><img src="images/tor-hill-country-dusk.png" loading="lazy" sizes="7vw" srcset="images/tor-hill-country-dusk-p-500.png 500w, images/tor-hill-country-dusk-p-800.png 800w, images/tor-hill-country-dusk-p-1080.png 1080w, images/tor-hill-country-dusk.png 1536w" alt="Home search" class="torfh-thumbnail">
+              <div class="torfh-chapter-label">
+                <div data-fh="micro" class="torfh-micro">01   /   Discover</div>
+                <h3 class="torfh-h3">Home search</h3>
+              </div>
+            </div>
+            <div data-fh="chapter" class="torfh-chapter-2"><img src="images/Hero-Image-2_1.jpg" loading="lazy" sizes="(max-width: 479px) 17px, (max-width: 991px) 4vw, (max-width: 1279px) 5vw, (max-width: 1439px) 6vw, 7vw" srcset="images/Hero-Image-2_1-p-500.jpg 500w, images/Hero-Image-2_1-p-800.jpg 800w, images/Hero-Image-2_1-p-1080.jpg 1080w, images/Hero-Image-2_1-p-1600.jpg 1600w, images/Hero-Image-2_1.jpg 1672w" alt="Budget planning" class="torfh-thumbnail-2">
+              <div class="torfh-chapter-label">
+                <div data-fh="micro" class="torfh-micro">02   /   Plan</div>
+                <h3 class="torfh-h3">Financial Guidance</h3>
+              </div>
+            </div>
+            <div data-fh="chapter" class="torfh-chapter-2"><img src="images/Military-New-Home.png" loading="lazy" sizes="(max-width: 479px) 17px, (max-width: 767px) 4vw, (max-width: 991px) 5vw, (max-width: 1439px) 6vw, 7vw" srcset="images/bafab13b1bfb46db75565125747a8822_Property-Small-Image-7-p-500.png 500w, images/bafab13b1bfb46db75565125747a8822_Property-Small-Image-7-p-800.png 800w, images/bafab13b1bfb46db75565125747a8822_Property-Small-Image-7-p-1080.png 1080w, images/Military-New-Home.png 1568w" alt="Military relocation" class="torfh-thumbnail-2">
+              <div class="torfh-chapter-label">
+                <div data-fh="micro" class="torfh-micro">03   /   Relocate</div>
+                <h3 class="torfh-h3">Military Support</h3>
+              </div>
+            </div>
+          </div>
+          <div data-fh="track" class="torfh-track">
+            <div id="torfh-counter" data-fh="count" class="torfh-count">01</div>
+            <div data-fh="rail" class="torfh-rail">
+              <div class="torfh-progress"></div>
+            </div>
+            <div data-fh="outof" class="torfh-outof">03</div>
+            <div data-fh="controls" class="torfh-controls">
+              <div data-fh="round" class="torfh-round">
+                <div data-fh="chevron" class="torfh-chevron">→</div>
+              </div>
+              <div data-fh="round" class="torfh-round-2">
+                <div data-fh="chevron" class="torfh-chevron">→</div>
               </div>
             </div>
           </div>
@@ -764,12 +1959,12 @@
               <h3 data-tor-node="n54">Financial Guidance</h3>
               <p data-tor-node="n55">Understand your income, explore ownership costs, and see how a home purchase could fit your everyday budget.</p>
             </a>
-            <a data-tor-insight-target="tl-buying" data-tor-node="n58" href="idx.html" class="tl-stage-card w-inline-block"><img src="images/Laredo_1.png" loading="lazy" sizes="(max-width: 767px) 82vw, (max-width: 1439px) 26vw, (max-width: 1919px) 25vw, 29vw" srcset="images/Laredo_1-p-500.png 500w, images/Laredo_1-p-800.png 800w, images/Laredo_1-p-1080.png 1080w, images/Laredo_1.png 1536w" alt="Staged living room" class="tor-overview-photo">
+            <a data-tor-insight-target="tl-buying" data-tor-node="n58" href="idx.html" class="tl-stage-card w-inline-block"><img src="images/Laredo_1.png" loading="lazy" sizes="(max-width: 767px) 82vw, (max-width: 991px) 27vw, (max-width: 1439px) 26vw, (max-width: 1919px) 25vw, 29vw" srcset="images/Laredo_1-p-500.png 500w, images/Laredo_1-p-800.png 800w, images/Laredo_1-p-1080.png 1080w, images/Laredo_1.png 1536w" alt="Staged living room" class="tor-overview-photo">
               <div data-tor-node="n59" class="tl-stage-top"><span data-tor-node="n60">Home-Search</span></div>
               <h3 data-tor-node="n62">Advanced Analytics</h3>
               <p data-tor-node="n63">Explore available homes and discover properties that match what you’re looking for.<br>‍</p>
             </a>
-            <a data-tor-insight-target="tl-ownership" data-tor-node="n66" href="military/support.html" class="tl-stage-card w-inline-block"><img src="images/Credit-Property-Image.png" loading="lazy" sizes="(max-width: 767px) 82vw, (max-width: 1439px) 26vw, (max-width: 1919px) 25vw, 29vw" srcset="images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-500.png 500w, images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-800.png 800w, images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-1080.png 1080w, images/Credit-Property-Image.png 1535w" alt="Air Force family planning their next home" class="tor-overview-photo">
+            <a data-tor-insight-target="tl-ownership" data-tor-node="n66" href="military/support.html" class="tl-stage-card w-inline-block"><img src="images/Credit-Property-Image.png" loading="lazy" sizes="(max-width: 767px) 82vw, (max-width: 991px) 27vw, (max-width: 1439px) 26vw, (max-width: 1919px) 25vw, 29vw" srcset="images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-500.png 500w, images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-800.png 800w, images/f12a0e867348af5e78f7bceb192af540_Credit-Property-Image-p-1080.png 1080w, images/Credit-Property-Image.png 1535w" alt="Air Force family planning their next home" class="tor-overview-photo">
               <div data-tor-node="n67" class="tl-stage-top"><span data-tor-node="n68">Military Support</span></div>
               <h3 data-tor-node="n70" class="tor-overview-pcsunited-title">PCSUnited.com</h3>
               <p data-tor-node="n71" class="paragraph-60">Connect with PCSUnited for military relocation planning, housing resources, and financial tools</p>
@@ -781,7 +1976,7 @@
         <div class="intro-section _2nd-section">
           <div data-w-id="344ab415-0eea-b220-6044-e22b77059add" style="opacity:0" class="text-wrapper align-right-copy">
             <div class="div-13">
-              <h6 class="centered-on-mobile-small-2">Theorozcorealty</h6>
+              <h6 class="heading-245">TheorozcoRealty</h6>
               <h1 class="thefuture">Proud Legacy</h1>
               <div class="seperator-wrapper-2">
                 <div data-w-id="679a1247-5879-547a-3810-5cca8dc6085c" style="opacity:0" class="line-separator"></div><img src="images/OrozcoRealty-Crest.png" loading="lazy" style="opacity:0" data-w-id="679a1247-5879-547a-3810-5cca8dc6085d" alt="Crest for TheOrozcoRealty" class="separator-icon-5">
@@ -1543,35 +2738,48 @@
             <div class="cta-paragraph">
               <h2 class="centered-on-mobile slide-in-from-left-animation">Our Core Values </h2>
               <p class="slide-in-from-left-animation-2">We Don&#x27;t Believe Every Home Should Be Bought.<br><br>‍We believe every home should be evaluated. Your finances, your lifestyle and your future deserve more than a sales pitch. <br>Our technology challenges assumptions, reveals financial realities and helps you determine whether homeownership is the right decision.<br>We believe real estate should feel informed, modern, and human. Our mission is to help Texas families navigate one of life’s biggest decisions with clarity, confidence, and trusted guidance.<br></p>
-              <div data-w-id="902a7ed5-7c0c-87aa-443c-9a96c761e958" style="opacity:0" class="buttons-row">
-                <a href="#" data-w-id="902a7ed5-7c0c-87aa-443c-9a96c761e959" class="primary-glow-wrapper full w-inline-block">
-                  <div data-w-id="902a7ed5-7c0c-87aa-443c-9a96c761e95a" class="button-overflow-hidden-12 mobile-full-width">
-                    <div class="box-shadow-block-16">
-                      <div style="opacity:0.6" class="glow-wrapper stroke">
-                        <div class="glow-item left second-version"></div>
-                        <div class="glow-item second-version"></div>
-                      </div>
-                    </div>
-                  </div>
-                </a>
-                <a href="about-us.html" data-w-id="902a7ed5-7c0c-87aa-443c-9a96c761e964" class="primary-glow-wrapper full w-inline-block">
-                  <div data-w-id="902a7ed5-7c0c-87aa-443c-9a96c761e965" class="button-overflow-hidden-12 mobile-full-width">
-                    <div class="box-shadow-block-16">
-                      <div class="pedding-stroke-15">
-                        <div class="inside-button-35">
-                          <div class="button-text-39">Click Here - About Us Page</div>
-                          <div style="-webkit-transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(-100%, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="hover-line-49"></div>
-                        </div>
-                      </div>
-                      <div style="opacity:0.6" class="glow-wrapper stroke">
-                        <div class="glow-item left"></div>
-                        <div class="glow-item"></div>
-                      </div>
-                    </div>
-                  </div>
-                </a>
+              <a href="about-us.html" data-w-id="60c7bd8b-8cdc-75c3-eb77-19a2c27ec214" class="button w-inline-block">
+                <div class="button-text-with-overlay">VISIT OUR ABOUT US PAGE</div>
+                <div class="button-overlay"></div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section data-fh="intro" class="torfh-buyerbrief">
+        <div data-fh="copy2" class="torfh-buyerbrief-story">
+          <div data-fh="eyebrow" class="torfh-eyebrow">
+            <h6 class="heading-245">HomeOwnership thoughtfully guided</h6>
+          </div>
+          <h2 class="torfh-h2"><span data-fh="firstline" class="torfh-firstline">Not Every Home</span><span data-fh="goldline" class="torfh-goldline">Should be Purchased.</span></h2>
+          <p class="torfh-p">What could you pay each month for a home? Use your income, expenses, debt and credit to see a target payment and a range of home prices.</p>
+          <a href="military/financial-guidance.html" class="w-inline-block">
+            <div class="torfh-link">
+              <div data-fh="caption" class="torfh-caption">Get Full Financial Analysis</div>
+              <div data-fh="chevron" class="torfh-chevron">→</div>
+            </div>
+          </a>
+        </div>
+        <div data-fh="dialbox" class="torfh-instrument">
+          <div data-fh="dial" class="torfh-dial">
+            <div data-fh="micro" class="torfh-micro-2">Estimated monthly cost</div>
+            <div data-fh="amount" class="torfh-amount">$2,804</div>
+            <div data-fh="sub" class="torfh-sub">
+              <div class="torfh-div">of your</div>
+              <div data-fh="monthly" class="torfh-monthly">$3,304</div>
+              <div class="torfh-div">monthly limit</div>
+            </div>
+            <div data-fh="balance" class="torfh-balance">
+              <div class="torfh-metric">
+                <div data-fh="value" class="torfh-value">$361,700</div>
+                <div data-fh="micro" class="torfh-micro-3">Preferred target</div>
+              </div>
+              <div class="torfh-metric-2">
+                <div data-fh="value remaining" class="torfh-remaining">$422,500</div>
+                <div data-fh="micro" class="torfh-micro-3">Upper limit</div>
               </div>
             </div>
+            <div data-fh="note" class="torfh-note">Example · Before payroll deductions</div>
           </div>
         </div>
       </section>
@@ -1840,25 +3048,6 @@
           <div id="pcs1-map-host" class="pcs1-map-host-7"></div>
         </div>
       </section>
-      <section data-tor-node="n168" class="tl-bottom">
-        <div data-tor-node="n169" class="tl-wrap--tl-bottom-grid">
-          <div data-tor-node="n170">
-            <p data-tor-node="n171" class="tl-eyebrow">Your home. Your timeline.</p>
-            <div data-tor-node="n170">
-              <h2 data-tor-node="n172">Your next step
-                starts with a plan.</h2>
-              <p data-tor-node="n173">Explore the Buyer Platform at your pace, or talk with our team about your goals. We’ll help you find a useful place to begin.</p>
-            </div>
-          </div>
-          <aside data-tor-node="n179" class="tl-military">
-            <aside data-tor-node="n179" class="tl-military">
-              <h3 data-tor-node="n181">Your goals. Our attention.</h3>
-              <p data-tor-node="n182">Have questions about buying or need personal support? Connect with The Orozco Realty team.</p>
-              <a data-tor-node="n183" href="/contact-orozco-realty" class="tl-link w-inline-block"><span>Talk about your goals </span><span data-tor-node="n184" aria-hidden="true">↗</span></a>
-            </aside>
-          </aside>
-        </div>
-      </section>
       <div data-poster-url="https://uploads-ssl.webflow.com/6569b214e912016a672d14f6/6593e7e173954868b9c55f32_pexels-marros-11187237-1080p-poster-00001.jpg" data-video-urls="videos/pexels-marros-11187237-1080p-poster-00001.jpg,videos/pexels-marros-11187237-1080p-transcode.mp4,videos/pexels-marros-11187237-1080p-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="background-video-5 w-background-video w-background-video-atom"><video id="7b725442-cdd1-cd2c-dfc3-066a5bb57121-video" autoplay="" loop="" style="background-image:url(&quot;https://uploads-ssl.webflow.com/6569b214e912016a672d14f6/6593e7e173954868b9c55f32_pexels-marros-11187237-1080p-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
           <source src="videos/pexels-marros-11187237-1080p-poster-00001.jpg" data-wf-ignore="true">
           <source src="videos/pexels-marros-11187237-1080p-transcode.mp4" data-wf-ignore="true">
@@ -1872,13 +3061,13 @@
         <div class="container-full-20 whatt-sets-us-apart w-container">
           <div class="space-mid-2">
             <div data-w-id="eaa44bab-3a21-d03c-9f31-9a5ac06e3ca4" style="opacity:0" class="title-wrapper-22">
-              <h6 class="centered-h6-25">What sets us apart</h6>
+              <h6 class="heading-245">What Sets us Apart</h6>
               <h2 class="centered-18">Proud Legacy  &amp; Modern Technolgy</h2>
             </div>
           </div>
           <div class="steps-flex-3">
             <div class="steps-wrapper-2">
-              <div class="image-steps-wrapper-13"><img src="images/Tier1.jpg" loading="lazy" sizes="(max-width: 479px) 92vw, 380px" srcset="images/b2fea7c42953f2170c36ba0b9472f550_Tier1-p-500.jpg 500w, images/b2fea7c42953f2170c36ba0b9472f550_Tier1-p-800.jpg 800w, images/b2fea7c42953f2170c36ba0b9472f550_Tier1-p-1080.jpg 1080w, images/b2fea7c42953f2170c36ba0b9472f550_Tier1-p-1600.jpg 1600w, images/b2fea7c42953f2170c36ba0b9472f550_Tier1-p-2000.jpg 2000w, images/Tier1.jpg 2200w" alt="" class="steps-image shrink-in-animation">
+              <div class="image-steps-wrapper-13"><img src="images/Tier1.jpg" loading="lazy" sizes="(max-width: 479px) 91vw, 380px" srcset="images/b2fea7c42953f2170c36ba0b9472f550_Tier1-p-500.jpg 500w, images/b2fea7c42953f2170c36ba0b9472f550_Tier1-p-800.jpg 800w, images/b2fea7c42953f2170c36ba0b9472f550_Tier1-p-1080.jpg 1080w, images/b2fea7c42953f2170c36ba0b9472f550_Tier1-p-1600.jpg 1600w, images/b2fea7c42953f2170c36ba0b9472f550_Tier1-p-2000.jpg 2000w, images/Tier1.jpg 2200w" alt="" class="steps-image shrink-in-animation">
                 <div class="image-overlay-4"></div>
                 <div class="line-bottom-02"></div>
                 <div class="trigger-4"></div>
@@ -1889,7 +3078,7 @@
               </div>
             </div>
             <div class="steps-wrapper-2">
-              <div class="image-steps-wrapper-13"><img src="images/VEP_VOB-Logo.jpg" loading="lazy" sizes="(max-width: 479px) 92vw, 380px" srcset="images/dbc612a34474aa29f03da63f71dbcd24_VEP_VOB-Logo-p-500.jpg 500w, images/dbc612a34474aa29f03da63f71dbcd24_VEP_VOB-Logo-p-800.jpg 800w, images/dbc612a34474aa29f03da63f71dbcd24_VEP_VOB-Logo-p-1080.jpg 1080w, images/dbc612a34474aa29f03da63f71dbcd24_VEP_VOB-Logo-p-1600.jpg 1600w, images/dbc612a34474aa29f03da63f71dbcd24_VEP_VOB-Logo-p-2000.jpg 2000w, images/dbc612a34474aa29f03da63f71dbcd24_VEP_VOB-Logo-p-2600.jpg 2600w, images/VEP_VOB-Logo.jpg 2700w" alt="" class="steps-image shrink-in-animation">
+              <div class="image-steps-wrapper-13"><img src="images/VEP_VOB-Logo.jpg" loading="lazy" sizes="(max-width: 479px) 91vw, 380px" srcset="images/dbc612a34474aa29f03da63f71dbcd24_VEP_VOB-Logo-p-500.jpg 500w, images/dbc612a34474aa29f03da63f71dbcd24_VEP_VOB-Logo-p-800.jpg 800w, images/dbc612a34474aa29f03da63f71dbcd24_VEP_VOB-Logo-p-1080.jpg 1080w, images/dbc612a34474aa29f03da63f71dbcd24_VEP_VOB-Logo-p-1600.jpg 1600w, images/dbc612a34474aa29f03da63f71dbcd24_VEP_VOB-Logo-p-2000.jpg 2000w, images/dbc612a34474aa29f03da63f71dbcd24_VEP_VOB-Logo-p-2600.jpg 2600w, images/VEP_VOB-Logo.jpg 2700w" alt="" class="steps-image shrink-in-animation">
                 <div class="image-overlay-4"></div>
                 <div class="line-bottom-02"></div>
                 <div class="trigger-4"></div>
@@ -1900,7 +3089,7 @@
               </div>
             </div>
             <div class="steps-wrapper-2">
-              <div class="image-steps-wrapper-13"><img src="images/TOR-A.I.jpg" loading="lazy" sizes="(max-width: 479px) 92vw, 380px" srcset="images/1f8bbbb4bc069296ff326983fa249807_TOR-A.I-p-500.jpg 500w, images/1f8bbbb4bc069296ff326983fa249807_TOR-A.I-p-800.jpg 800w, images/1f8bbbb4bc069296ff326983fa249807_TOR-A.I-p-1080.jpg 1080w, images/1f8bbbb4bc069296ff326983fa249807_TOR-A.I-p-1600.jpg 1600w, images/1f8bbbb4bc069296ff326983fa249807_TOR-A.I-p-2000.jpg 2000w, images/1f8bbbb4bc069296ff326983fa249807_TOR-A.I-p-2600.jpg 2600w, images/1f8bbbb4bc069296ff326983fa249807_TOR-A.I-p-3200.jpg 3200w, images/TOR-A.I.jpg 6250w" alt="" class="steps-image shrink-in-animation">
+              <div class="image-steps-wrapper-13"><img src="images/TOR-A.I.jpg" loading="lazy" sizes="(max-width: 479px) 91vw, 380px" srcset="images/1f8bbbb4bc069296ff326983fa249807_TOR-A.I-p-500.jpg 500w, images/1f8bbbb4bc069296ff326983fa249807_TOR-A.I-p-800.jpg 800w, images/1f8bbbb4bc069296ff326983fa249807_TOR-A.I-p-1080.jpg 1080w, images/1f8bbbb4bc069296ff326983fa249807_TOR-A.I-p-1600.jpg 1600w, images/1f8bbbb4bc069296ff326983fa249807_TOR-A.I-p-2000.jpg 2000w, images/1f8bbbb4bc069296ff326983fa249807_TOR-A.I-p-2600.jpg 2600w, images/1f8bbbb4bc069296ff326983fa249807_TOR-A.I-p-3200.jpg 3200w, images/TOR-A.I.jpg 6250w" alt="" class="steps-image shrink-in-animation">
                 <div class="image-overlay-4"></div>
                 <div class="line-bottom-02"></div>
                 <div class="trigger-4"></div>
@@ -1913,7 +3102,24 @@
           </div>
         </div>
       </div>
-      <section class="tor-intro-section">
+      <section data-tor-node="n168" class="tl-bottom">
+        <div data-tor-node="n169" class="tl-wrap--tl-bottom-grid">
+          <div data-tor-node="n170">
+            <p data-tor-node="n171" class="tl-eyebrow">Your home. Your timeline.</p>
+            <div data-tor-node="n170">
+              <h2 data-tor-node="n172">Your next step
+                starts with a plan.</h2>
+              <p data-tor-node="n173">Explore the Buyer Platform at your pace, or talk with our team about your goals. We’ll help you find a useful place to begin.</p>
+            </div>
+          </div>
+          <aside data-tor-node="n179" class="box-about-info">
+            <aside data-tor-node="n179" class="tl-military">
+              <h3 data-tor-node="n181">Your goals. Our attention.</h3>
+              <p data-tor-node="n182"><br>Have questions about buying or need personal support? Connect with The Orozco Realty team.<br>‍</p>
+              <a data-tor-node="n183" href="/contact-orozco-realty" class="tl-link w-inline-block"><span>Talk about your goals </span><span data-tor-node="n184" aria-hidden="true">↗</span></a>
+            </aside>
+          </aside>
+        </div>
         <section aria-labelledby="pcsu26-title" class="pcsu26-hero">
           <div class="pcsu26-hero-copy-copy">
             <h6 class="pcsu-title"> Military Intelligence Platform</h6>
@@ -1931,6 +3137,7 @@
           </div>
         </section>
       </section>
+      <section class="tor-intro-section"></section>
       <div data-tor-node="modal-shell" class="w-embed">
         <dialog id="tl-tool-dialog" aria-labelledby="tl-tool-title">
           <div class="tl-tool-head">
@@ -2785,7 +3992,7 @@
     <div class="w-embed w-script"><!--  TOR lifecycle behavior. Kept separate so the layout renders in Webflow Design mode.  -->
       <script>
 (function(){'use strict';function init(){const root=document.getElementById('tor-life');if(!root||root.dataset.ready)return;root.dataset.ready='true';const nav=document.getElementById('tl-navigation'),menu=document.getElementById('tl-menu-button');function closeMenu(){nav.dataset.open='false';menu.setAttribute('aria-expanded','false');}if(nav&&menu){menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';nav.dataset.open=String(open);menu.setAttribute('aria-expanded',String(open));});nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});root.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus();}});}root.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href')==='#'||a.hasAttribute('data-tl-stage-trigger'))return;const target=root.querySelector(a.getAttribute('href'));if(!target)return;e.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'));if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1');target.focus({preventScroll:true});});
-const steps=[['Know your budget. Build your team.','Review your cash flow, clarify your priorities, and explore financing with a lender. Learn what an agent can help with and discuss representation before starting your search.','“What can I comfortably spend while keeping my emergency fund and other goals intact?”'],['Find the fit. Understand your offer.','Compare homes against your priorities and full ownership budget. Review price, contingencies, deadlines, and representation terms with your agent before making a commitment.','“What am I agreeing to, and which dates or conditions need my attention?”'],['Understand the home beneath the finish.','An inspection helps identify condition concerns. Review the report with your inspector and agent, prioritize questions, and discuss any available negotiation options within your contract deadlines.','“Which findings need a specialist, an immediate repair, or a future maintenance reserve?”'],['Bring the details together.','Work with your lender and closing team on appraisal, underwriting, title, insurance, and final documents. Review the payment, cash required, and closing arrangements before signing.','“Do the final costs and loan terms match what I understand and can afford?”'],['Get the keys. Settle into ownership.','Coordinate possession and move-in with your team. Arrange utilities and insurance, keep your closing records, and begin a simple home-maintenance and expense record.','“What should I document, service, or set aside money for during my first year?”']];const tabs=[...root.querySelectorAll('[data-milestone]')],panel=document.getElementById('tl-milestone-content');function select(i,focus){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===i));t.tabIndex=j===i?0:-1;});panel.setAttribute('aria-labelledby',tabs[i].id);document.getElementById('tl-step-title').textContent=steps[i][0];document.getElementById('tl-step-copy').textContent=steps[i][1];document.getElementById('tl-step-question').textContent=steps[i][2];if(focus)tabs[i].focus();}tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i,false));t.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%tabs.length;else if(e.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();select(next,true);});});document.getElementById('tl-year').textContent=String(new Date().getFullYear());}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
+const steps=[['Know your budget. Build your team.','Review your cash flow, clarify your priorities, and explore financing with a lender. Learn what an agent can help with and discuss representation before starting your search.','“What can I comfortably spend while keeping my emergency fund and other goals intact?”'],['Find the fit. Understand your offer.','Compare homes against your priorities and full ownership budget. Review price, contingencies, deadlines, and representation terms with your agent before making a commitment.','“What am I agreeing to, and which dates or conditions need my attention?”'],['Understand the home beneath the finish.','An inspection helps identify condition concerns. Review the report with your inspector and agent, prioritize questions, and discuss any available negotiation options within your contract deadlines.','“Which findings need a specialist, an immediate repair, or a future maintenance reserve?”'],['Bring the details together.','Work with your lender and closing team on appraisal, underwriting, title, insurance, and final documents. Review the payment, cash required, and closing arrangements before signing.','“Do the final costs and loan terms match what I understand and can afford?”'],['Get the keys. Settle into ownership.','Coordinate possession and move-in with your team. Arrange utilities and insurance, keep your closing records, and begin a simple home-maintenance and expense record.','“What should I document, service, or set aside money for during my first year?”']];const tabs=[...root.querySelectorAll('[data-milestone]')],panel=document.getElementById('tl-milestone-content');function select(i,focus){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===i));t.tabIndex=j===i?0:-1;});panel.setAttribute('aria-labelledby',tabs[i].id);document.getElementById('tl-step-title').textContent=steps[i][0];document.getElementById('tl-step-copy').textContent=steps[i][1];document.getElementById('tl-step-question').textContent=steps[i][2];if(focus)tabs[i].focus();}tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i,false));t.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%tabs.length;else if(e.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();select(next,true);});});const year=document.getElementById('tl-year');if(year)year.textContent=String(new Date().getFullYear());}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
 </script>
       <script>
 /* TOR shared glass stage/tool overlay. Source sections remain native in Designer. */
