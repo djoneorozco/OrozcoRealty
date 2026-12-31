@@ -175,11 +175,12 @@ def fix_html(name, text, aliases, versions):
 
 class References(HTMLParser):
     """Collect actual URLs rather than matching JS strings that contain markup."""
-    def __init__(self, name, files, errors):
+    def __init__(self, name, files, errors, recover=None):
         super().__init__()
         self.name = name
         self.files = files
         self.errors = errors
+        self.recover = recover
         self.ids = set()
         self.targets = set()
         self.in_style = False
@@ -197,6 +198,8 @@ class References(HTMLParser):
         if path not in self.files and path + ".html" in self.files:
             path += ".html"
         if path not in self.files:
+            if self.recover is not None and self.recover(path):
+                return
             self.errors.add(f"{self.name} line {self.getpos()[0]} refers to missing {raw}")
         elif parsed.fragment and path.endswith(".html"):
             self.targets.add((path, unquote(parsed.fragment)))
@@ -243,6 +246,23 @@ def process(root, check=False):
                 files.add(file.relative_to(root).as_posix())
     errors = set()
     changes = {}
+    # A manual Webflow copy often replaces images/ but omits previously exported
+    # responsive variants. Restore only referenced, tracked assets from HEAD.
+    # The staging/CI check still requires every asset to exist physically.
+    tracked_assets = set()
+    if not check:
+        tracked_assets = set(subprocess.check_output(
+            ["git", "ls-tree", "-r", "--name-only", "HEAD", "--", "images/", "fonts/", "videos/"],
+            cwd=ROOT).decode().splitlines())
+
+    def recover_asset(path):
+        if (path not in tracked_assets or not path.startswith(("images/", "fonts/", "videos/"))
+                or ".." in PurePosixPath(path).parts):
+            return False
+        changes[path] = subprocess.check_output(["git", "show", "HEAD:" + path], cwd=ROOT)
+        files.add(path)
+        return True
+
     for name in MILITARY_IMAGES:
         if name not in files and not check:
             # Recover only these known omissions after a manual images/ replacement.
@@ -266,14 +286,14 @@ def process(root, check=False):
             css = fix_css(data.decode()) if name == MAIN_CSS else data.decode()
             if data != css.encode():
                 changes[name] = data = css.encode()
-            References(name, files, errors).css(css)
+            References(name, files, errors, recover_asset if not check else None).css(css)
         versions[name] = hashlib.sha256(data).hexdigest()[:12]
     for name in sorted(f for f in files if f.endswith(".html")):
         data = (root / name).read_bytes()
         html = fix_html(name, data.decode(), aliases, versions)
         if data != html.encode():
             changes[name] = html.encode()
-        parser = parsers[name] = References(name, files, errors)
+        parser = parsers[name] = References(name, files, errors, recover_asset if not check else None)
         parser.feed(html)
         parser.close()
         if name == "index.html" and 'class="torfh-hero"' in html:
