@@ -37,6 +37,28 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(before.split("<script")[0], after.split("<script")[0])
         self.assertIn(after.split("js/webflow.js?")[1], (self.root / "buy/second.html").read_text())
 
+    def test_prepare_restores_only_referenced_tracked_images(self):
+        from unittest.mock import patch
+
+        tracked = "images/exported-hero-p-500.webp"
+        unreferenced = "images/unused-old-image.webp"
+        self.write("new-page.html", f'<img src="{tracked}">')
+
+        def git_fixture(command, cwd):
+            self.assertEqual(cwd, webflow.ROOT)
+            if command[:2] == ["git", "ls-tree"]:
+                return (tracked + "\n" + unreferenced + "\n").encode()
+            if command == ["git", "show", "HEAD:" + tracked]:
+                return b"original-image"
+            raise AssertionError(f"Unexpected git operation: {command}")
+
+        with patch.object(webflow.subprocess, "check_output", side_effect=git_fixture):
+            changes = webflow.process(self.root, check=False)
+        self.assertIn(tracked, changes)
+        self.assertEqual((self.root / tracked).read_bytes(), b"original-image")
+        self.assertFalse((self.root / unreferenced).exists())
+        self.assertEqual(webflow.process(self.root, check=True), set())
+
     def test_missing_image_blocks_check(self):
         (self.root / webflow.MILITARY_IMAGES[0]).unlink()
         with self.assertRaisesRegex(ValueError, "Military-New-Home"):
